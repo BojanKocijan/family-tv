@@ -513,7 +513,7 @@ const os=require('node:os');
  await p.locator('.row[data-channel="1"] .channel').filter({hasText:'New TV'}).waitFor();
  assert.equal(await p.locator('.row').count(),3);
  assert.equal(await p.locator('.row[data-channel="0"] .number').textContent(),'00');
- assert.equal(await p.locator('.row[data-channel="2"] strong').textContent(),'Other, with comma');
+ assert.equal(await p.locator('.row[data-channel="2"] .channel-label strong').textContent(),'Other, with comma');
  assert.equal(await p.locator('.row[data-channel="1"] .channel').textContent().then(x=>x.includes('New TV')),true);
  assert.equal(calls.length,1);
  await p.close();await browser.close();console.log('PASS: 2 TV resolutions; D-pad, source dialog, favorites, group navigation, time navigation, topic demo, browse rails, remote focus, manual/idle ambient and return, private My Day demo, mocked local-only briefing read/stop and unavailable fallback, direct virtual channel auto-start, continuous AI channel loop, edition-only replay and navigation, timed text fallback, stop on leaving, distinct TV/news/day ambient and four themed image transitions, no page errors, no horizontal overflow');
