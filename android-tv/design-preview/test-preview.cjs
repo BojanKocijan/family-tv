@@ -115,20 +115,24 @@ const os=require('node:os');
     await p.locator('#agent-art').evaluate(im=>im.decode());
     await p.screenshot({path:path.join(os.tmpdir(),'family-tv-ai-science-'+viewport.width+'.png')});
     await p.evaluate(()=>window.__utterance.onend());
-    assert.match(await p.locator('#agent-title').textContent(),/važno danas/);
+    assert.equal(await p.locator('#agent-title').textContent(),'AI svet');
     assert.equal(await p.locator('#agent-end').isVisible(),false);
-    await p.evaluate(()=>window.__utterance.onend());
+    const expectedLanes=['AI svet','Geopolitički svet','Evropa','Srbija','Hrvatska','Bosna i Hercegovina','Slovenija','Crna Gora','Severna Makedonija'];
+    for(const lane of expectedLanes){
+      assert.equal(await p.locator('#agent-title').textContent(),lane);
+      assert.equal(await p.locator('#agent-script').textContent(),'Nema novih vesti u poslednja 24 sata.');
+      await p.evaluate(()=>window.__utterance.onend());
+    }
     assert.equal(await p.locator('#agent-end').isVisible(),true);
     assert.equal(await p.locator('#edition-replay').isVisible(),true);
     await p.screenshot({path:path.join(os.tmpdir(),'family-tv-ai-replay-'+viewport.width+'.png')});
     await p.locator('#edition-next').click();
     assert.equal(await p.locator('#agent-title').textContent(),'Istraživanja koja pratiš');
-    await p.evaluate(()=>window.__utterance.onend());
-    await p.evaluate(()=>window.__utterance.onend());
+    for(let i=0;i<10;i++)await p.evaluate(()=>window.__utterance.onend());
     assert.equal(await p.locator('#agent-end').isVisible(),true);
     await p.locator('#edition-prev').click();
     assert.equal(await p.locator('#agent-title').textContent(),'Hilversum → Pariz');
-    for(let i=0;i<4;i++)await p.evaluate(()=>window.__utterance.onend());
+    for(let i=0;i<12;i++)await p.evaluate(()=>window.__utterance.onend());
     await p.locator('#edition-replay').click();
     assert.equal(await p.locator('#agent-title').textContent(),'Hilversum → Pariz');
   }else{
@@ -141,8 +145,8 @@ const os=require('node:os');
     await p.clock.fastForward(15000);
     assert.equal(await p.locator('#agent-presenter').getAttribute('data-presenter'),'research');
     await p.clock.fastForward(15000);
-    assert.equal(await p.locator('#agent-presenter').getAttribute('data-presenter'),'news');
-    await p.clock.fastForward(15000);
+    assert.equal(await p.locator('#agent-player').getAttribute('data-editorial-lane'),'ai-world');
+    for(let i=0;i<9;i++)await p.clock.fastForward(20000);
     assert.equal(await p.locator('#agent-end').isVisible(),true);
     await p.clock.fastForward(21000);
     assert.equal(await p.locator('#agent-title').textContent(),'Hilversum → Pariz');
@@ -246,7 +250,7 @@ const os=require('node:os');
   assert.equal(await q.locator('#agent-player').getAttribute('data-editorial'),'linked');
   assert.equal(await q.locator('#pairing-panel').isVisible(),false);
   assert.equal(await q.evaluate(()=>window.__spoken.length),4);
-  await q.evaluate(()=>window.__utterance.onend());
+  for(let i=0;i<9;i++)await q.evaluate(()=>window.__utterance.onend());
   assert.equal(await q.locator('#agent-end').isVisible(),true);
   await q.locator('#edition-replay').click();
   assert.equal(await q.locator('#agent-title').textContent(),'Hilversum → Pariz');
@@ -273,6 +277,20 @@ const os=require('node:os');
   assert.match(await q.evaluate(()=>window.__spoken.at(-1)),/nema potvrđenog sažetka/);
   await q.evaluate(()=>window.__utterance.onend());
   assert.equal(await q.locator('#agent-end').isVisible(),true);
+  await q.goto('file://'+path.resolve('index.html')+'?demo-editorial=linked&demo-countries=NL,RS,NL,bad,UK&demo-stale=RS');
+  assert.deepEqual(await q.evaluate(()=>editorialLanes().map(l=>l.id)),['ai-world','geopolitical-world','europe','country-NL','country-RS','country-GB']);
+  assert.ok(await q.evaluate(()=>agentEditions.every(e=>e.items.filter(i=>i.editorial).length===6)));
+  await q.locator('.row[data-channel="0"] .channel').click();
+  for(let i=0;i<3;i++)await q.evaluate(()=>window.__utterance.onend());
+  const customLanes=['ai-world','geopolitical-world','europe','country-NL','country-RS','country-GB'];
+  for(const id of customLanes){
+    assert.equal(await q.locator('#agent-player').getAttribute('data-editorial-lane'),id);
+    assert.equal(await q.locator('#agent-script').textContent(),id==='country-RS'?'Poslednji potvrđeni podaci nisu dovoljno sveži.':'Nema novih vesti u poslednja 24 sata.');
+    await q.evaluate(()=>window.__utterance.onend());
+  }
+  assert.equal(await q.locator('#agent-end').isVisible(),true);
+  await q.goto('file://'+path.resolve('index.html')+'?demo-countries=');
+  assert.deepEqual(await q.evaluate(()=>editorialLanes().map(l=>l.id)),['ai-world','geopolitical-world','europe']);
   assert.deepEqual(qrErrors,[]);assert.deepEqual(qrRequests,[]);await q.close();
 
  }
