@@ -448,7 +448,7 @@ nav button[aria-pressed=true]{background:#263c52;color:#d9ecff;border-bottom-col
 <section id="list-pair" hidden><h2>Dodaj listu</h2><div class="list-pair-grid">
 <img id="list-qr" width="300" height="300" alt="Demo QR kod, ne otvara stvarno povezivanje">
 <div><strong class="list-step">1. Skeniraj telefonom</strong><p>Skeniraj QR ili unesi kod.</p><div class="list-code" aria-label="Demo kod 482 197">482 197</div><small>Demo kod · nije aktivan</small><strong class="list-step">2. Dodaj listu na telefonu</strong><p>Adresa, fajl ili provajder. Potvrdi na TV-u.</p></div></div>
-<div class="list-actions"><button id="list-phone" class="browse-primary">Prikaži telefon · demo</button><button id="list-manual">Unos daljinskim · demo</button><button data-list-home>Nazad</button></div></section>
+<div class="list-actions"><button id="list-phone" class="browse-primary">Dodaj telefonom</button><button id="list-manual">Unos daljinskim</button><button data-list-home>Nazad</button></div></section>
 <section id="list-intake" hidden><h2 id="intake-title">Dodaj na telefonu</h2><small id="intake-mode">DEMO · Povezan TV · 482 197 (simulacija)</small><p>Odaberi način dodavanja.</p>
 <div class="list-methods"><button data-method="url" aria-pressed="true">M3U adresa</button><button data-method="file" aria-pressed="false">M3U fajl</button><button data-method="provider" aria-pressed="false">Prijava kod provajdera</button></div>
 <div id="intake-example" class="list-example">https://example.invalid/list.m3u</div>
@@ -559,6 +559,30 @@ body.settings-open .app{display:none}
 #subscription-dialog h2,#country-dialog h2{max-width:none;font-size:clamp(36px,8.5vw,58px)}
 #subscription-dialog .list-feature{padding:1.5em}
 #subscription-dialog #list-name{width:65%}}
+
+/* Equal geometry in each action row; fill, never size, expresses importance. */
+#subscription-dialog .list-actions,#subscription-dialog .list-methods,#country-dialog .country-actions,#country-dialog .free-links{
+ display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:stretch;gap:clamp(10px,1vw,20px)
+}
+#subscription-dialog .subscription-fixtures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:clamp(10px,1vw,20px)}
+#subscription-dialog .list-actions{max-width:47vw}#subscription-dialog #list-edit>.list-actions:last-child{max-width:14em}
+#subscription-dialog .list-actions button,#subscription-dialog .list-methods button,#subscription-dialog .subscription-fixtures button,#country-dialog .country-actions button,#country-dialog .free-links a{
+ min-width:0;min-height:clamp(48px,6vh,68px);height:100%;padding:.55em .75em;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;font-size:inherit;font-weight:600;white-space:normal
+}
+#subscription-dialog .list-actions button.browse-primary,#subscription-dialog .list-methods button.browse-primary,#country-dialog .country-actions button.browse-primary{min-height:clamp(48px,6vh,68px)}
+#subscription-dialog .list-feature button{min-height:clamp(48px,6vh,68px);width:min(100%,14em);font-size:inherit;display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:.55em .75em;line-height:1.2}
+#subscription-dialog .settings-top button,#country-dialog .settings-top button,#subscription-dialog .subscription-row button,#subscription-dialog #subscription-back,#subscription-dialog #list-rename,#subscription-dialog #list-name,#country-dialog #country-search{min-height:48px}
+#subscription-dialog button[aria-pressed=true]{border-width:1px;box-shadow:inset 0 0 0 1px #d5ebff}
+.settings-page :is(button,input,summary,a[href]){scroll-margin:20px;position:relative}
+#subscription-dialog button:focus,#country-dialog button:focus,#country-dialog .free-links a:focus,#subscription-dialog summary:focus,#subscription-dialog input:not([type=checkbox]):focus,#country-dialog #country-search:focus{
+ outline:3px solid #eaf6ff;outline-offset:3px;box-shadow:0 0 0 7px #66b9ff66,0 6px 24px #02071188;z-index:5
+}
+#subscription-dialog label:focus-within,#country-dialog #country-options label:focus-within{outline:3px solid #eaf6ff;outline-offset:3px;box-shadow:0 0 0 6px #66b9ff55;border-radius:4px;z-index:5}
+#subscription-dialog #list-countries label{padding:.35em .6em;border:1px solid #6b91b644}
+#subscription-dialog input[type=checkbox]:focus,#country-dialog input[type=checkbox]:focus{outline:2px solid #eaf6ff;outline-offset:2px}
+@media(max-width:850px){#subscription-dialog .list-actions,#subscription-dialog .list-methods,#subscription-dialog .subscription-fixtures,#country-dialog .country-actions,#country-dialog .free-links{max-width:none;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr}
+#subscription-dialog .list-actions button,#subscription-dialog .list-methods button,#subscription-dialog .subscription-fixtures button,#country-dialog .country-actions button,#country-dialog .free-links a{min-height:48px}
+}
 </style>
 <dialog id="ordinary-demo" aria-label="Demonstracija celog ekrana za običan TV kanal"><img id="ordinary-image" alt="Lokalna ilustracija demonstrativnog programa"><header><span>FT / FAMILY TV</span><strong>DEMO · NIJE STVARNI VIDEO</strong><button id="ordinary-close">Nazad ×</button></header><span id="ordinary-clean-label">DEMO · lokalna programska ilustracija</span><div class="ordinary-info"><div class="ordinary-label"><span id="ordinary-channel"></span><span class="ordinary-live" id="ordinary-live">● SADA · DEMO</span><span id="ordinary-category"></span></div><h1 id="ordinary-title"></h1><div class="ordinary-progress"><span id="ordinary-start">10:30</span><div><i></i></div><span id="ordinary-end">11:30</span></div><p>Lokalna ilustracija programa. Reprodukcija i stvarni TV raspored nisu provereni.</p><div class="ordinary-actions"><button id="ordinary-guide">TV vodič</button><button id="ordinary-browse">Pregledaj sadržaj</button></div></div></dialog>
 <style>
@@ -783,11 +807,11 @@ function renderSubscriptions(){
  for(const id of privateSubscriptionFixtures){
   const row=document.createElement('div');row.className='subscription-row';
   const label=document.createElement('span');label.textContent=listMetadataFor(id).name+' · '+listMetadataFor(id).countries.size+' zemlje · TV vodič automatski';
-  const edit=button('Uredi','',{'aria-label':'Uredi '+listMetadataFor(id).name});edit.onclick=()=>openListEdit(id);
+  const edit=button('Uredi','',{'aria-label':'Uredi '+listMetadataFor(id).name,'data-list-edit-id':id});edit.onclick=()=>openListEdit(id);
   row.append(label,edit);root.append(row)
  }
 }
-function openListEdit(id){if(!privateSubscriptionFixtures.includes(id))return;listEditId=id;const m=listMetadataFor(id);$('list-edit-name').textContent=m.name;$('list-name').value=m.name;$('list-edit-status').textContent='';document.querySelectorAll('[data-list-country]').forEach(x=>x.checked=m.countries.has(x.dataset.listCountry));updateListOrder();listStep('list-edit','list-name')}
+function openListEdit(id,focusId='list-name'){if(!privateSubscriptionFixtures.includes(id))return;listEditId=id;const m=listMetadataFor(id);$('list-edit-name').textContent=m.name;$('list-name').value=m.name;$('list-edit-status').textContent='';document.querySelectorAll('[data-list-country]').forEach(x=>x.checked=m.countries.has(x.dataset.listCountry));updateListOrder();listStep('list-edit',focusId)}
 function updateListOrder(){const i=privateSubscriptionFixtures.indexOf(listEditId);$('list-up').disabled=i<=0;$('list-down').disabled=i<0||i===privateSubscriptionFixtures.length-1}
 function moveList(offset){const i=privateSubscriptionFixtures.indexOf(listEditId),next=i+offset;if(i<0||next<0||next>=privateSubscriptionFixtures.length)return;[privateSubscriptionFixtures[i],privateSubscriptionFixtures[next]]=[privateSubscriptionFixtures[next],privateSubscriptionFixtures[i]];updateListOrder();$('list-edit-status').textContent='Redosled je promenjen.';if(document.activeElement.disabled)$('list-refresh').focus()}
 function updateSubscriptionSelection(){
@@ -800,11 +824,11 @@ let activeListStep='lists-home',settingsReturnFocus='country-settings';
 function listStep(id,focusId){activeListStep=id;$('subscription-dialog').dataset.step=id;for(const k of listSteps)$(k).hidden=k!==id;$('list-progress').textContent=({'list-pair':'1 / 3  ·  Poveži uređaj','list-intake':'2 / 3  ·  Dodaj listu','list-preview':'3 / 3  ·  Potvrdi na TV-u','list-edit':'MOJE LISTE  /  UREDI','list-delete':'MOJE LISTE  /  UKLANJANJE','lists-home':'PREGLED  /  PODEŠAVANJA'})[id];$('subscription-dialog').scrollTop=0;$(focusId)?.focus()}
 function showSettingsPage(id){for(const k of ['country-dialog','subscription-dialog'])$(k).hidden=k!==id;document.body.classList.add('settings-open');$(id).scrollTop=0;clearTimeout(idleTimer)}
 function closeSettingsPage(id){$(id).hidden=true;if($('country-dialog').hidden&&$('subscription-dialog').hidden){document.body.classList.remove('settings-open');$(settingsReturnFocus).focus();resetIdle()}}
-function listBack(){switch(activeListStep){case 'list-pair':case 'list-edit':openListHome();break;case 'list-intake':openListPair();break;case 'list-preview':openListIntake(listIntakeMode);break;case 'list-delete':openListEdit(listEditId);break;default:closeSettingsPage('subscription-dialog');showCountrySettings()}}
+function listBack(){switch(activeListStep){case 'list-pair':openListHome();break;case 'list-edit':openListHome(listEditId);break;case 'list-intake':openListPair(listIntakeMode==='manual'?'list-manual':'list-phone');break;case 'list-preview':openListIntake(listIntakeMode,'subscription-check');break;case 'list-delete':openListEdit(listEditId,'list-remove');break;default:closeSettingsPage('subscription-dialog');showCountrySettings();$('country-subscriptions').focus()}}
 
-function openListHome(){listApprovedFixture=null;renderSubscriptions();listStep('lists-home','list-add')}
-function openListPair(){listApprovedFixture=null;$('list-qr').src=$('pairing-qr').src;listStep('list-pair','list-phone')}
-function openListIntake(mode){listIntakeMode=mode;listApprovedFixture=null;$('intake-title').textContent=mode==='phone'?'Dodaj na telefonu':'Dodaj daljinskim';$('intake-mode').textContent=mode==='phone'?'DEMO · Povezan TV · 482 197 (simulacija)':'DEMO · Ručni unos (simulacija)';$('subscription-attest').checked=false;updateSubscriptionSelection();setIntakeMethod('url');listStep('list-intake','subscription-fixtures');$('list-intake').querySelector('[data-method=url]').focus()}
+function openListHome(focusListId=null){listApprovedFixture=null;renderSubscriptions();listStep('lists-home','list-add');if(typeof focusListId==='string')$('subscription-private').querySelector('[data-list-edit-id='+CSS.escape(focusListId)+']')?.focus()}
+function openListPair(focusId='list-phone'){listApprovedFixture=null;$('list-qr').src=$('pairing-qr').src;listStep('list-pair',typeof focusId==='string'?focusId:'list-phone')}
+function openListIntake(mode,focusId){listIntakeMode=mode;listApprovedFixture=null;$('intake-title').textContent=mode==='phone'?'Dodaj na telefonu':'Dodaj daljinskim';$('intake-mode').textContent=mode==='phone'?'DEMO · Povezan TV · 482 197 (simulacija)':'DEMO · Ručni unos (simulacija)';$('subscription-attest').checked=false;updateSubscriptionSelection();setIntakeMethod('url');listStep('list-intake',focusId||'subscription-fixtures');if(!focusId)$('list-intake').querySelector('[data-method=url]').focus()}
 function setIntakeMethod(method){$('provider-demo-fields').hidden=method!=='provider';document.querySelectorAll('[data-method]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.method===method)));$('intake-example').textContent={url:'https://example.invalid/list.m3u',file:'moja-lista.m3u · primer fajla',provider:'Moj provajder · primer podešavanja'}[method]}
 function openSubscriptions(){
  showSettingsPage('subscription-dialog');openListHome()
@@ -935,9 +959,9 @@ $('subscription-back').onclick=showCountrySettings;$('list-free').onclick=showCo
 $('list-add').onclick=openListPair;
 $('list-phone').onclick=()=>openListIntake('phone');
 $('list-manual').onclick=()=>openListIntake('manual');
-$('list-pair-back').onclick=openListPair;
+$('list-pair-back').onclick=()=>openListPair(listIntakeMode==='manual'?'list-manual':'list-phone');
 $('list-retry').onclick=()=>openListIntake(listIntakeMode);
-document.querySelectorAll('[data-list-home]').forEach(b=>b.onclick=openListHome);
+document.querySelectorAll('[data-list-home]').forEach(b=>b.onclick=()=>openListHome(activeListStep==='list-edit'?listEditId:null));
 document.querySelectorAll('[data-method]').forEach(b=>b.onclick=()=>setIntakeMethod(b.dataset.method));
 document.querySelectorAll('[data-sub-fixture]').forEach(b=>b.onclick=()=>{selectedSubscriptionFixture=b.dataset.subFixture;$('subscription-attest').checked=false;updateSubscriptionSelection()});
 $('subscription-check').onclick=()=>{const result=assessSubscriptionFixture(subscriptionFixtureRegistry[selectedSubscriptionFixture],$('subscription-attest').checked);showSubscriptionResult(result);listApprovedFixture=result.status==='accepted'?selectedSubscriptionFixture:null;$('list-preview-name').textContent=subscriptionFixtureRegistry[selectedSubscriptionFixture].name;$('list-summary').hidden=!listApprovedFixture;$('list-confirm').hidden=!listApprovedFixture;listStep('list-preview',listApprovedFixture?'list-confirm':'list-retry')};
@@ -947,16 +971,29 @@ document.querySelectorAll('[data-list-country]').forEach(x=>x.onchange=()=>{cons
 $('list-refresh').onclick=()=>{$('list-edit-status').textContent='Demo · kanali i TV vodič nisu učitani.'};
 $('list-up').onclick=()=>moveList(-1);$('list-down').onclick=()=>moveList(1);
 $('list-remove').onclick=()=>listStep('list-delete','list-delete-cancel');
-$('list-delete-cancel').onclick=()=>openListEdit(listEditId);
+$('list-delete-cancel').onclick=()=>openListEdit(listEditId,'list-remove');
 $('list-delete-confirm').onclick=()=>{privateSubscriptionFixtures=privateSubscriptionFixtures.filter(x=>x!==listEditId);listMetadata.delete(listEditId);listEditId=null;openListHome()};
 $('list-reverify').onclick=()=>{selectedSubscriptionFixture=listEditId;privateSubscriptionFixtures=privateSubscriptionFixtures.filter(x=>x!==listEditId);listMetadata.delete(listEditId);listEditId=null;renderSubscriptions();openListIntake('manual')};
 
-$('subscription-dialog').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();listBack();return}let b=[...$('subscription-dialog').querySelectorAll('input,button,summary,a[href]')].filter(el=>el.getClientRects().length&&!el.disabled);let i=b.indexOf(document.activeElement);if(e.key==='Enter'&&document.activeElement?.type==='checkbox'){e.preventDefault();document.activeElement.click()}else if(['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key)&&!( ['list-name','country-search'].includes(document.activeElement?.id)&&['ArrowLeft','ArrowRight'].includes(e.key))){e.preventDefault();b[Math.max(0,Math.min(b.length-1,i+(['ArrowDown','ArrowRight'].includes(e.key)?1:-1)))].focus()}});
+function settingsRemoteKey(e,page,onBack){
+ if(e.key==='Escape'){e.preventDefault();e.stopPropagation();onBack();return}
+ const a=document.activeElement,keys=['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'];
+ if(e.key==='Enter'&&a?.type==='checkbox'){e.preventDefault();a.click();return}
+ if(!keys.includes(e.key)||(['list-name','country-search'].includes(a?.id)&&['ArrowLeft','ArrowRight'].includes(e.key)))return;
+ e.preventDefault();e.stopPropagation();
+ const controls=[...page.querySelectorAll('input,button,summary,a[href]')].filter(el=>el.getClientRects().length&&!el.disabled&&!el.closest('[hidden]'));
+ if(!controls.includes(a)){controls[0]?.focus();return}
+ const r=a.getBoundingClientRect(),cx=r.x+r.width/2,cy=r.y+r.height/2,vertical=e.key==='ArrowDown'||e.key==='ArrowUp',sign=e.key==='ArrowDown'||e.key==='ArrowRight'?1:-1;
+ const choices=controls.filter(el=>el!==a).map(el=>{const b=el.getBoundingClientRect(),dx=b.x+b.width/2-cx,dy=b.y+b.height/2-cy;return {el,primary:sign*(vertical?dy:dx),cross:Math.abs(vertical?dx:dy),aligned:vertical?Math.min(r.right,b.right)>Math.max(r.left,b.left):Math.min(r.bottom,b.bottom)>Math.max(r.top,b.top)}}).filter(x=>x.primary>5);
+ const candidates=choices.some(x=>x.aligned)?choices.filter(x=>x.aligned):choices;
+ candidates.sort((x,y)=>(x.primary+x.cross*3)-(y.primary+y.cross*3));candidates[0]?.el.focus()
+}
+$('subscription-dialog').addEventListener('keydown',e=>settingsRemoteKey(e,$('subscription-dialog'),listBack));
 
 $('epg-demo').onclick=()=>{demoEpg=!demoEpg;state.shift=0;render();$('epg-demo').focus()};
 $('country-settings').onclick=()=>{settingsReturnFocus='country-settings';showCountrySettings()};$('free-channels-entry').onclick=()=>{settingsReturnFocus='free-channels-entry';showCountrySettings()};$('country-back').onclick=()=>closeSettingsPage('country-dialog');$('country-done').onclick=commitCountrySelection;
 
-$('country-dialog').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeSettingsPage('country-dialog');return}let b=[...$('country-dialog').querySelectorAll('input,button,summary,a[href]')].filter(el=>el.getClientRects().length&&!el.disabled);let i=b.indexOf(document.activeElement);if(e.key==='Enter'&&document.activeElement?.type==='checkbox'){e.preventDefault();document.activeElement.click()}else if(['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key)&&!( ['list-name','country-search'].includes(document.activeElement?.id)&&['ArrowLeft','ArrowRight'].includes(e.key))){e.preventDefault();b[Math.max(0,Math.min(b.length-1,i+(['ArrowDown','ArrowRight'].includes(e.key)?1:-1)))].focus()}});
+$('country-dialog').addEventListener('keydown',e=>settingsRemoteKey(e,$('country-dialog'),()=>closeSettingsPage('country-dialog')));
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));$('browse-watch').onclick=()=>scheduledGenre(selectedBrowseProgramme)?openScheduledProgramme(selectedBrowseProgramme):openOrdinaryDemo(selectedBrowseProgramme,'Program · demo');$('watch').onclick=()=>open('watch');$('preview').onclick=()=>open('watch');$('evidence').onclick=()=>open('evidence');$('favorite').onclick=()=>{state.favs.has(state.channel)?state.favs.delete(state.channel):state.favs.add(state.channel);if(state.tab==='fav'&&!state.favs.has(state.channel)){state.channel=list()[0]?.id??0;render()}else updateHero()};$('prev').onclick=()=>{state.shift=Math.max(-4,state.shift-1);renderTimeline();renderRows()};$('next').onclick=()=>{state.shift=Math.min(4,state.shift+1);renderTimeline();renderRows()};$('now').onclick=()=>{state.shift=0;renderTimeline();renderRows()};$('close').onclick=()=>$('modal').close();
 let editorialState=({'linked':'linked','unavailable':'unavailable'})[new URLSearchParams(location.search).get('demo-editorial')]||'unlinked';
 const agentItems=[

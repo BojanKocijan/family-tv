@@ -7,6 +7,15 @@ const os=require('node:os');
  let screens=0;
  for(const viewport of [{width:1920,height:1080},{width:1280,height:720}]){
   const p=await browser.newPage({viewport,deviceScaleFactor:1});
+  async function equalActions(selector,count){
+    const sizes=await p.locator(selector).evaluateAll(els=>els.filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return [r.width,r.height]}));
+    assert.equal(sizes.length,count);assert.ok(sizes.every(([w,h])=>w>=44&&h>=44&&Math.abs(w-sizes[0][0])<1.1&&Math.abs(h-sizes[0][1])<1.1),JSON.stringify({selector,sizes}));
+  }
+  async function visibleFocus(selector){
+    assert.equal(await p.locator(selector).evaluate(e=>e===document.activeElement),true);
+    const f=await p.locator(selector).evaluate(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return {outline:s.outlineStyle,width:parseFloat(s.outlineWidth),shadow:s.boxShadow,inside:r.left>=7&&r.top>=7&&r.right<=innerWidth-7&&r.bottom<=innerHeight-7}});
+    assert.equal(f.outline,'solid');assert.ok(f.width>=3&&f.shadow!=='none'&&f.inside,JSON.stringify(f));
+  }
   const requested=[];await p.route('http://**/*',r=>{requested.push(r.request().url());r.abort()});await p.route('https://**/*',r=>{requested.push(r.request().url());r.abort()});const errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.addInitScript(({hasVoice})=>{
     window.__spoken=[];window.__cancelled=0;window.__paused=0;window.__resumed=0;
@@ -271,6 +280,8 @@ const os=require('node:os');
   assert.equal(await p.locator('.app').isVisible(),false);
   assert.match(await p.locator('#country-dialog h2').textContent(),/Besplatni kanali/);
   assert.match(await p.locator('#country-dialog .free-feature').textContent(),/NASA Live.*ESA Web TV.*Sky News/s);
+  await equalActions('#country-dialog .country-actions button',2);
+  await equalActions('#country-dialog .free-links a',3);
   assert.match(await p.locator('#country-dialog .free-feature').evaluate(e=>getComputedStyle(e).backgroundImage),/settings-world.webp/);
   const localSettingsArt=await p.evaluate(async()=>Promise.all(['pair','world','manage'].map(async name=>{const img=new Image();img.src='art/settings-'+name+'.webp';await img.decode();return [img.naturalWidth,img.naturalHeight]})));
   assert.deepEqual(localSettingsArt,[[724,724],[724,724],[724,724]]);
@@ -311,15 +322,28 @@ const os=require('node:os');
   }
   assert.equal(await p.evaluate(()=>assessSubscriptionFixture({...subscriptionFixtureRegistry.authorized,evidence:'https://other.invalid/terms'},true).status),'review');
   assert.match(await p.locator('#lists-home').textContent(),/Moje liste/);
+  await equalActions('#lists-home .list-feature button',2);
   await p.keyboard.press('Enter'); // Add list on TV remote
   assert.equal(await p.locator('#list-pair').isVisible(),true);
   assert.match(await p.locator('#list-progress').textContent(),/1 \/ 3/);
   assert.match(await p.locator('.settings-visual').evaluate(e=>getComputedStyle(e).backgroundImage),/settings-pair.webp/);
   assert.match(await p.locator('#list-pair').textContent(),/482 197/);
+  await equalActions('#list-pair .list-actions button',3);
+  await visibleFocus('#list-phone');
+  await p.keyboard.press('ArrowRight');await visibleFocus('#list-manual');
+  await p.screenshot({path:path.join(os.tmpdir(),'family-tv-add-list-focus-'+viewport.width+'.png')});
+  await p.keyboard.press('ArrowLeft');await visibleFocus('#list-phone');
+  await p.keyboard.press('Escape');await visibleFocus('#list-add');await p.keyboard.press('Enter');
+  await visibleFocus('#list-phone');
+
   await p.screenshot({path:path.join(os.tmpdir(),'family-tv-add-list-'+viewport.width+'.png')});
   await p.keyboard.press('Enter'); // Simulated phone
   assert.equal(await p.locator('#list-intake').isVisible(),true);
   assert.match(await p.locator('#list-progress').textContent(),/2 \/ 3/);
+  await equalActions('#list-intake .list-methods button',3);
+  await equalActions('#list-intake .subscription-fixtures button',4);
+  await visibleFocus('[data-method=url]');await p.keyboard.press('ArrowRight');await visibleFocus('[data-method=file]');await p.keyboard.press('ArrowLeft');await visibleFocus('[data-method=url]');
+
   await p.keyboard.press('Escape');assert.equal(await p.locator('#list-pair').isVisible(),true);await p.keyboard.press('Enter');
   for(const method of ['file','provider','url']){
     await p.locator('[data-method='+method+']').click();
@@ -350,6 +374,8 @@ const os=require('node:os');
   assert.match(await p.locator('#list-progress').textContent(),/3 \/ 3/);
   assert.equal(await p.locator('.subscription-row').count(),0);
   assert.match(await p.locator('#list-summary').textContent(),/12.*kanala/s);
+  await equalActions('#list-preview .list-actions button',3);
+  await visibleFocus('#list-confirm');
   await p.screenshot({path:path.join(os.tmpdir(),'family-tv-list-preview-'+viewport.width+'.png')});
   await p.keyboard.press('Enter'); // Confirm on TV
   assert.equal(await p.locator('.subscription-row').count(),1);
@@ -361,9 +387,12 @@ const os=require('node:os');
   await p.locator('#list-rename').click();
   await p.locator('[data-list-country=RS]').uncheck();
   await p.locator('#list-refresh').click();
+  await equalActions('#list-edit .edit-actions button',4);
+  await p.locator('#list-refresh').focus();await visibleFocus('#list-refresh');await p.keyboard.press('ArrowRight');await visibleFocus('#list-remove');await p.keyboard.press('ArrowLeft');await visibleFocus('#list-refresh');
   await p.screenshot({path:path.join(os.tmpdir(),'family-tv-list-edit-'+viewport.width+'.png')});
   await p.locator('#list-edit [data-list-home]').click();
   assert.match(await p.locator('.subscription-row').textContent(),/Porodična lista.*1 zemlje/);
+  await visibleFocus('[data-list-edit-id=authorized]');
   // Add a second approved fixture and reorder both using the remote.
   await p.locator('#list-add').click();await p.locator('#list-manual').click();
   assert.match(await p.locator('#intake-title').textContent(),/daljinskim/);
@@ -375,8 +404,9 @@ const os=require('node:os');
   await p.locator('#list-edit [data-list-home]').click();
   assert.match(await p.locator('.subscription-row').first().textContent(),/Druga TV lista/);
   await p.locator('.subscription-row button').first().click();await p.locator('#list-remove').click();
+  await equalActions('#list-delete .list-actions button',2);await visibleFocus('#list-delete-cancel');
   await p.keyboard.press('Enter'); // cancel removal (default focus)
-  assert.equal(await p.locator('#list-edit').isVisible(),true);
+  assert.equal(await p.locator('#list-edit').isVisible(),true);await visibleFocus('#list-remove');
   await p.locator('#list-remove').click();await p.keyboard.press('ArrowRight');await p.keyboard.press('Enter');
   assert.equal(await p.locator('.subscription-row').count(),1);
   await p.locator('.subscription-row button').click();
