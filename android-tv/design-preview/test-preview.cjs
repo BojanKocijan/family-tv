@@ -1,0 +1,46 @@
+const { chromium }=require('playwright');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const os=require('node:os');
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ let screens=0;
+ for(const viewport of [{width:1920,height:1080},{width:1280,height:720}]){
+  const p=await browser.newPage({viewport,deviceScaleFactor:1});
+  const errors=[];p.on('pageerror',e=>errors.push(e.message));
+  await p.goto('file://'+path.resolve('index.html'));
+  await p.screenshot({path:path.join(os.tmpdir(),'family-tv-guide-'+viewport.width+'.png')});
+  assert.equal(await p.locator('.row').count(),15);
+  assert.equal(await p.locator('#hero-channel').textContent(),'N1 Srbija');
+  await p.keyboard.press('ArrowDown');
+  assert.equal(await p.locator('#hero-channel').textContent(),'Nova S');
+  await p.keyboard.press('ArrowRight');
+  assert.equal(await p.locator('#hero-title').textContent(),'Razgovor');
+  await p.keyboard.press('Enter');
+  assert.equal(await p.locator('#modal').evaluate(x=>x.open),true);
+  assert.equal(await p.locator('#official').getAttribute('href'),'https://n1nova.live/novas-uzivo.html');
+  await p.keyboard.press('Escape');
+  await p.locator('#favorite').click();
+  await p.locator('[data-tab=fav]').click();
+  assert.equal(await p.locator('.row').count(),1);
+  await p.locator('[data-tab=tv]').click();
+  await p.locator('[data-group="Holandija"]').click();
+  assert.equal(await p.locator('.row').count(),5);
+  await p.locator('#next').click();
+  assert.match(await p.locator('#timeline').textContent(),/12:30/);
+  await p.locator('#now').click();
+  assert.match(await p.locator('#timeline').textContent(),/10:30/);
+  await p.locator('[data-tab=for-you]').click();
+  await p.waitForTimeout(400);
+  await p.screenshot({path:path.join(os.tmpdir(),'family-tv-for-you-'+viewport.width+'.png')});
+  await p.locator('[data-topic="AI i tehnologija"]').click();
+  assert.equal(await p.locator('#modal-title').textContent(),'AI i tehnologija');
+  assert.equal(await p.locator('#official').isVisible(),false);
+  await p.locator('#close').click();
+  assert.equal(await p.locator('#modal').evaluate(x=>x.open),false);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  assert.deepEqual(errors,[]);
+  screens++;await p.close();
+ }
+ await browser.close();console.log('PASS: 2 TV resolutions; D-pad, source dialog, favorites, group navigation, time navigation, topic demo, no page errors, no horizontal overflow');
+})().catch(err=>{console.error(err);process.exit(1)});
