@@ -115,3 +115,6 @@ Osnovni TV plejer, legalne liste, izbor zemalja i automatski EPG su **samostalni
 
 
 **Daljinski i geometrija akcija:** U istom redu dugmad imaju jednaku širinu, visinu i unutrašnji razmak (min. 48 px), a primarna akcija se razlikuje samo bojom. Odvojene stranice grupe pružaju jasan, kontrastan hladno-plavi fokus sa belim 3 px prstenom i rezervisanim razmakom. D-pad bira stvarnu prostornu poziciju, sa prednošću za isti red/kolonu, preskačući nedostupna ili skrivena dugmad. Back vraća prethodnu stranicu i logičnu akciju (npr. iz Uredi na isti izabrani red, iz Ukloni na Ukloni listu, iz unosa na telefon/daljinski). Tekstualna polja zadržavaju normalno kretanje kursora. Test: mere jednakih grupa i ciljeva, vidljiv fokus i D-pad kretanje u stvarnom browser prikazu na oba TV formata.
+
+
+**TV navigacija:** Uobičajeni Back se ne pojavljuje među glavnim akcijama. Fizički taster Back je primaran na TV-u (u browser pilotu Escape); kompaktna strelica i naslov prethodnog ekrana su u gornjem levom uglu kao dostupna alternativna web navigacija. Potvrda uklanjanja zadržava posebno dugme „Zadrži listu”. Back vraća prethodnu stranicu i logičan fokus, ne šalje nepotvrđenu listu. Pristup prati [Android TV navigacione smernice](https://developer.android.com/training/tv/get-started/navigation), a native Back ostaje za verifikaciju na stvarnom Google TV uređaju.
