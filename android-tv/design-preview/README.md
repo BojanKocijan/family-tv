@@ -28,3 +28,11 @@ The same self-hosted Archivo variable display face as Political Multiverse (SIL 
 
 ## Glass copy surfaces
 Adapted from Political Multiverse's StoryFeed.css image-copy treatment: blur(22px) saturate(1.2), a translucent blue-grey tint and a feathered mask. Behind text over imagery only (briefing, itinerary, Ambient, browse, personal briefing and image cards). No hard-edged new cards, no blur over the host, and a dark contrast fallback without backdrop-filter.
+
+### Javni katalog i filter zemalja
+
+TV vodič i pregled koriste javni katalog iz korena repozitorijuma, a ne 15 demonstrativnih kanala. Početni lokalni snimak sadrži 81 zapis (naziv, postojeći EPG identitet i izvorna grupa, bez AV adresa ili ličnih podataka). HTTPS prikaz pokušava jednom da osveži isključivo metapodatke iz `main/tv.m3u`; lokalna ili nedostupna mreža zadržava snimak. Grupisanje koristi izričitu zemlju iz metapodataka/izvorne grupe ili izričit prefiks u grupi Širi region. Jezik ili zemlja EPG izvora nije dokaz porekla. Tematske grupe ostaju zasebne.
+
+Jedino podešavanje sadržaja je izbor zemalja, zapamćen u lokalnom skladištu uređaja; zemlje bez zapisa nisu lažno popunjene. Moj kanal 00 je zaseban i nije predmet izbora zemalja. Obični kanali ne zavise od prijave u My Life. Zvanične stranice za gledanje ostaju odvojene od M3U kataloga. EPG je odvojen: raspored nije učitan u ovom UX pilotu; postojeći identiteti su sačuvani. Nema reprodukcije, učitavanja AV manifesta, daljinskih logotipa ili video/audio segmenata. Raniji linkovi nisu pojedinačno potvrđeni za reprodukciju i deljenje iz NL.
+
+Potencijalni budući izvor metapodataka: [Nexonic IPTV policy](https://github.com/nexonic-technologies/nexonic-iptv/blob/main/docs/SOURCE_POLICY.md). Razmatrati samo zvanični sloj uz dokaz ovlašćenja emitera, prava za zaseban plejer i geografsku dostupnost; community sloj i kompletna mešovita lista se ne uvoze. Nijedan novi kanal nije automatski dodat.
