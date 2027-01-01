@@ -8,6 +8,11 @@ const os=require('node:os');
  for(const viewport of [{width:1920,height:1080},{width:1280,height:720}]){
   const p=await browser.newPage({viewport,deviceScaleFactor:1});
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
+  await p.addInitScript(({hasVoice})=>{
+    window.__spoken=[];window.__cancelled=0;
+    Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>hasVoice?[{lang:'sr-RS',localService:true}]:[],speak:u=>window.__spoken.push(u.text),cancel:()=>window.__cancelled++}});
+    Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:function(text){this.text=text}});
+  },{hasVoice:viewport.width===1920});
   await p.goto('file://'+path.resolve('index.html'));
   await p.screenshot({path:path.join(os.tmpdir(),'family-tv-guide-'+viewport.width+'.png')});
   assert.equal(await p.locator('.row').count(),15);
@@ -48,6 +53,20 @@ const os=require('node:os');
   assert.equal(await p.locator('#official').isVisible(),false);
   await p.locator('#close').click();
   assert.equal(await p.locator('#modal').evaluate(x=>x.open),false);
+  await p.locator('#read-brief').click();
+  if(viewport.width===1920){
+    assert.match(await p.evaluate(()=>window.__spoken[0]),/Primer: putovanje je uskoro/);
+    assert.equal(await p.locator('#read-brief').textContent(),'Zaustavi briefing');
+    await p.locator('#read-brief').click();
+    assert.equal(await p.evaluate(()=>window.__cancelled),1);
+  }else{
+    assert.match(await p.locator('#brief-status').textContent(),/nije dostupan/);
+    assert.equal(await p.evaluate(()=>window.__spoken.length),0);
+  }
+  await p.locator('#brief-sources').click();
+  assert.equal(await p.locator('#modal-title').textContent(),'Odakle dolazi briefing?');
+  assert.equal(await p.locator('#official').isVisible(),false);
+  await p.keyboard.press('Escape');
   await p.locator('#news-ambient').click();
   assert.equal(await p.locator('#ambient-kind').textContent(),'VESTI / DOKAZI');
   await p.locator('#ambient-art').evaluate(im=>im.decode());
@@ -97,5 +116,5 @@ const os=require('node:os');
   assert.deepEqual(errors,[]);
   screens++;await p.close();
  }
- await browser.close();console.log('PASS: 2 TV resolutions; D-pad, source dialog, favorites, group navigation, time navigation, topic demo, browse rails, remote focus, manual/idle ambient and return, private My Day demo, distinct TV/news/day ambient and four themed image transitions, no page errors, no horizontal overflow');
+ await browser.close();console.log('PASS: 2 TV resolutions; D-pad, source dialog, favorites, group navigation, time navigation, topic demo, browse rails, remote focus, manual/idle ambient and return, private My Day demo, mocked local-only briefing read/stop and unavailable fallback, distinct TV/news/day ambient and four themed image transitions, no page errors, no horizontal overflow');
 })().catch(err=>{console.error(err);process.exit(1)});
