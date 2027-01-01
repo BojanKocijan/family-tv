@@ -365,6 +365,58 @@ const os=require('node:os');
   // No interest selected means no optional culture/sport lanes.
   await q.goto('file://'+path.resolve('index.html')+'?demo-countries=RS');
   assert.deepEqual(await q.evaluate(()=>editorialLanes().map(l=>l.id)),['ai-world','geopolitical-world','europe','country-RS']);
+  // Source-selected My Life categories: no real mail, raw profile, or shared-TV sensitive details.
+  assert.deepEqual(await q.evaluate(()=>personalLanes()),[]);
+  await q.goto('file://'+path.resolve('index.html')+'?demo-editorial=linked&demo-countries=RS&demo-personal=career,obligations,health,finance,family,children,career,unknown');
+  assert.deepEqual(await q.evaluate(()=>personalLanes().map(x=>x.id)),['personal-career','personal-obligations','personal-private']);
+  assert.ok(await q.evaluate(()=>agentEditions.every(e=>e.items.filter(i=>i.personalCategory).length===3)));
+  await q.locator('.row[data-channel="0"] .channel').click();
+  for(let i=0;i<3;i++)await q.evaluate(()=>window.__utterance.onend());
+  assert.equal(await q.locator('#agent-player').getAttribute('data-personal-category'),'career');
+  assert.equal(await q.locator('#agent-title').textContent(),'Poslovne prilike');
+  assert.match(await q.locator('#agent-script').textContent(),/Demo: nova poslovna prilika/);
+  assert.match(await q.locator('#agent-kicker').textContent(),/MY LIFE.*KARIJERA.*DEMO/);
+  assert.doesNotMatch(await q.locator('#agent-script').textContent(),/€|salary|@|plata|prihod|iznos/i);
+  await q.screenshot({path:path.join(os.tmpdir(),'family-tv-career-'+viewport.width+'.png')});
+  await q.evaluate(()=>window.__utterance.onend());
+  assert.equal(await q.locator('#agent-title').textContent(),'Predstojeće obaveze');
+  await q.evaluate(()=>window.__utterance.onend());
+  assert.equal(await q.locator('#agent-player').getAttribute('data-personal-category'),'private');
+  assert.equal(await q.locator('#agent-title').textContent(),'Privatni podsetnik');
+  assert.equal(await q.locator('#agent-script').textContent(),'Detalji su dostupni samo u My Life-u na tvom telefonu.');
+  assert.doesNotMatch(await q.locator('.agent-copy').textContent().then(x=>x.split('Demo privatni sažetak')[0]),/zdravstven|finansij|deca|porodič|plata|€|@/i);
+  await q.evaluate(()=>window.__utterance.onend());
+  assert.equal(await q.locator('#agent-player').getAttribute('data-personal-category'),'');
+  assert.equal(await q.locator('#agent-player').getAttribute('data-editorial-lane'),'ai-world');
+  assert.ok(await q.evaluate(()=>agentEditions.every(e=>e.items.filter(i=>i.editorial).map(i=>i.id).join(',')==='ai-world,geopolitical-world,europe,country-RS')));
+  // Read-only action handoff appears only for source-marked items; no approve/action controls on the TV.
+  await q.goto('file://'+path.resolve('index.html')+'?demo-editorial=linked&demo-countries=RS&demo-personal=career,health&demo-actions=travel,research,career,health');
+  await q.locator('.row[data-channel="0"] .channel').click();
+  assert.equal(await q.locator('#personal-action').isVisible(),true);
+  assert.equal(await q.locator('#personal-action button,#personal-action a,#personal-action input').count(),0);
+  assert.match(await q.locator('#personal-action').textContent(),/Pregled i potvrda su samo u aplikaciji/);
+  assert.match(await q.locator('#personal-action-qr').getAttribute('src'),/^data:image\/svg\+xml;base64,/);
+  await q.locator('#personal-action-qr').evaluate(img=>img.decode());
+  await q.evaluate(()=>window.__utterance.onend());
+  await q.clock.fastForward(9000);
+  assert.equal(await q.locator('#agent-title').textContent(),'Hilversum → Pariz');
+  await q.clock.fastForward(1100);
+  assert.equal(await q.locator('#agent-title').textContent(),'12°');
+  assert.equal(await q.locator('#personal-action').isVisible(),false);
+  await q.evaluate(()=>window.__utterance.onend());
+  assert.equal(await q.locator('#agent-title').textContent(),'Tvoja istraživanja');
+  assert.equal(await q.locator('#personal-action').isVisible(),true);
+  await q.evaluate(()=>window.__utterance.onend());await q.clock.fastForward(10100);
+  assert.equal(await q.locator('#agent-title').textContent(),'Poslovne prilike');
+  const ar=await q.locator('#personal-action').boundingBox();
+  assert.ok(ar.x>=0&&ar.y>=0&&ar.x+ar.width<viewport.width&&ar.y+ar.height<viewport.height);
+  await q.screenshot({path:path.join(os.tmpdir(),'family-tv-career-action-'+viewport.width+'.png')});
+  await q.evaluate(()=>window.__utterance.onend());await q.clock.fastForward(10100);
+  assert.equal(await q.locator('#agent-title').textContent(),'Privatni podsetnik');
+  assert.equal(await q.locator('#personal-action').isVisible(),true);
+  await q.evaluate(()=>window.__utterance.onend());await q.clock.fastForward(10100);
+  assert.equal(await q.locator('#agent-player').getAttribute('data-editorial-lane'),'ai-world');
+  assert.equal(await q.locator('#personal-action').isVisible(),false);
   assert.deepEqual(qrErrors,[]);assert.deepEqual(qrRequests,[]);await q.close();
 
  }
