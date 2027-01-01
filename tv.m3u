@@ -1,163 +1,163 @@
-#EXTM3U
-#EXTINF:-1 tvg-id="NHGooi.nl" tvg-name="GOOI&meer (Hilversum)" group-title="Holandija",GOOI&meer (Hilversum)
+#EXTM3U x-tvg-url="https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_RS1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_HR1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_BA1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_DE1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_BG1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_HU1.xml.gz"
+#EXTINF:-1 tvg-id="NHGooi.nl" tvg-name="GOOI&meer (Hilversum)" tvg-logo="https://gooienmeer.nl/apple-touch-icon.png" group-title="Holandija",GOOI&meer (Hilversum)
 https://rrr.sz.xlcdn.com/?account=nhnieuws&file=nhgooi&type=live&service=wowza&protocol=https&output=playlist.m3u8
-#EXTINF:-1 tvg-id="NH.nl" tvg-name="NH Nieuws" group-title="Holandija",NH Nieuws
+#EXTINF:-1 tvg-id="NH.nl" tvg-name="NH Nieuws" tvg-logo="https://i.imgur.com/SPkK4md.png" group-title="Holandija",NH Nieuws
 https://takeoff.jetstre.am/?account=nhnieuws&file=live&type=live&service=wowza&protocol=https&output=playlist.m3u8
-#EXTINF:-1 tvg-id="AT5.nl" tvg-name="AT5 Amsterdam" group-title="Holandija",AT5 Amsterdam
+#EXTINF:-1 tvg-id="AT5.nl" tvg-name="AT5 Amsterdam" tvg-logo="https://i.imgur.com/iAiSlEL.png" group-title="Holandija",AT5 Amsterdam
 https://takeoff.jetstre.am/?account=atvijf&file=live&type=live&service=wowza&protocol=https&output=playlist.m3u8
-#EXTINF:-1 tvg-id="RTVUtrecht.nl" tvg-name="RTV Utrecht" group-title="Holandija",RTV Utrecht
+#EXTINF:-1 tvg-id="RTV.Utrecht.nl" tvg-name="RTV Utrecht" tvg-logo="https://i.imgur.com/nrvs30l.png" group-title="Holandija",RTV Utrecht
 https://d18rwjdhpr8dcw.cloudfront.net/live/rtvutrecht/rtvutrecht/index.m3u8
-#EXTINF:-1 tvg-id="OmroepFlevoland.nl" tvg-name="Omroep Flevoland" group-title="Holandija",Omroep Flevoland
+#EXTINF:-1 tvg-id="Omroep.Flevoland.nl" tvg-name="Omroep Flevoland" tvg-logo="https://i.imgur.com/rF4MTYD.png" group-title="Holandija",Omroep Flevoland
 https://d5ms27yy6exnf.cloudfront.net/live/omroepflevoland/tv/index.m3u8
-#EXTINF:-1 tvg-id="1AlmereTV.nl" tvg-name="1Almere TV" group-title="Holandija",1Almere TV
+#EXTINF:-1 tvg-id="1AlmereTV.nl" tvg-name="1Almere TV" tvg-logo="https://i.imgur.com/XfkbTrU.png" group-title="Holandija",1Almere TV
 https://d3472rjicrodic.cloudfront.net/nlpo/clr-nlpo/709d5260/index.m3u8
-#EXTINF:-1 tvg-id="Salto1.nl" tvg-name="SALTO 1 Amsterdam" group-title="Holandija",SALTO 1 Amsterdam
+#EXTINF:-1 tvg-id="Salto1.nl" tvg-name="SALTO 1 Amsterdam" tvg-logo="https://i.imgur.com/hyubvS5.png" group-title="Holandija",SALTO 1 Amsterdam
 https://d11lnfpmek70tc.cloudfront.net/nlpo/clr-nlpo/2103d417/index.m3u8
-#EXTINF:-1 tvg-id="Salto2.nl" tvg-name="SALTO 2 Amsterdam" group-title="Holandija",SALTO 2 Amsterdam
+#EXTINF:-1 tvg-id="Salto2.nl" tvg-name="SALTO 2 Amsterdam" tvg-logo="https://i.imgur.com/6H3ycdL.png" group-title="Holandija",SALTO 2 Amsterdam
 https://d11lnfpmek70tc.cloudfront.net/nlpo/clr-nlpo/bad78523/index.m3u8
-#EXTINF:-1 tvg-id="RTVRijnmond.nl" tvg-name="Rijnmond" group-title="Holandija",Rijnmond
+#EXTINF:-1 tvg-id="RTV.Rijnmond.nl" tvg-name="Rijnmond" tvg-logo="https://i.imgur.com/fJTs9xH.png" group-title="Holandija",Rijnmond
 https://dcur8bjarl5c2.cloudfront.net/live/rijnmond/tv/index.m3u8
-#EXTINF:-1 tvg-id="OmroepWest.nl" tvg-name="Omroep West" group-title="Holandija",Omroep West
+#EXTINF:-1 tvg-id="RTV.West.nl" tvg-name="Omroep West" tvg-logo="https://i.imgur.com/5IDb9fk.png" group-title="Holandija",Omroep West
 https://d1axml5ozykh3g.cloudfront.net/live/omroepwest/tv/index.m3u8
-#EXTINF:-1 tvg-id="OmroepBrabant.nl" tvg-name="Omroep Brabant" group-title="Holandija",Omroep Brabant
+#EXTINF:-1 tvg-id="Omroep.Brabant.nl" tvg-name="Omroep Brabant" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/netherlands/omroep-brabant-nl.png" group-title="Holandija",Omroep Brabant
 https://d3slqp9xhts6qb.cloudfront.net/live/omroepbrabant/tv/index.m3u8
-#EXTINF:-1 tvg-id="OmroepGelderland.nl" tvg-name="Omroep Gelderland" group-title="Holandija",Omroep Gelderland
+#EXTINF:-1 tvg-id="Omroep.Gelderland.nl" tvg-name="Omroep Gelderland" tvg-logo="https://i.imgur.com/G08hKit.png" group-title="Holandija",Omroep Gelderland
 https://d2od87akyl46nm.cloudfront.net/live/omroepgelderland/tvgelderland-hls/index.m3u8
-#EXTINF:-1 tvg-id="RTVOost.nl" tvg-name="Oost" group-title="Holandija",Oost
+#EXTINF:-1 tvg-id="Oost.nl" tvg-name="Oost" tvg-logo="https://i.imgur.com/nTR6q9H.png" group-title="Holandija",Oost
 https://d34cg2bnc08ruf.cloudfront.net/live/rtvoost/tv/index.m3u8
-#EXTINF:-1 tvg-id="RTVNoord.nl" tvg-name="RTV Noord" group-title="Holandija",RTV Noord
+#EXTINF:-1 tvg-id="RTV.Noord.nl" tvg-name="RTV Noord" tvg-logo="https://i.imgur.com/l92Cb6H.png" group-title="Holandija",RTV Noord
 https://media.rtvnoord.nl/live/rtvnoord/tv/index.m3u8
-#EXTINF:-1 tvg-id="RTVDrenthe.nl" tvg-name="RTV Drenthe" group-title="Holandija",RTV Drenthe
+#EXTINF:-1 tvg-id="RTV.Drenthe.nl" tvg-name="RTV Drenthe" tvg-logo="https://i.imgur.com/UBQCjnG.png" group-title="Holandija",RTV Drenthe
 https://cdn.rtvdrenthe.nl/live/rtvdrenthe/tv/index.m3u8
-#EXTINF:-1 tvg-id="OmropFryslan.nl" tvg-name="Omrop Fryslân" group-title="Holandija",Omrop Fryslân
+#EXTINF:-1 tvg-id="Omrop.Fryslân.nl" tvg-name="Omrop Fryslân" tvg-logo="https://i.imgur.com/khacDTU.png" group-title="Holandija",Omrop Fryslân
 https://s-d15f8b0b.b.cdn.bluebillywig.com/live/omropfryslan/f8f68bd5/index.m3u8
-#EXTINF:-1 tvg-id="OmroepZeeland.nl" tvg-name="Omroep Zeeland" group-title="Holandija",Omroep Zeeland
+#EXTINF:-1 tvg-id="Omroep.Zeeland.nl" tvg-name="Omroep Zeeland" tvg-logo="https://i.imgur.com/3c3QUSn.png" group-title="Holandija",Omroep Zeeland
 https://d3isaxd2t6q8zm.cloudfront.net/live/omroepzeeland/tv/index.m3u8
-#EXTINF:-1 tvg-id="L1TV.nl" tvg-name="L1 TV Limburg" group-title="Holandija",L1 TV Limburg
+#EXTINF:-1 tvg-id="L1.TV.nl" tvg-name="L1 TV Limburg" tvg-logo="https://i.imgur.com/SDD5KS5.png" group-title="Holandija",L1 TV Limburg
 https://d34pj260kw1xmk.cloudfront.net/live/l1/tv/index.m3u8
-#EXTINF:-1 tvg-id="SBS6Classics.nl" tvg-name="SBS6 Classics" group-title="Holandija",SBS6 Classics
+#EXTINF:-1 tvg-id="SBS6Classics.nl" tvg-name="SBS6 Classics" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/8/8d/SBS_6_logo_2013.png" group-title="Holandija",SBS6 Classics
 https://sbs6classic.prd1.talpatvcdn.nl/v1/master/8ada1ed2ae3b9c3db6fc5e604cfa78fc7d2d745e/sbs6classic_ssai/fea54560ba684701a2143f33a9cf4489/index.m3u8
-#EXTINF:-1 tvg-id="BNRNieuwsradio.nl" tvg-name="BNR Nieuwsradio - studio" group-title="Holandija",BNR Nieuwsradio - studio
+#EXTINF:-1 tvg-id="BNRNieuwsradio.nl" tvg-name="BNR Nieuwsradio - studio" tvg-logo="https://i.imgur.com/d0KLwkj.png" group-title="Holandija",BNR Nieuwsradio - studio
 https://bnr-cache-cdp.triple-it.nl/studio/index.m3u8
-#EXTINF:-1 tvg-id="UStad.nl" tvg-name="UStad Utrecht" group-title="Holandija",UStad Utrecht
+#EXTINF:-1 tvg-id="UStad.nl" tvg-name="UStad Utrecht" tvg-logo="https://i.imgur.com/9F8ieEz.png" group-title="Holandija",UStad Utrecht
 https://d18rwjdhpr8dcw.cloudfront.net/live/rtvutrecht/ustad/index.m3u8
-#EXTINF:-1 tvg-id="Haarlem105TV.nl" tvg-name="Haarlem105" group-title="Holandija",Haarlem105
+#EXTINF:-1 tvg-id="Haarlem105TV.nl" tvg-name="Haarlem105" tvg-logo="https://i.imgur.com/xyOVVZ0.png" group-title="Holandija",Haarlem105
 https://d2qm50imcbcfqx.cloudfront.net/nlpo/clr-nlpo/haarlem105/index.m3u8
-#EXTINF:-1 tvg-id="OPENRotterdamTV.nl" tvg-name="OPEN Rotterdam" group-title="Holandija",OPEN Rotterdam
+#EXTINF:-1 tvg-id="OPENRotterdamTV.nl" tvg-name="OPEN Rotterdam" tvg-logo="https://i.imgur.com/nWahRAb.png" group-title="Holandija",OPEN Rotterdam
 https://ms2.mx-cd.net/tv/141-573555/OPEN_Rotterdam.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="Studio040TV.nl" tvg-name="Studio040 Eindhoven" group-title="Holandija",Studio040 Eindhoven
+#EXTINF:-1 tvg-id="Studio040TV.nl" tvg-name="Studio040 Eindhoven" tvg-logo="https://i.imgur.com/NBludRL.png" group-title="Holandija",Studio040 Eindhoven
 https://d591ovpa48r6h.cloudfront.net/nlpo/clr-nlpo/studio040tv/index.m3u8
-#EXTINF:-1 tvg-id="RTV1.rs" tvg-name="RTV 1 Vojvodina" group-title="Srbija",RTV 1 Vojvodina
+#EXTINF:-1 tvg-id="RTV.1.rs" tvg-name="RTV 1 Vojvodina" tvg-logo="https://i.imgur.com/CG44YT3.png" group-title="Srbija",RTV 1 Vojvodina
 http://212.200.230.50:1935/RTV/rtv1/playlist.m3u8
-#EXTINF:-1 tvg-id="RTV2.rs" tvg-name="RTV 2 Vojvodina" group-title="Srbija",RTV 2 Vojvodina
+#EXTINF:-1 tvg-id="RTV.2.rs" tvg-name="RTV 2 Vojvodina" tvg-logo="https://i.imgur.com/skpr66t.png" group-title="Srbija",RTV 2 Vojvodina
 http://212.200.230.50:1935/RTV/rtv2/playlist.m3u8
-#EXTINF:-1 tvg-id="NovosadskaTV.rs" tvg-name="Novosadska TV" group-title="Srbija",Novosadska TV
+#EXTINF:-1 tvg-id="Novosadska.TV.rs" tvg-name="Novosadska TV" tvg-logo="https://i.imgur.com/s0SCAeV.png" group-title="Srbija",Novosadska TV
 https://live.novosadska.tv/hls/mystream.m3u8
-#EXTINF:-1 tvg-id="TVKragujevac.rs" tvg-name="TV Kragujevac" group-title="Srbija",TV Kragujevac
+#EXTINF:-1 tvg-id="TV.Kragujevac.rs" tvg-name="TV Kragujevac" tvg-logo="https://i.imgur.com/j0UMFNs.png" group-title="Srbija",TV Kragujevac
 https://edge-rs-03.maksnet.tv/rtvkg/uzivo/playlist.m3u8
-#EXTINF:-1 tvg-id="RTVNoviPazar.rs" tvg-name="RTV Novi Pazar" group-title="Srbija",RTV Novi Pazar
+#EXTINF:-1 tvg-id="RTV.Novi.Pazar.rs" tvg-name="RTV Novi Pazar" tvg-logo="https://i.imgur.com/NpyRVyC.png" group-title="Srbija",RTV Novi Pazar
 https://tv.rtvnp.rs/stream.m3u8
-#EXTINF:-1 tvg-id="TVAS.rs" tvg-name="TV AS Šabac" group-title="Srbija",TV AS Šabac
+#EXTINF:-1 tvg-id="TV.AS.rs" tvg-name="TV AS Šabac" tvg-logo="https://i.imgur.com/LIUtEgD.png" group-title="Srbija",TV AS Šabac
 https://stream.toobimedia.org/public/assabac.m3u8
-#EXTINF:-1 tvg-id="KTV.rs" tvg-name="KTV Zrenjanin" group-title="Srbija",KTV Zrenjanin
+#EXTINF:-1 tvg-id="KTV.Zrenjanin.rs" tvg-name="KTV Zrenjanin" tvg-logo="https://raw.githubusercontent.com/BojanKocijan/family-tv/main/icons/ktv.png" group-title="Srbija",KTV Zrenjanin
 https://ktvuzivo.rs/memfs/aa5f6ceb-b0e8-46a1-becf-348613489702.m3u8
-#EXTINF:-1 tvg-id="TVHram.rs" tvg-name="TV Hram" group-title="Srbija",TV Hram
+#EXTINF:-1 tvg-id="TV.Hram.rs" tvg-name="TV Hram" tvg-logo="https://i.imgur.com/XzAYOFK.png" group-title="Srbija",TV Hram
 https://vod1.laki.eu/live/hram/index.m3u8
-#EXTINF:-1 tvg-id="TVPiKanal.rs" tvg-name="Pi kanal Pirot" group-title="Srbija",Pi kanal Pirot
+#EXTINF:-1 tvg-id="TVPiKanal.rs" tvg-name="Pi kanal Pirot" tvg-logo="https://i.imgur.com/8ugnFa3.png" group-title="Srbija",Pi kanal Pirot
 https://stream.pikanal.rs/pikanal/pgm.m3u8
-#EXTINF:-1 tvg-id="TVPirot.rs" tvg-name="TV Pirot" group-title="Srbija",TV Pirot
+#EXTINF:-1 tvg-id="TV.Pirot.rs" tvg-name="TV Pirot" tvg-logo="https://i.imgur.com/o5y1ok6.png" group-title="Srbija",TV Pirot
 https://edge-rs-01.maksnet.tv/tvpirot/uzivo/playlist.m3u8
-#EXTINF:-1 tvg-id="TVJefimija.rs" tvg-name="TV Jefimija" group-title="Srbija",TV Jefimija
+#EXTINF:-1 tvg-id="TVJefimija.rs" tvg-name="TV Jefimija" tvg-logo="https://i.imgur.com/0psj3fj.png" group-title="Srbija",TV Jefimija
 https://live.jefimija.eu/hls/stream.m3u8
-#EXTINF:-1 tvg-id="SuperTVSmederevo.rs" tvg-name="Super TV Smederevo" group-title="Srbija",Super TV Smederevo
+#EXTINF:-1 tvg-id="SuperTVSmederevo.rs" tvg-name="Super TV Smederevo" tvg-logo="https://i.imgur.com/IPe4ZdL.png" group-title="Srbija",Super TV Smederevo
 https://183.giatvcdn.com/ssh101/ssh101/televizijasuper/playlist.m3u8
-#EXTINF:-1 tvg-id="TVPanon.rs" tvg-name="Pannon TV - Subotica (HU)" group-title="Srbija",Pannon TV - Subotica (HU)
+#EXTINF:-1 tvg-id="Pannon.RTV.rs" tvg-name="Pannon TV - Subotica (HU)" tvg-logo="https://i.imgur.com/9ZKA4Gx.png" group-title="Srbija",Pannon TV - Subotica (HU)
 https://stream2.nmih.hu:4102/live.m3u8
-#EXTINF:-1 tvg-id="SOSKanalPlus.rs" tvg-name="SOS Kanal Plus (SR)" group-title="Sport",SOS Kanal Plus (SR)
+#EXTINF:-1 tvg-id="SOS.Kanal.Plus.rs" tvg-name="SOS Kanal Plus (SR)" tvg-logo="https://i.imgur.com/9SD40uH.png" group-title="Sport",SOS Kanal Plus (SR)
 https://edge-rs-04.maksnet.tv/soskanalplus/soskanalplus.stream/playlist.m3u8
-#EXTINF:-1 tvg-id="BikeChannel.it" tvg-name="Bike Channel (IT)" group-title="Sport",Bike Channel (IT)
+#EXTINF:-1 tvg-id="BikeChannel.it" tvg-name="Bike Channel (IT)" tvg-logo="https://i.imgur.com/WrNxg2k.png" group-title="Sport",Bike Channel (IT)
 https://018e1901ad234f04ae16388eda6778e5.msvdn.net/live/S94763187/reFXDHQfBndw/playlist.m3u8
-#EXTINF:-1 tvg-id="RTRSTV.ba" tvg-name="RTRS" group-title="Bosna i Hercegovina",RTRS
+#EXTINF:-1 tvg-id="RTRS.rs" tvg-name="RTRS" tvg-logo="https://i.imgur.com/2Sgs5gM.png" group-title="Bosna i Hercegovina",RTRS
 https://uzivo.rtrs.tv/tv/live/index.m3u8
-#EXTINF:-1 tvg-id="RTVZenica.ba" tvg-name="RTV Zenica" group-title="Bosna i Hercegovina",RTV Zenica
+#EXTINF:-1 tvg-id="RTV.Zenica.HD.ba" tvg-name="RTV Zenica" tvg-logo="https://i.imgur.com/TKUaflB.png" group-title="Bosna i Hercegovina",RTV Zenica
 https://stream.rtvze.ba/live/123/123.m3u8
-#EXTINF:-1 tvg-id="TVCGMNE.me" tvg-name="TVCG MNE" group-title="Crna Gora",TVCG MNE
+#EXTINF:-1 tvg-id="TVMNE.(RTCG.Sat.(BIH)).ba" tvg-name="TVCG MNE" tvg-logo="https://i.imgur.com/pf8VEwf.png" group-title="Crna Gora",TVCG MNE
 https://rtcg-live-open.morescreens.com/RTCG_1_004/playlist.m3u8
-#EXTINF:-1 tvg-id="TVNiksic.me" tvg-name="TV Nikšić" group-title="Crna Gora",TV Nikšić
+#EXTINF:-1 tvg-id="TVNiksic.me" tvg-name="TV Nikšić" tvg-logo="https://rtnk.me/wp-content/uploads/2023/03/RTNK-logo.png" group-title="Crna Gora",TV Nikšić
 https://tv.rtv-niksic.me/hls/stream.m3u8
-#EXTINF:-1 tvg-id="TVJadran.hr" tvg-name="TV Jadran - Split" group-title="Hrvatska",TV Jadran - Split
+#EXTINF:-1 tvg-id="TV.Jadran.hr" tvg-name="TV Jadran - Split" tvg-logo="https://i.imgur.com/UWMHnOG.png" group-title="Hrvatska",TV Jadran - Split
 https://tvjadran.stream.agatin.hr:3412/live/tvjadranlive.m3u8
-#EXTINF:-1 tvg-id="LibertasTV.hr" tvg-name="Libertas TV - Dubrovnik" group-title="Hrvatska",Libertas TV - Dubrovnik
+#EXTINF:-1 tvg-id="Libertas.TV.hr" tvg-name="Libertas TV - Dubrovnik" tvg-logo="https://i.imgur.com/4R4fhbd.png" group-title="Hrvatska",Libertas TV - Dubrovnik
 https://stream.libertas.tv/memfs/6767a62d-34ce-4756-8df5-0722b0475870.m3u8
-#EXTINF:-1 tvg-id="DiadoraTV.hr" tvg-name="Diadora TV - Zadar" group-title="Hrvatska",Diadora TV - Zadar
+#EXTINF:-1 tvg-id="Diadora.TV.hr" tvg-name="Diadora TV - Zadar" tvg-logo="https://i.imgur.com/qZzsASl.png" group-title="Hrvatska",Diadora TV - Zadar
 https://diadoratv.stream/live/diadora/playlist.m3u8
-#EXTINF:-1 tvg-id="TVNova.hr" tvg-name="TV Nova - Pula" group-title="Hrvatska",TV Nova - Pula
+#EXTINF:-1 tvg-id="TV.Nova.hr" tvg-name="TV Nova - Pula" tvg-logo="https://i.imgur.com/gFjJ7YB.png" group-title="Hrvatska",TV Nova - Pula
 https://stream.agatin.hr:3727/live/tvnovalive.m3u8
-#EXTINF:-1 tvg-id="SBTV.hr" tvg-name="SBTV - Slavonski Brod" group-title="Hrvatska",SBTV - Slavonski Brod
+#EXTINF:-1 tvg-id="SBTV.hr" tvg-name="SBTV - Slavonski Brod" tvg-logo="https://i.imgur.com/MIampxZ.png" group-title="Hrvatska",SBTV - Slavonski Brod
 https://live.leveex.hr/hls/live.m3u8
-#EXTINF:-1 tvg-id="RadioTelevizijaBanovina.hr" tvg-name="RTV Banovina" group-title="Hrvatska",RTV Banovina
+#EXTINF:-1 tvg-id="RTV.Banovina.hr" tvg-name="RTV Banovina" tvg-logo="https://i.imgur.com/gCFgC5D.png" group-title="Hrvatska",RTV Banovina
 https://pool.alter-media.hr:1936/live/myStream/playlist.m3u8?DVR=
-#EXTINF:-1 tvg-id="TVVeseljakGolicaHD.si" tvg-name="TV Veseljak Golica" group-title="Slovenija",TV Veseljak Golica
+#EXTINF:-1 tvg-id="TVVeseljakGolicaHD.si" tvg-name="TV Veseljak Golica" tvg-logo="https://i.imgur.com/49VrbSW.png" group-title="Slovenija",TV Veseljak Golica
 https://radio.serv.si/VeseljakGolicaTV/tracks-v1a1/mono.m3u8
-#EXTINF:-1 tvg-id="Kanal8.mk" tvg-name="Kanal 8" group-title="Severna Makedonija",Kanal 8
+#EXTINF:-1 tvg-id="Kanal8.mk" tvg-name="Kanal 8" tvg-logo="https://i.imgur.com/jHbTDhH.png" group-title="Severna Makedonija",Kanal 8
 https://tv.kanal8.mk/live/kanal8.m3u8
-#EXTINF:-1 tvg-id="NasaTV.mk" tvg-name="Naša TV" group-title="Severna Makedonija",Naša TV
+#EXTINF:-1 tvg-id="Naša.TV.rs" tvg-name="Naša TV" tvg-logo="https://i.imgur.com/9rB4VZy.png" group-title="Severna Makedonija",Naša TV
 https://stream.nasatv.com.mk/hls/nasatv_live.m3u8
-#EXTINF:-1 tvg-id="RTK3.xk" tvg-name="RTK 3" group-title="Priština",RTK 3
+#EXTINF:-1 tvg-id="RTK3.xk" tvg-name="RTK 3" tvg-logo="https://i.imgur.com/Ut9VcT3.png" group-title="Priština",RTK 3
 https://gjirafa-video-live.gjirafa.net/gjvideo-livestream/rtk3/index.m3u8
-#EXTINF:-1 tvg-id="RTV21Sat.rs" tvg-name="RTV 21 Sat" group-title="Priština",RTV 21 Sat
+#EXTINF:-1 tvg-id="RTV21Sat.rs" tvg-name="RTV 21 Sat" tvg-logo="https://raw.githubusercontent.com/songwenhui239/Songwenhui239/refs/heads/main/RTV%2021%20Sat.jpeg" group-title="Priština",RTV 21 Sat
 https://rtv21.tv/api/live/cdn/rtv21/index.m3u8
-#EXTINF:-1 tvg-id="KiKA.de" tvg-name="KiKA (DE)" group-title="Dečji program",KiKA (DE)
+#EXTINF:-1 tvg-id="KIKA.de" tvg-name="KiKA (DE)" tvg-logo="https://i.imgur.com/vZdNp5S.png" group-title="Dečji program",KiKA (DE)
 https://kikahls.akamaized.net/hls/live/2022690/livetvkika_ww/master.m3u8
-#EXTINF:-1 tvg-id="TRTCocuk.tr" tvg-name="TRT Çocuk (TR)" group-title="Dečji program",TRT Çocuk (TR)
+#EXTINF:-1 tvg-id="TRT.Çocuk.nl" tvg-name="TRT Çocuk (TR)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/TRT_%C3%87ocuk_logo_%282021%29.svg/960px-TRT_%C3%87ocuk_logo_%282021%29.svg.png" group-title="Dečji program",TRT Çocuk (TR)
 https://tv-trtcocuk.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-id="BloombergOriginals.us" tvg-name="Bloomberg Originals (EN)" group-title="Biznis i dokumentarci",Bloomberg Originals (EN)
+#EXTINF:-1 tvg-id="BloombergOriginals.us" tvg-name="Bloomberg Originals (EN)" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/Bloomberg_Originals.png" group-title="Biznis i dokumentarci",Bloomberg Originals (EN)
 https://bloomberg.com/media-manifest/streams/qt.m3u8
-#EXTINF:-1 tvg-id="NHKWorldJapan.jp" tvg-name="NHK World Japan (EN)" group-title="Biznis i dokumentarci",NHK World Japan (EN)
+#EXTINF:-1 tvg-id="NHK.World.TV.de" tvg-name="NHK World Japan (EN)" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/NHK_World_Japan.png" group-title="Biznis i dokumentarci",NHK World Japan (EN)
 https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8
-#EXTINF:-1 tvg-id="CGTNDocumentary.cn" tvg-name="CGTN Documentary (EN)" group-title="Biznis i dokumentarci",CGTN Documentary (EN)
+#EXTINF:-1 tvg-id="CGTN.9.DOCUMENTARY.tr" tvg-name="CGTN Documentary (EN)" tvg-logo="https://i.imgur.com/JHv0WxM.png" group-title="Biznis i dokumentarci",CGTN Documentary (EN)
 https://hlspackager.akamaized.net/live/DB/CGTN_DOCUMENTARY/HLS/CGTN_DOCUMENTARY.m3u8
-#EXTINF:-1 tvg-id="EuronewsEnglish.fr" tvg-name="Euronews (EN)" group-title="Svet i geopolitika",Euronews (EN)
+#EXTINF:-1 tvg-id="Euronews.nl" tvg-name="Euronews (EN)" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="Svet i geopolitika",Euronews (EN)
 https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8
-#EXTINF:-1 tvg-id="DW.de" tvg-name="DW (EN)" group-title="Svet i geopolitika",DW (EN)
+#EXTINF:-1 tvg-id="DEUTSCHE.WELLE.(EN).tr" tvg-name="DW (EN)" tvg-logo="https://i.imgur.com/MNKkgfa.png" group-title="Svet i geopolitika",DW (EN)
 https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8
-#EXTINF:-1 tvg-id="France24.fr" tvg-name="France 24 (EN)" group-title="Svet i geopolitika",France 24 (EN)
+#EXTINF:-1 tvg-id="France.24.HD.(eng).hr" tvg-name="France 24 (EN)" tvg-logo="https://dtil.tmsimg.com/assets/s159111_ld_h15_aa.png?lock=720x540" group-title="Svet i geopolitika",France 24 (EN)
 https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_5000.m3u8
-#EXTINF:-1 tvg-id="AlJazeera.qa" tvg-name="Al Jazeera (EN)" group-title="Svet i geopolitika",Al Jazeera (EN)
+#EXTINF:-1 tvg-id="Aljazeera.English.nl" tvg-name="Al Jazeera (EN)" tvg-logo="https://dtil.tmsimg.com/assets/s159135_ld_h15_aa.png?lock=720x540" group-title="Svet i geopolitika",Al Jazeera (EN)
 https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8
-#EXTINF:-1 tvg-id="TRTWorld.tr" tvg-name="TRT World (EN)" group-title="Svet i geopolitika",TRT World (EN)
+#EXTINF:-1 tvg-id="TRT.WORLD.HD.tr" tvg-name="TRT World (EN)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/TRT_World.svg/960px-TRT_World.svg.png" group-title="Svet i geopolitika",TRT World (EN)
 https://tv-trtworld.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-id="AfricanewsEnglish.fr" tvg-name="Africanews (EN)" group-title="Svet i geopolitika",Africanews (EN)
+#EXTINF:-1 tvg-id="AfricanewsEnglish.fr" tvg-name="Africanews (EN)" tvg-logo="https://i.imgur.com/5UxU4zc.png" group-title="Svet i geopolitika",Africanews (EN)
 https://cdn-euronews.akamaized.net/live/eds/africanews-en/25049/index.m3u8
-#EXTINF:-1 tvg-id="TV5MondeInfo.fr" tvg-name="TV5MONDE Info (FR)" group-title="Svet i geopolitika",TV5MONDE Info (FR)
+#EXTINF:-1 tvg-id="TV5MondeInfo.fr" tvg-name="TV5MONDE Info (FR)" tvg-logo="https://i.imgur.com/AJx5Fy2.png" group-title="Svet i geopolitika",TV5MONDE Info (FR)
 https://ott.tv5monde.com/Content/HLS/Live/channel(info)/variant.m3u8
-#EXTINF:-1 tvg-id="tagesschau24.de" tvg-name="tagesschau24 (DE)" group-title="Svet i geopolitika",tagesschau24 (DE)
+#EXTINF:-1 tvg-id="tagesschau24.de" tvg-name="tagesschau24 (DE)" tvg-logo="https://i.imgur.com/LH0Gctv.png" group-title="Svet i geopolitika",tagesschau24 (DE)
 https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8
-#EXTINF:-1 tvg-id="UNWebTV.us" tvg-name="UN Web TV" group-title="Svet i geopolitika",UN Web TV
+#EXTINF:-1 tvg-id="UNWebTV.us" tvg-name="UN Web TV" tvg-logo="https://i.imgur.com/UcAwBep.png" group-title="Svet i geopolitika",UN Web TV
 https://cdnapi.kaltura.com/p/2503451/sp/250345100/playManifest/entryId/1_gb6tjmle/protocol/https/format/applehttp/a.m3u8
-#EXTINF:-1 tvg-id="EbS.be" tvg-name="EU - Europe by Satellite (po rasporedu)" group-title="Svet i geopolitika",EU - Europe by Satellite (po rasporedu)
+#EXTINF:-1 tvg-id="EbS.be" tvg-name="EU - Europe by Satellite (po rasporedu)" tvg-logo="https://i.imgur.com/DIIRPNN.png" group-title="Svet i geopolitika",EU - Europe by Satellite (po rasporedu)
 https://streams.prd.commavservices.eu/live/ebs/index.m3u8
-#EXTINF:-1 tvg-id="TVRInternational.ro" tvg-name="Rumunija - TVR Internațional" group-title="Širi region",Rumunija - TVR Internațional
+#EXTINF:-1 tvg-id="TVRInternational.ro" tvg-name="Rumunija - TVR Internațional" tvg-logo="https://i.imgur.com/w28wcHs.png" group-title="Širi region",Rumunija - TVR Internațional
 https://tvr-international.lg.mncdn.com/tvrinternational/smil:tvrinternational.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="TVRInfo.ro" tvg-name="Rumunija - TVR Info" group-title="Širi region",Rumunija - TVR Info
+#EXTINF:-1 tvg-id="TVRInfo.ro" tvg-name="Rumunija - TVR Info" tvg-logo="https://i.imgur.com/7oE7ThR.png" group-title="Širi region",Rumunija - TVR Info
 https://tvr-info.lg.mncdn.com/tvrinfo/smil:tvrinfo.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="TV1.bg" tvg-name="Bugarska - TV1" group-title="Širi region",Bugarska - TV1
+#EXTINF:-1 tvg-id="TV1.bg" tvg-name="Bugarska - TV1" tvg-logo="https://i.imgur.com/YLDp5u3.png" group-title="Širi region",Bugarska - TV1
 https://tv1.cloudcdn.bg/temp/livestream.m3u8
-#EXTINF:-1 tvg-id="EuronewsHungarian.fr" tvg-name="Mađarska - Euronews" group-title="Širi region",Mađarska - Euronews
+#EXTINF:-1 tvg-id="Euronews.hu" tvg-name="Mađarska - Euronews" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="Širi region",Mađarska - Euronews
 https://cdn-euronews.akamaized.net/live/eds/euronews-hu/25075/index.m3u8
-#EXTINF:-1 tvg-id="News24.al" tvg-name="Albanija - News 24" group-title="Širi region",Albanija - News 24
+#EXTINF:-1 tvg-id="News24.al" tvg-name="Albanija - News 24" tvg-logo="https://i.imgur.com/eG33jue.png" group-title="Širi region",Albanija - News 24
 https://tv.balkanweb.com/news24/livestream/playlist.m3u8
-#EXTINF:-1 tvg-id="ERTCosmos.gr" tvg-name="Grčka - ERT Cosmos" group-title="Širi region",Grčka - ERT Cosmos
+#EXTINF:-1 tvg-id="ERTCosmos.gr" tvg-name="Grčka - ERT Cosmos" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/ERT_Cosmos_Logo_2026.svg/960px-ERT_Cosmos_Logo_2026.svg.png" group-title="Širi region",Grčka - ERT Cosmos
 https://ert-ucdn.broadpeak-aas.com/bpk-tv/ERTCosmos/default/index.m3u8
-#EXTINF:-1 tvg-id="ERTNews.gr" tvg-name="Grčka - ERT News" group-title="Širi region",Grčka - ERT News
+#EXTINF:-1 tvg-id="ERTNews.gr" tvg-name="Grčka - ERT News" tvg-logo="https://i.imgur.com/HXbsPfB.png" group-title="Širi region",Grčka - ERT News
 https://ert-ucdn.broadpeak-aas.com/bpk-tv/ERTNews/default/index.m3u8
-#EXTINF:-1 tvg-id="CMCTV.hr" tvg-name="CMC TV (HR)" group-title="Muzika iz regiona",CMC TV (HR)
+#EXTINF:-1 tvg-id="CMC.hr" tvg-name="CMC TV (HR)" tvg-logo="https://i.imgur.com/FCb7Ag2.png" group-title="Muzika iz regiona",CMC TV (HR)
 https://stream.cmctv.hr:49998/cmc/live.m3u8
-#EXTINF:-1 tvg-id="TDIRadioTV.rs" tvg-name="TDI Radio TV (SR)" group-title="Muzika iz regiona",TDI Radio TV (SR)
+#EXTINF:-1 tvg-id="TDIRadioTV.rs" tvg-name="TDI Radio TV (SR)" tvg-logo="https://i.imgur.com/POdTmaD.png" group-title="Muzika iz regiona",TDI Radio TV (SR)
 https://peer2.tdiradio.com/static/streaming-playlists/hls/8f5d84ce-e8ac-4109-9975-9665f5605557/master.m3u8
-#EXTINF:-1 tvg-id="RadioHitFMTV.rs" tvg-name="Hit FM TV (SR)" group-title="Muzika iz regiona",Hit FM TV (SR)
+#EXTINF:-1 tvg-id="RadioHitFMTV.rs" tvg-name="Hit FM TV (SR)" tvg-logo="https://i.imgur.com/gP2OT4S.png" group-title="Muzika iz regiona",Hit FM TV (SR)
 https://peer2.tdiradio.com/static/streaming-playlists/hls/bab99862-ec1c-474f-9a02-4f8c8677d565/0.m3u8
-#EXTINF:-1 tvg-id="RadioKarolinaTV.rs" tvg-name="Radio Karolina TV (SR)" group-title="Muzika iz regiona",Radio Karolina TV (SR)
+#EXTINF:-1 tvg-id="RadioKarolinaTV.rs" tvg-name="Radio Karolina TV (SR)" tvg-logo="https://i.imgur.com/g2HpLX1.png" group-title="Muzika iz regiona",Radio Karolina TV (SR)
 https://peer2.tdiradio.com/static/streaming-playlists/hls/4207de1d-52e8-4591-ad9e-218069b864d1/0.m3u8
-#EXTINF:-1 tvg-id="RadioLolaTV.rs" tvg-name="Radio Lola TV (SR)" group-title="Muzika iz regiona",Radio Lola TV (SR)
+#EXTINF:-1 tvg-id="RadioLolaTV.rs" tvg-name="Radio Lola TV (SR)" tvg-logo="https://i.imgur.com/41eE8fl.png" group-title="Muzika iz regiona",Radio Lola TV (SR)
 https://peer2.tdiradio.com/static/streaming-playlists/hls/7c3ea8d3-49dc-4e1b-8b1e-dc6fab71f5cf/0.m3u8
