@@ -267,7 +267,11 @@ const os=require('node:os');
   await p.locator('#agent-art').evaluate(im=>im.decode());
   assert.deepEqual(errors,[]);assert.deepEqual(requested,[]);
   await p.locator('#agent-exit').click();
-  await p.locator('#country-settings').click();
+  await p.locator('#free-channels-entry').focus();await p.keyboard.press('Enter');
+  assert.equal(await p.locator('.app').isVisible(),false);
+  assert.match(await p.locator('#country-dialog h2').textContent(),/Besplatni kanali/);
+  assert.match(await p.locator('#country-dialog .free-feature').textContent(),/NASA Live.*ESA Web TV.*Sky News/s);
+  assert.deepEqual(await p.locator('#country-dialog').evaluate(e=>[e.getBoundingClientRect().width,e.getBoundingClientRect().height]),[viewport.width,viewport.height]);
   assert.ok(await p.locator('#country-options input').count()>=249);
   assert.match(await p.locator('#country-options').textContent(),/nema potvrđenih kanala/);
   assert.match(await p.locator('#country-options').textContent(),/kandidata/);
@@ -293,7 +297,9 @@ const os=require('node:os');
   // Private subscription demo: fail closed; no real URI input, credentials or network.
   await p.locator('#country-settings').click();
   await p.locator('#country-subscriptions').click();
-  assert.equal(await p.locator('#subscription-dialog').evaluate(d=>d.open),true);
+  assert.equal(await p.locator('#subscription-dialog').isVisible(),true);
+  assert.equal(await p.locator('.app').isVisible(),false);
+  assert.deepEqual(await p.locator('#subscription-dialog').evaluate(e=>[e.getBoundingClientRect().width,e.getBoundingClientRect().height]),[viewport.width,viewport.height]);
   assert.equal(await p.locator('#subscription-dialog input:not([type=checkbox]):not(#list-name):not([disabled])').count(),0);
   assert.equal(await p.evaluate(()=>sanitizeSubscriptionFixtureUri('http://authorized-provider.invalid/subscription.m3u')),null);
   for(const bad of ['https://a:b@authorized-provider.invalid/playlist','https://authorized-provider.invalid/playlist?token=x','https://authorized-provider.invalid/playlist#token','https://127.0.0.1/','https://unknown.example/playlist','file:///playlist.m3u','javascript:alert(1)','https://authorized-provider.invalid.evil.example/playlist','https://authorized-provider.invalid\\evil/playlist']){
@@ -303,10 +309,13 @@ const os=require('node:os');
   assert.match(await p.locator('#lists-home').textContent(),/Moje liste/);
   await p.keyboard.press('Enter'); // Add list on TV remote
   assert.equal(await p.locator('#list-pair').isVisible(),true);
+  assert.match(await p.locator('#list-progress').textContent(),/1 \/ 3/);
   assert.match(await p.locator('#list-pair').textContent(),/482 197/);
   await p.screenshot({path:path.join(os.tmpdir(),'family-tv-add-list-'+viewport.width+'.png')});
   await p.keyboard.press('Enter'); // Simulated phone
   assert.equal(await p.locator('#list-intake').isVisible(),true);
+  assert.match(await p.locator('#list-progress').textContent(),/2 \/ 3/);
+  await p.keyboard.press('Escape');assert.equal(await p.locator('#list-pair').isVisible(),true);await p.keyboard.press('Enter');
   for(const method of ['file','provider','url']){
     await p.locator('[data-method='+method+']').click();
     assert.equal(await p.locator('[data-method='+method+']').getAttribute('aria-pressed'),'true');
@@ -333,6 +342,7 @@ const os=require('node:os');
   await p.locator('#subscription-attest').check();
   await p.locator('#subscription-check').click();
   assert.equal(await p.locator('#subscription-status').getAttribute('data-state'),'accepted');
+  assert.match(await p.locator('#list-progress').textContent(),/3 \/ 3/);
   assert.equal(await p.locator('.subscription-row').count(),0);
   assert.match(await p.locator('#list-summary').textContent(),/12.*kanala/s);
   await p.screenshot({path:path.join(os.tmpdir(),'family-tv-list-preview-'+viewport.width+'.png')});
@@ -370,7 +380,7 @@ const os=require('node:os');
   await p.locator('#subscription-attest').check();await p.locator('#subscription-check').click();await p.locator('#list-confirm').click();
   assert.equal(await p.locator('.subscription-row').count(),1);
   await p.locator('#subscription-back').click();
-  assert.equal(await p.locator('#country-dialog').evaluate(d=>d.open),true);
+  assert.equal(await p.locator('#country-dialog').isVisible(),true);
   await p.locator('#country-done').click();
   await p.reload();
   await p.locator('#country-settings').click();await p.locator('#country-subscriptions').click();
