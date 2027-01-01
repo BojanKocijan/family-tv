@@ -3,17 +3,26 @@ const assert=require('node:assert/strict');
 const path=require('node:path');
 const os=require('node:os');
 (async()=>{
- const browser=await chromium.launch({headless:true});
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined});
  let screens=0;
  for(const viewport of [{width:1920,height:1080},{width:1280,height:720}]){
   const p=await browser.newPage({viewport,deviceScaleFactor:1});
+  async function equalActions(selector,count){
+    const sizes=await p.locator(selector).evaluateAll(els=>els.filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return [r.width,r.height]}));
+    assert.equal(sizes.length,count);assert.ok(sizes.every(([w,h])=>w>=44&&h>=44&&Math.abs(w-sizes[0][0])<1.1&&Math.abs(h-sizes[0][1])<1.1),JSON.stringify({selector,sizes}));
+  }
+  async function visibleFocus(selector){
+    assert.equal(await p.locator(selector).evaluate(e=>e===document.activeElement),true);
+    const f=await p.locator(selector).evaluate(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return {outline:s.outlineStyle,width:parseFloat(s.outlineWidth),shadow:s.boxShadow,inside:r.left>=7&&r.top>=7&&r.right<=innerWidth-7&&r.bottom<=innerHeight-7}});
+    assert.equal(f.outline,'solid');assert.ok(f.width>=3&&f.shadow!=='none'&&f.inside,JSON.stringify(f));
+  }
   const requested=[];await p.route('http://**/*',r=>{requested.push(r.request().url());r.abort()});await p.route('https://**/*',r=>{requested.push(r.request().url());r.abort()});const errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.addInitScript(({hasVoice})=>{
     window.__spoken=[];window.__cancelled=0;window.__paused=0;window.__resumed=0;
     Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>hasVoice?[{lang:'sr-RS',localService:true}]:[],speak:u=>{window.__spoken.push(u.text);window.__utterance=u},cancel:()=>window.__cancelled++,pause:()=>window.__paused++,resume:()=>window.__resumed++}});
     Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:function(text){this.text=text}});
   },{hasVoice:viewport.width===1920});
-  await p.goto('file://'+path.resolve('index.html')+'?demo-editorial=linked');
+  await p.goto('file://'+path.resolve('index.html')+'?demo-editorial=linked&demo-epg=1');
   await p.evaluate(()=>document.fonts.ready);
   assert.equal(await p.evaluate(()=>document.fonts.check('900 80px Archivo')),true);
   assert.match(await p.locator('#hero-title').evaluate(el=>getComputedStyle(el).fontFamily),/Archivo/);
@@ -21,6 +30,25 @@ const os=require('node:os');
   assert.match(await p.locator('#hero-title .deco-letter').nth(1).evaluate(el=>getComputedStyle(el).filter),/drop-shadow/);
   await p.screenshot({path:path.join(os.tmpdir(),'family-tv-guide-'+viewport.width+'.png')});
   assert.equal(await p.locator('.row').count(),82);
+  // Automatic EPG is default-on; real schedules never fall back to fictional titles.
+  await p.locator('#epg-demo').click();
+  assert.equal(await p.locator('#epg-demo').getAttribute('aria-pressed'),'false');
+  assert.match(await p.locator('#epg-mode-label').textContent(),/automatski/);
+  assert.equal(await p.evaluate(()=>data.filter(c=>c.personal).length),1);
+  assert.equal(await p.locator('.row[data-channel="0"]').count(),1);
+  assert.equal(await p.locator('.row[data-channel="1"] .programme strong').first().textContent(),'Nema podataka');
+  assert.equal(await p.locator('.row[data-channel="1"] .liveflag').count(),0);
+  assert.match(await p.locator('.row[data-channel="1"] .channel-label small').textContent(),/nema potvrđenog izvora/);
+  const statuses=await p.evaluate(()=>{
+   const now=Date.now(),a={playlistId:'a',epgId:'shared',authorized:true},b={playlistId:'b',epgId:'shared',authorized:true},key=epgChannelKey(a);
+   const p={channelKey:key,title:'Fixture only',start:now-60000,end:now+60000};
+   const s={approved:true,metadataRights:'verified',channelKeys:[key],available:true,checkedAt:now,label:'Synthetic metadata',programmes:[p]};
+   return [resolveEpg(a,[s],now).status,resolveEpg(b,[s],now).status,resolveEpg({...a,countryCode:'RS'},[s],now).status,resolveEpg(a,[{...s,approved:false}],now).status,resolveEpg(a,[{...s,metadataRights:'unknown'}],now).status,resolveEpg(a,[{...s,checkedAt:now-90000000}],now).status,resolveEpg(a,[{...s,available:false}],now).status,resolveEpg(a,[{...s,programmes:[]}],now).status,resolveEpg(a,[s,s],now).status,resolveEpg(a,[{...s,programmes:[p,p]}],now).status,resolveEpg({...a,authorized:false},[s],now).status,resolveEpg({...a,authorized:undefined},[s],now).status];
+  });
+  assert.deepEqual(statuses,['ready','no-source','no-source','no-source','no-source','stale','unavailable','no-data','review','review','no-source','no-source']);
+  await p.locator('#epg-demo').click();
+  await p.locator('.row[data-channel="1"] .programme').first().focus();
+  
   assert.equal(await p.locator('.row[data-channel="0"] .number').textContent(),'00');
   assert.equal(await p.locator('.row[data-channel="81"] .number').textContent(),'81');
   assert.equal(await p.evaluate(()=>new Set(data.filter(c=>!c.personal&&!c.official).map(c=>c.epgId)).size),81);
@@ -248,10 +276,29 @@ const os=require('node:os');
   await p.locator('#agent-art').evaluate(im=>im.decode());
   assert.deepEqual(errors,[]);assert.deepEqual(requested,[]);
   await p.locator('#agent-exit').click();
-  await p.locator('#country-settings').click();
+  await p.locator('#free-channels-entry').focus();await p.keyboard.press('Enter');
+  assert.equal(await p.locator('.app').isVisible(),false);
+  assert.match(await p.locator('#country-dialog h2').textContent(),/Besplatni kanali/);
+  assert.match(await p.locator('#country-dialog .free-feature').textContent(),/NASA Live.*ESA Web TV.*Sky News/s);
+  assert.ok(await p.locator('#country-back').evaluate(e=>{const r=e.getBoundingClientRect();return r.left<innerWidth*.15&&r.top<innerHeight*.15}));
+  await equalActions('#country-dialog .country-actions button',2);
+  await equalActions('#country-dialog .free-links a',3);
+  assert.match(await p.locator('#country-dialog .free-feature').evaluate(e=>getComputedStyle(e).backgroundImage),/settings-world.webp/);
+  const localSettingsArt=await p.evaluate(async()=>Promise.all(['pair','world','manage'].map(async name=>{const img=new Image();img.src='art/settings-'+name+'.webp';await img.decode();return [img.naturalWidth,img.naturalHeight]})));
+  assert.deepEqual(localSettingsArt,[[724,724],[724,724],[724,724]]);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  assert.deepEqual(await p.locator('#country-dialog').evaluate(e=>[e.getBoundingClientRect().width,e.getBoundingClientRect().height]),[viewport.width,viewport.height]);
   assert.ok(await p.locator('#country-options input').count()>=249);
   assert.match(await p.locator('#country-options').textContent(),/nema potvrđenih kanala/);
   assert.match(await p.locator('#country-options').textContent(),/kandidata/);
+  await p.locator('#country-search').fill('Holandija');
+  assert.ok(await p.locator('#country-options label:visible').count()<10);
+  assert.match(await p.locator('#country-options label:has(input[aria-label=Holandija])').textContent(),/24 M3U zapisa/);
+  await p.getByRole('checkbox',{name:'Holandija',exact:true}).uncheck();
+  assert.equal(await p.locator('.row').count(),82);
+  await p.keyboard.press('Escape');
+  assert.equal(await p.locator('.row').count(),82);
+  await p.locator('#country-settings').click();
   await p.getByRole('checkbox',{name:'Holandija',exact:true}).uncheck();
   await p.locator('#country-done').click();
   assert.equal(await p.locator('[data-group="Holandija"]').count(),0);
@@ -266,43 +313,114 @@ const os=require('node:os');
   // Private subscription demo: fail closed; no real URI input, credentials or network.
   await p.locator('#country-settings').click();
   await p.locator('#country-subscriptions').click();
-  assert.equal(await p.locator('#subscription-dialog').evaluate(d=>d.open),true);
-  assert.equal(await p.locator('#subscription-dialog input:not([type=checkbox])').count(),0);
+  assert.equal(await p.locator('#subscription-dialog').isVisible(),true);
+  assert.equal(await p.locator('.app').isVisible(),false);
+  assert.deepEqual(await p.locator('#subscription-dialog').evaluate(e=>[e.getBoundingClientRect().width,e.getBoundingClientRect().height]),[viewport.width,viewport.height]);
+  assert.equal(await p.locator('#subscription-dialog input:not([type=checkbox]):not(#list-name):not([disabled])').count(),0);
   assert.equal(await p.evaluate(()=>sanitizeSubscriptionFixtureUri('http://authorized-provider.invalid/subscription.m3u')),null);
   for(const bad of ['https://a:b@authorized-provider.invalid/playlist','https://authorized-provider.invalid/playlist?token=x','https://authorized-provider.invalid/playlist#token','https://127.0.0.1/','https://unknown.example/playlist','file:///playlist.m3u','javascript:alert(1)','https://authorized-provider.invalid.evil.example/playlist','https://authorized-provider.invalid\\evil/playlist']){
     assert.equal(await p.evaluate(uri=>sanitizeSubscriptionFixtureUri(uri),bad),null);
   }
   assert.equal(await p.evaluate(()=>assessSubscriptionFixture({...subscriptionFixtureRegistry.authorized,evidence:'https://other.invalid/terms'},true).status),'review');
+  assert.match(await p.locator('#lists-home').textContent(),/Moje liste/);
+  await equalActions('#lists-home .list-feature button',2);
+  await p.keyboard.press('Enter'); // Add list on TV remote
+  assert.equal(await p.locator('#list-pair').isVisible(),true);
+  assert.match(await p.locator('#list-progress').textContent(),/1 \/ 3/);
+  assert.match(await p.locator('.settings-visual').evaluate(e=>getComputedStyle(e).backgroundImage),/settings-pair.webp/);
+  assert.match(await p.locator('#list-pair').textContent(),/482 197/);
+  await equalActions('#list-pair .list-actions button',2);
+  assert.equal(await p.locator('#list-pair .list-actions button').filter({hasText:'Nazad'}).count(),0);
+  assert.match(await p.locator('#list-back-crumb').textContent(),/Moje liste/);
+  assert.ok(await p.locator('#list-global-back').evaluate(e=>{const r=e.getBoundingClientRect();return r.left<innerWidth*.15&&r.top<innerHeight*.15}));
+  await visibleFocus('#list-phone');
+  await p.keyboard.press('ArrowRight');await visibleFocus('#list-manual');
+  await p.screenshot({path:path.join(os.tmpdir(),'family-tv-add-list-focus-'+viewport.width+'.png')});
+  await p.keyboard.press('ArrowLeft');await visibleFocus('#list-phone');
+  await p.keyboard.press('ArrowUp');await visibleFocus('#list-global-back');await p.keyboard.press('Enter');await visibleFocus('#list-add');await p.keyboard.press('Enter');
+  await visibleFocus('#list-phone');
+
+  await p.screenshot({path:path.join(os.tmpdir(),'family-tv-add-list-'+viewport.width+'.png')});
+  await p.keyboard.press('Enter'); // Simulated phone
+  assert.equal(await p.locator('#list-intake').isVisible(),true);
+  assert.match(await p.locator('#list-progress').textContent(),/2 \/ 3/);
+  await equalActions('#list-intake .list-methods button',3);
+  await equalActions('#list-intake .subscription-fixtures button',4);
+  await visibleFocus('[data-method=url]');await p.keyboard.press('ArrowRight');await visibleFocus('[data-method=file]');await p.keyboard.press('ArrowLeft');await visibleFocus('[data-method=url]');
+
+  await p.keyboard.press('Escape');assert.equal(await p.locator('#list-pair').isVisible(),true);await p.keyboard.press('Enter');
+  for(const method of ['file','provider','url']){
+    await p.locator('[data-method='+method+']').click();
+    assert.equal(await p.locator('[data-method='+method+']').getAttribute('aria-pressed'),'true');
+    assert.equal(await p.locator('#provider-demo-fields').isVisible(),method==='provider');
+    assert.equal(await p.locator('#provider-demo-fields input[type=password]').isDisabled(),true);
+  }
   await p.locator('[data-sub-fixture=unknown]').click();
   await p.locator('#subscription-attest').check();
   await p.locator('#subscription-check').click();
   assert.equal(await p.locator('#subscription-status').getAttribute('data-state'),'review');
+  assert.equal(await p.locator('#list-confirm').isVisible(),false);
   assert.equal(await p.locator('.subscription-row').count(),0);
+  await p.locator('#list-retry').click();
   await p.locator('[data-sub-fixture=denied]').click();
   await p.locator('#subscription-attest').check();
   await p.locator('#subscription-check').click();
   assert.equal(await p.locator('#subscription-status').getAttribute('data-state'),'denied');
-  assert.equal(await p.locator('.subscription-row').count(),0);
+  assert.equal(await p.locator('#list-confirm').isVisible(),false);
+  await p.locator('#list-retry').click();
   await p.locator('[data-sub-fixture=authorized]').click();
   await p.locator('#subscription-check').click();
   assert.equal(await p.locator('#subscription-status').getAttribute('data-state'),'review');
+  await p.locator('#list-retry').click();
   await p.locator('#subscription-attest').check();
   await p.locator('#subscription-check').click();
   assert.equal(await p.locator('#subscription-status').getAttribute('data-state'),'accepted');
+  assert.match(await p.locator('#list-progress').textContent(),/3 \/ 3/);
+  assert.equal(await p.locator('.subscription-row').count(),0);
+  assert.match(await p.locator('#list-summary').textContent(),/12.*kanala/s);
+  await equalActions('#list-preview .list-actions button',3);
+  await visibleFocus('#list-confirm');
+  await p.screenshot({path:path.join(os.tmpdir(),'family-tv-list-preview-'+viewport.width+'.png')});
+  await p.keyboard.press('Enter'); // Confirm on TV
   assert.equal(await p.locator('.subscription-row').count(),1);
   assert.equal(await p.locator('.row').count(),82);
   await p.screenshot({path:path.join(os.tmpdir(),'family-tv-subscriptions-'+viewport.width+'.png')});
-  await p.getByRole('button',{name:'Ponovo proveri demo pretplatu'}).click();
-  assert.equal(await p.locator('#subscription-status').getAttribute('data-state'),'review');
-  assert.equal(await p.locator('.subscription-row').count(),0);
-  await p.locator('#subscription-attest').check();await p.locator('#subscription-check').click();
+  await p.locator('.subscription-row button').click();
+  assert.match(await p.locator('.settings-visual').evaluate(e=>getComputedStyle(e).backgroundImage),/settings-manage.webp/);
+  await p.locator('#list-name').fill('Porodična lista · demo');
+  await p.locator('#list-rename').click();
+  await p.locator('[data-list-country=RS]').uncheck();
+  await p.locator('#list-refresh').click();
+  await equalActions('#list-edit .edit-actions button',4);
+  await p.locator('#list-refresh').focus();await visibleFocus('#list-refresh');await p.keyboard.press('ArrowRight');await visibleFocus('#list-remove');await p.keyboard.press('ArrowLeft');await visibleFocus('#list-refresh');
+  await p.screenshot({path:path.join(os.tmpdir(),'family-tv-list-edit-'+viewport.width+'.png')});
+  await p.locator('#list-edit [data-list-home]').click();
+  assert.match(await p.locator('.subscription-row').textContent(),/Porodična lista.*1 zemlje/);
+  await visibleFocus('[data-list-edit-id=authorized]');
+  // Add a second approved fixture and reorder both using the remote.
+  await p.locator('#list-add').click();await p.locator('#list-manual').click();
+  assert.match(await p.locator('#intake-title').textContent(),/daljinskim/);
+  await p.locator('[data-sub-fixture=authorized2]').click();
+  await p.locator('#subscription-attest').check();await p.locator('#subscription-check').click();await p.locator('#list-confirm').click();
+  assert.equal(await p.locator('.subscription-row').count(),2);
+  await p.locator('.subscription-row button').last().click();
+  await p.locator('#list-up').focus();await p.keyboard.press('Enter');
+  await p.locator('#list-edit [data-list-home]').click();
+  assert.match(await p.locator('.subscription-row').first().textContent(),/Druga TV lista/);
+  await p.locator('.subscription-row button').first().click();await p.locator('#list-remove').click();
+  await equalActions('#list-delete .list-actions button',2);await visibleFocus('#list-delete-cancel');
+  await p.keyboard.press('Enter'); // cancel removal (default focus)
+  assert.equal(await p.locator('#list-edit').isVisible(),true);await visibleFocus('#list-remove');
+  await p.locator('#list-remove').click();await p.keyboard.press('ArrowRight');await p.keyboard.press('Enter');
   assert.equal(await p.locator('.subscription-row').count(),1);
-  await p.getByRole('button',{name:'Ukloni demo pretplatu'}).click();
+  await p.locator('.subscription-row button').click();
+  await p.locator('#list-edit details summary').click();await p.locator('#list-reverify').click();
   assert.equal(await p.locator('.subscription-row').count(),0);
-  await p.locator('#subscription-attest').check();await p.locator('#subscription-check').click();
+  assert.equal(await p.locator('#subscription-attest').isChecked(),false);
+  await p.locator('#subscription-attest').check();await p.locator('#subscription-check').click();await p.locator('#list-confirm').click();
   assert.equal(await p.locator('.subscription-row').count(),1);
-  await p.locator('#subscription-back').click();
-  assert.equal(await p.locator('#country-dialog').evaluate(d=>d.open),true);
+  await p.locator('#list-global-back').click();
+  assert.equal(await p.locator('#country-dialog').isVisible(),true);
   await p.locator('#country-done').click();
   await p.reload();
   await p.locator('#country-settings').click();await p.locator('#country-subscriptions').click();
@@ -315,6 +433,9 @@ const os=require('node:os');
   const qrRequests=[];const qrErrors=[];q.on('pageerror',e=>qrErrors.push(e.message));await q.route('https://**/*',r=>{qrRequests.push(r.request().url());r.abort()});
   await q.addInitScript(()=>{window.__spoken=[];Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>[{lang:'sr-RS',localService:true}],speak:u=>{window.__spoken.push(u.text);window.__utterance=u},cancel:()=>{}}});Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:function(text){this.text=text}})});
   await q.goto('file://'+path.resolve('index.html'));
+  assert.match(await q.locator('#epg-mode-label').textContent(),/automatski/);
+  assert.equal(await q.locator('.row[data-channel="1"] .programme strong').first().textContent(),'Nema podataka');
+  assert.equal(await q.locator('.row[data-channel="0"]').count(),1);
   await q.locator('.row[data-channel="0"] .channel').click();
   for(let i=0;i<3;i++)await q.evaluate(()=>window.__utterance.onend());
   assert.equal(await q.locator('#agent-player').getAttribute('data-editorial'),'pairing');
@@ -516,6 +637,8 @@ const os=require('node:os');
  assert.equal(await p.locator('.row[data-channel="2"] .channel-label strong').textContent(),'Other, with comma');
  assert.equal(await p.locator('.row[data-channel="1"] .channel').textContent().then(x=>x.includes('New TV')),true);
  assert.equal(calls.length,1);
+ assert.match(await p.locator('#epg-mode-label').textContent(),/automatski/);
+ assert.equal(await p.locator('.row[data-channel="1"] .programme strong').first().textContent(),'Nema podataka');
  await p.close();await browser.close();console.log('PASS: 2 TV resolutions; D-pad, source dialog, favorites, group navigation, time navigation, topic demo, browse rails, remote focus, manual/idle ambient and return, private My Day demo, mocked local-only briefing read/stop and unavailable fallback, direct virtual channel auto-start, continuous AI channel loop, edition-only replay and navigation, timed text fallback, stop on leaving, distinct TV/news/day ambient and four themed image transitions, no page errors, no horizontal overflow');
 })().catch(err=>{console.error(err);process.exit(1)});
 
