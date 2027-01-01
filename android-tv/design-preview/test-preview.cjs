@@ -79,6 +79,8 @@ const os=require('node:os');
   assert.equal(await p.locator('#agent-player').evaluate(x=>x.open),true);
   assert.equal(await p.locator('#agent-title').textContent(),'Hilversum → Pariz');
   assert.equal(await p.locator('#itinerary').isVisible(),true);
+  assert.match(await p.locator('.agent-copy').evaluate(el=>getComputedStyle(el,'::before').backdropFilter),/blur\(22px\).*saturate\(1.2\)/);
+  assert.match(await p.locator('#itinerary').evaluate(el=>getComputedStyle(el,'::before').backdropFilter),/blur\(22px\)/);
   assert.match(await p.locator('#itinerary').textContent(),/485.*NOĆENJE.*Lil/);
   await p.locator('#agent-art').evaluate(im=>im.decode());
   await p.evaluate(async()=>{for(const n of ['studio-travel','studio-science','studio-news','travel-fullbleed','weather-fullbleed','flight-fullbleed','science-fullbleed','news-fullbleed']){let image=new Image;image.src='art/'+n+'.webp';await image.decode()}});

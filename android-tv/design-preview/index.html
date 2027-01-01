@@ -364,6 +364,38 @@ nav button[aria-pressed=true]{background:#263c52;color:#d9ecff;border-bottom-col
 #agent-player[data-segment=research] .agent-presenter,#agent-player[data-segment=chrome-deco] .agent-presenter,#agent-player[data-segment=research] .agent-number,#agent-player[data-segment=chrome-deco] .agent-number,#agent-player[data-segment=research] .agent-host,#agent-player[data-segment=chrome-deco] .agent-host{display:none}
 #agent-player[data-segment=research] .agent-copy p,#agent-player[data-segment=chrome-deco] .agent-copy p{font-size:clamp(17px,1.8vw,34px);max-width:35ch}
 #agent-end h2{font-stretch:85%}
+
+/* Reusable frosted image-copy surface. The blur/saturation matches Political Multiverse StoryFeed
+   (StoryFeed.css .sf-story::before), adapted to TV copy geometry. Soft masked perimeter, no solid card. */
+:root{--glass-copy-blur:22px;--glass-copy-saturation:1.2;--glass-copy-tint:rgba(8,18,33,.43);--glass-copy-light:rgba(13,25,42,.27)}
+.agent-copy,.itinerary,.ambient-copy,.browse-copy,.brief-copy{position:relative}
+#agent-player .agent-copy,#agent-player .itinerary,.ambient-copy{position:absolute}
+.browse-copy,.brief-copy{z-index:1}
+:is(#agent-player .agent-copy,#agent-player .itinerary,.ambient-copy,.browse-copy,.brief-copy)::before,
+#agent-player[data-segment=weather] .agent-copy::before{
+ content:"";position:absolute;inset:-1.6vh -3.4vw -2.2vh -1.6vw;z-index:-1;pointer-events:none;
+ background:linear-gradient(110deg,var(--glass-copy-tint) 0%,var(--glass-copy-light) 70%,rgba(13,25,42,.18) 100%);
+ -webkit-backdrop-filter:blur(var(--glass-copy-blur)) saturate(var(--glass-copy-saturation));
+ backdrop-filter:blur(var(--glass-copy-blur)) saturate(var(--glass-copy-saturation));
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 6%,#000 87%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 8%,#000 92%,transparent 100%);
+ mask-image:linear-gradient(90deg,transparent 0%,#000 6%,#000 87%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 8%,#000 92%,transparent 100%);
+ -webkit-mask-composite:source-in;mask-composite:intersect;
+ border:0;border-radius:0;box-shadow:none;
+}
+/* Existing My Day and discovery tiles already contain artwork: only frost their text-bearing lower half. */
+.card,.day-card{isolation:isolate}
+.card::after,.day-card[data-personal]::after{
+ content:"";position:absolute;inset:30% 0 0;z-index:0;pointer-events:none;
+ background:linear-gradient(180deg,transparent,var(--glass-copy-tint) 60%,rgba(8,18,33,.68));
+ -webkit-backdrop-filter:blur(var(--glass-copy-blur)) saturate(var(--glass-copy-saturation));
+ backdrop-filter:blur(var(--glass-copy-blur)) saturate(var(--glass-copy-saturation));
+ -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 40%);mask-image:linear-gradient(180deg,transparent 0%,#000 40%);
+}
+.card>:not(.big),.day-card>:not(.day-n){position:relative;z-index:1}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ :is(#agent-player .agent-copy,#agent-player .itinerary,.ambient-copy,.browse-copy,.brief-copy)::before{background:linear-gradient(90deg,rgba(8,18,33,.86),rgba(8,18,33,.58))}
+ .card::after,.day-card[data-personal]::after{background:linear-gradient(180deg,transparent,rgba(8,18,33,.87))}
+}
 </style></head>
 <body><div class="app">
 <header><div class="brand"><div class="mark" aria-hidden="true">F<span style="color:#e7f2ef">T</span></div><div><strong>Family TV</strong><small>Biraj šta gledaš.</small></div></div><nav aria-label="Glavni meni"><button data-tab="tv" aria-pressed="true">TV vodič</button><button data-tab="browse" aria-pressed="false">Pregledaj</button><button data-tab="for-you" aria-pressed="false">Za tebe</button><button data-tab="my-day" aria-pressed="false">Moj dan</button><button data-tab="fav" aria-pressed="false">Omiljeni <span id="favcount"></span></button></nav><div class="clock"><span class="demo">UX PILOT · DEMO</span><div><b>11:00</b><small>Petak, 1. januar</small></div></div></header>

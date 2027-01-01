@@ -25,3 +25,6 @@ Test with Node.js and Playwright installed: `node test-preview.cjs` (Chromium mu
 
 ## Typography
 The same self-hosted Archivo variable display face as Political Multiverse (SIL Open Font License 1.1, copied from the user's existing project including its license) is used for headings and primary figures. Individual grapheme layers have controlled negative spacing and left-directed contact shadows, while actual spaces, text and accessible names are retained. The UI remains entirely offline-functional.
+
+## Glass copy surfaces
+Adapted from Political Multiverse's StoryFeed.css image-copy treatment: blur(22px) saturate(1.2), a translucent blue-grey tint and a feathered mask. Behind text over imagery only (briefing, itinerary, Ambient, browse, personal briefing and image cards). No hard-edged new cards, no blur over the host, and a dark contrast fallback without backdrop-filter.
