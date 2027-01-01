@@ -291,6 +291,34 @@ const os=require('node:os');
   assert.equal(await q.locator('#agent-end').isVisible(),true);
   await q.goto('file://'+path.resolve('index.html')+'?demo-countries=');
   assert.deepEqual(await q.evaluate(()=>editorialLanes().map(l=>l.id)),['ai-world','geopolitical-world','europe']);
+  // Source-selected culture/sport interests are independent optional editorial lanes, not TV settings.
+  await q.goto('file://'+path.resolve('index.html')+'?demo-editorial=linked&demo-countries=RS&demo-interests=culture:RS:art,sports:NL:basketball,sports:NL:basketball,sports:ZZ,garbage:RS,culture:WORLD:music&demo-stale=NL');
+  const interestLanes=['ai-world','geopolitical-world','europe','country-RS','interest-culture-RS-art','interest-sport-NL-basketball','interest-culture-WORLD-music'];
+  assert.deepEqual(await q.evaluate(()=>editorialLanes().map(l=>l.id)),interestLanes);
+  assert.ok(await q.evaluate(()=>agentEditions.every(e=>e.items.filter(i=>i.editorial).length===7)));
+  await q.locator('.row[data-channel="0"] .channel').click();
+  for(let i=0;i<3;i++)await q.evaluate(()=>window.__utterance.onend());
+  for(const id of interestLanes){
+    assert.equal(await q.locator('#agent-player').getAttribute('data-editorial-lane'),id);
+    assert.equal(await q.locator('#agent-script').textContent(),id==='interest-sport-NL-basketball'?'Poslednji potvrđeni podaci nisu dovoljno sveži.':'Nema novih vesti u poslednja 24 sata.');
+    if(id==='interest-culture-RS-art'){
+      assert.equal(await q.locator('#agent-title').textContent(),'Kultura · Srbija');
+      assert.match(await q.locator('#agent-kicker').textContent(),/UMETNOST/);
+      assert.equal(await q.locator('#agent-player').getAttribute('data-editorial-kind'),'culture');
+      await q.screenshot({path:path.join(os.tmpdir(),'family-tv-culture-'+viewport.width+'.png')});
+    }
+    if(id==='interest-sport-NL-basketball'){
+      assert.equal(await q.locator('#agent-title').textContent(),'Sport · Holandija');
+      assert.match(await q.locator('#agent-kicker').textContent(),/KOŠARKA/);
+      assert.equal(await q.locator('#agent-player').getAttribute('data-editorial-kind'),'sport');
+      await q.screenshot({path:path.join(os.tmpdir(),'family-tv-sport-'+viewport.width+'.png')});
+    }
+    await q.evaluate(()=>window.__utterance.onend());
+  }
+  assert.equal(await q.locator('#agent-end').isVisible(),true);
+  // No interest selected means no optional culture/sport lanes.
+  await q.goto('file://'+path.resolve('index.html')+'?demo-countries=RS');
+  assert.deepEqual(await q.evaluate(()=>editorialLanes().map(l=>l.id)),['ai-world','geopolitical-world','europe','country-RS']);
   assert.deepEqual(qrErrors,[]);assert.deepEqual(qrRequests,[]);await q.close();
 
  }
