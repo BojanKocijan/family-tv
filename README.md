@@ -1,6 +1,6 @@
 # Family TV
 
-[Lista za TiviMate](https://raw.githubusercontent.com/BojanKocijan/family-tv/main/tv.m3u) · [Dnevna provera linkova](https://github.com/BojanKocijan/family-tv/actions/workflows/check.yml) · [Uputstvo za TiviMate](https://tivimate.com/faq)
+[Zvanično gledanje: RTS, N1, Nova S i drugi](official-watch.md) · [Lista za TiviMate](https://raw.githubusercontent.com/BojanKocijan/family-tv/main/tv.m3u) · [Dnevna provera linkova](https://github.com/BojanKocijan/family-tv/actions/workflows/check.yml) · [Uputstvo za TiviMate](https://tivimate.com/faq)
 
 Lista ima 81 kanal u 14 grupa. Svaka stavka ima adresu za ikonicu. KTV je označen inicijalima. Video se učitava direktno od izvora. Dostupnost zavisi od programa, zemlje i uslova emitera. Sama tehnička dostupnost ne potvrđuje dozvolu za zaseban plejer u Holandiji za svih 81 kanal.
 
@@ -49,7 +49,7 @@ Zadrži putanju `tv.m3u` na grani `main`. Dodaj samo kanale za koje emiter ili o
 
 Za raniju listu korišćene su stranice emitera i [IPTV-org katalozi](https://github.com/iptv-org/iptv/tree/master/streams). Ikonice su povezane preko [IPTV-org](https://github.com/iptv-org/database), [tv-logos](https://github.com/tv-logo/tv-logos) i stranica emitera. Nijedan spoljni katalog se ne uvozi automatski.
 
-[RTS Svet](https://rtsplaneta.rs/sr_lat/static/4/cesta-pitanja) dostupan je besplatno iz inostranstva preko RTS Planete. Za njega koristi zvaničnu uslugu.
+[RTS Svet uživo](https://rtsplaneta.rs/sr_lat/live/tv/16889/rts-svet) dostupan je besplatno iz inostranstva preko RTS Planete. Za njega koristi zvaničnu uslugu.
 
 
 ## Dodatni besplatni programi — zvanično gledanje (provereno 1. januara 2027.)
@@ -64,7 +64,7 @@ Ovo su stranice ili aplikacije samih emitera i ovlašćenih distributera; nisu M
 | Bright TV | NL, tehnologija i edukacija | [Rakuten TV – Bright](https://www.rakuten.tv/nl/live_channels/bright-tv-nl?q=bright), Samsung TV Plus | [Bright](https://www.bright.nl/pagina/tvkanaal) potvrđuje besplatno gledanje uz oglase, bez pretplate i naloga. Odabrati zvaničnu aplikaciju/stranicu. |
 | Rakuten TV Live | NL/EN i drugi jezici, film, dečji i sportski program, vesti | [Rakuten TV](https://www.rakuten.tv/nl) → Live TV | [Holandska podrška](https://support.rakuten.tv/hc/nl-nl/articles/360016822920-Live-TV) opisuje besplatne kanale i opciju gledanja bez naloga na Smart TV. Izabrati samo besplatne stavke; katalog, jezici i oglasi se menjaju. |
 | RTS Svet (i RTS 1, 2, 3 kao moguća dodatna ponuda) | SR, opšti program, obrazovanje i vesti | [RTS Svet uživo](https://rtsplaneta.rs/sr_lat/live/tv/16889/rts-svet) / [RTS Planeta](https://rtsplaneta.rs/) | [Uslovi, član 7](https://rtsplaneta.rs/sr_lat/static/3/uslovi-koriscenja) navode RTS 1, 2, 3 i Svet besplatno iz inostranstva, ali [FAQ](https://rtsplaneta.rs/sr_lat/static/4/cesta-pitanja) navodi samo RTS Svet kao besplatni TV kanal izvan Srbije. RTS Svet je potvrđen u oba izvora; dostupnost RTS 1, 2 i 3 iz NL nije testirana. Proveriti ih u aplikaciji. Potreban nalog; sadržaj može imati teritorijalna ograničenja. |
-| N1 Srbija i Nova S | SR, vesti i opšti program | [United Media portal za dijasporu](https://n1nova.live/) | [N1 objava](https://n1info.rs/vesti/um-omogucila-gledaocima-iz-inostranstva-da-prate-nase-programe-link-za-uzivo-gledanje/) upućuje na ovaj portal za gledanje van Srbije. Stranica se otvara; reprodukcija iz NL nije testirana. Ne koristiti druge nezvanične linkove. |
+| N1 Srbija i Nova S | SR, vesti i opšti program | [N1 uživo](https://n1nova.live/n1-uzivo.html) / [Nova S uživo](https://n1nova.live/novas-uzivo.html) | [N1 objava](https://n1info.rs/vesti/um-omogucila-gledaocima-iz-inostranstva-da-prate-nase-programe-link-za-uzivo-gledanje/) upućuje na ovaj portal za gledanje van Srbije. Stranica se otvara; reprodukcija iz NL nije testirana. Ne koristiti druge nezvanične linkove. |
 | HRT International | HR, opšti program i kultura za dijasporu | [HRTi](https://hrti.hrt.hr/) | [HRT distribucija](https://o-nama.hrt.hr/distribucija/kako-gledati-hrt-international-hrt-int-2751) potvrđuje međunarodni kanal i besplatan nekodirani satelitski prijem u Evropi; [HRT javna objava](https://glashrvatske.hrt.hr/hr/preporucujemo/glas-hrvatske-portal-za-izvandomovinsku-hrvatsku-1891651) navodi HRT Int. u ponudi bez registracije. Poštovati ograničenja HRTi. |
 | RTCG | CG, javni program | [TV uživo](https://rtcg.me/tv/tv-uzivo.html) | Zvanična stranica preporučuje i MNE Play aplikaciju. Dostupnost pojedinačnih programa iz NL nije potvrđena; ne dodavati novi direktni stream bez dozvole. |
 | NASA+ / NASA Live | EN, nauka i svemir | [NASA Live](https://www.nasa.gov/live/), [NASA+](https://plus.nasa.gov/) | NASA navodi besplatni servis i raspored; nisu svi prenosi stalni. Nije pronađen aktuelni, zvanično objavljeni stalni direktni HLS link. |
