@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family TV — TV vodič | UX pilot</title>
+<style>
+/* Archivo (OFL 1.1, @fontsource-variable/archivo 6.0.1): the display face, weight 100–900 and width 62–125 %. */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("fonts/archivo/latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("fonts/archivo/latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root{color-scheme:dark;--base:#0c0c0d;--surface:#161719;--panel:#242527;--text:#f4f5f6;--muted:#ced0d2;--sub:#adb0b3;--accent:#bac3cd;--focus:#f1f3f5;--line:#36383b;--chrome:#bac3cd}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:Arial,Helvetica,sans-serif;background:var(--base);color:var(--text);font-size:clamp(15px,1.26vw,24px);overflow:hidden}
+button,a{font:inherit;color:inherit}button{border:0;cursor:pointer;text-align:left;background:none}button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:-3px;box-shadow:0 0 0 2px #101214;z-index:4}button[aria-pressed=true]{color:var(--accent)}
+.app{height:100dvh;padding:2.5vh 3vw 2vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1.9vh;background:radial-gradient(ellipse at 82% 0%,#292b2d 0,transparent 55%),var(--base)}
+header{display:flex;align-items:center;justify-content:space-between;gap:3vw;padding-bottom:1.8vh;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:1vw;flex-shrink:0}.mark{font-weight:900;font-size:2.4em;letter-spacing:-.13em;color:var(--accent);line-height:.9;filter:drop-shadow(3px 4px 0 #060708)}.brand strong{font-size:1.3em;letter-spacing:-.04em}.brand small{display:block;color:var(--sub);font-size:.62em;text-transform:uppercase;letter-spacing:.13em;margin-top:.25em}
+nav{display:flex;gap:.8vw}nav button{padding:.75em 1.15em;border-radius:4px;color:var(--muted);white-space:nowrap}nav button[aria-pressed=true]{background:var(--panel);color:var(--text);border-bottom:3px solid var(--accent)}
+.clock{display:flex;align-items:center;gap:1vw;text-align:right}.clock b{font-size:1.5em;font-variant-numeric:tabular-nums;letter-spacing:-.055em}.clock small{font-size:.7em;color:var(--muted);display:block}.demo{border:1px solid #735b36;color:var(--chrome);font-size:.62em;font-weight:700;letter-spacing:.08em;padding:.6em .8em;border-radius:3px;white-space:nowrap}
+main{min-height:0;display:grid;grid-template-rows:minmax(0,34%) minmax(0,1fr);gap:2vh}
+.hero{display:grid;grid-template-columns:31% 1fr;gap:2.2vw;min-height:0}.preview{min-height:0;position:relative;overflow:hidden;border:1px solid #4b5052;border-radius:7px;isolation:isolate;background:radial-gradient(circle at 78% 12%,#505557,transparent 55%),linear-gradient(130deg,#272a2d,#16181a)}
+.preview svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.5}.preview .badge{position:absolute;top:8%;left:5%;display:flex;align-items:center;gap:.5em;background:#101214cc;padding:.45em .65em;font-size:.7em;color:var(--accent);font-weight:bold;letter-spacing:.1em}.dot{width:.55em;height:.55em;border-radius:50%;background:var(--accent)}.preview .word{position:absolute;bottom:15%;left:6%;font-size:clamp(40px,6.6vw,128px);font-weight:900;letter-spacing:-.07em;line-height:.8;text-shadow:4px 5px 0 #151718}.preview .tag{position:absolute;bottom:5%;left:7%;font-size:.65em;letter-spacing:.12em;color:#e0e3e3}.preview .play{position:absolute;right:5%;bottom:11%;font-size:2em;width:2em;height:2em;display:grid;place-items:center;border-radius:50%;background:#ccd6d5;color:#1a1e1e;text-indent:.1em}
+.preview .play::before{content:"";width:0;height:0;border-left:.48em solid #1a1e1e;border-top:.30em solid transparent;border-bottom:.30em solid transparent;transform:translateX(.06em)}.actions .primary::before{content:"";display:inline-block;width:0;height:0;border-left:.55em solid #1b1f1f;border-top:.34em solid transparent;border-bottom:.34em solid transparent;vertical-align:middle;margin-right:.65em}.detail{display:flex;flex-direction:column;justify-content:center;min-width:0;overflow:hidden}.eyebrow{display:flex;gap:.75em;align-items:center;color:var(--accent);font-size:.72em;letter-spacing:.11em;text-transform:uppercase;font-weight:bold}.eyebrow .source{color:var(--muted);border-left:1px solid var(--line);padding-left:.8em}h1{font-size:clamp(29px,3.45vw,66px);line-height:1.04;letter-spacing:-.045em;margin:.18em 0 .14em}.description{max-width:65ch;color:var(--muted);line-height:1.3;margin:.35em 0 .35em;font-size:.88em}.programme-meta{display:flex;align-items:center;gap:1.2em;color:var(--muted);font-size:.78em}.bar{height:4px;width:7em;background:#434649;border-radius:2px}.bar i{display:block;width:46%;height:100%;background:var(--accent);border-radius:2px}.actions{display:flex;gap:.6em;margin-top:.5em}.actions button{padding:.55em 1em;border-radius:4px;background:var(--panel);font-weight:700;font-size:.82em}.actions .primary{background:var(--accent);color:#1b1f1f}
+.guide{min-height:0;display:grid;grid-template-columns:14.7% minmax(0,1fr);gap:1vw}.groups{background:#191b1d;border-radius:6px;min-height:0;overflow:auto;padding:.65em .35em}.groups h2{margin:.4em .65em .7em;font-size:.67em;color:var(--sub);letter-spacing:.12em;text-transform:uppercase}.groups button{display:flex;justify-content:space-between;align-items:center;gap:.5vw;width:100%;padding:.85em .7em;font-weight:600;white-space:nowrap;border-left:3px solid transparent;color:var(--muted);border-radius:3px;font-size:.85em}.groups button[aria-pressed=true]{border-left-color:var(--accent);background:#35383a;color:var(--text)}.groups .count{font-size:.74em;color:var(--sub)}
+.schedule{min-width:0;min-height:0;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:.6vh}.schedule-head{display:flex;justify-content:space-between;align-items:center;padding:0 .3em .2em}.schedule-head h2{font-size:.86em;margin:0;color:var(--text);font-weight:700;letter-spacing:.04em}.schedule-head small{color:var(--sub);font-size:.7em}.timecontrols{display:flex;gap:.25em}.timecontrols button{padding:.25em .6em;border:1px solid var(--line);border-radius:3px;color:var(--muted)}.timeline{display:grid;grid-template-columns:22% repeat(4,1fr);padding:.5em .3em .6em;color:var(--muted);font-variant-numeric:tabular-nums;font-size:.75em;background:#191b1d;border-radius:3px}.timeline span{padding-left:.65em;border-left:1px solid var(--line)}.timeline span:first-child{border:0;color:var(--sub);text-transform:uppercase;letter-spacing:.1em}.rows{overflow:auto;position:relative;scrollbar-width:thin;scrollbar-color:#5b5f62 transparent}.row{display:grid;grid-template-columns:22% 78%;gap:0;min-height:clamp(43px,6.1vh,70px);margin-bottom:4px}.channel{display:flex;align-items:center;gap:.6em;background:#1e2022;padding:.55em .6em;min-width:0;border-left:3px solid transparent;border-radius:3px 0 0 3px}.channel .number{font-size:.69em;color:var(--sub);min-width:1.1em;font-variant-numeric:tabular-nums}.logo{background:#373a3d;width:2.1em;height:2.1em;border-radius:5px;flex-shrink:0;display:grid;place-items:center;color:var(--accent);font-weight:900;font-size:.88em;letter-spacing:-.08em}.channel strong{font-size:.82em;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.channel small{font-size:.59em;color:var(--sub);display:block;margin-top:.16em}.channel-label{min-width:0}.row.selected .channel{background:#3c4143;border-left-color:var(--accent)}.programmes{min-width:0;display:flex;gap:4px;padding-left:4px}.programme{background:#282a2d;color:#e9eaeb;border:1px solid #35383b;border-radius:4px;min-width:0;flex:var(--dur) 1 0;padding:.6em .7em;position:relative;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:.82em}.programme.selected{background:#ccd6d5;color:#1b1f1f;font-weight:700;border-color:#f1f7f6}.programme.selected::before{content:'';position:absolute;inset:auto 0 0 0;background:#889090;height:3px}.programme span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.programme small{display:block;font-size:.7em;margin-top:.24em;opacity:.78}.rows::-webkit-scrollbar{width:7px}
+footer{display:flex;align-items:center;justify-content:space-between;font-size:.72em;color:var(--muted);border-top:1px solid var(--line);padding-top:1.15vh;gap:.7em}.keys{display:flex;align-items:center;gap:1.3em}.keys kbd{font-family:inherit;border:1px solid #616366;border-radius:3px;padding:.2em .5em;color:var(--text);margin-right:.35em;font-size:.9em}
+.discovery{display:none;min-height:0;grid-template-rows:auto minmax(0,1fr);gap:2vh}.discovery.show{display:grid}.discovery .intro{padding:1.3em 0}.discovery .intro h1{font-size:3.7em}.discovery .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3em;min-height:0}.card{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:0;background:linear-gradient(155deg,#404546,#26282a 62%,#1a1b1d);border:1px solid #4d5153;border-radius:8px;padding:1.3em;position:relative;overflow:hidden}.card:nth-child(2){background:linear-gradient(155deg,#4d4735,#2b2d2f 62%,#1a1b1d)}.card:nth-child(3){background:linear-gradient(155deg,#44484d,#2b2d2f 62%,#1a1b1d)}.card .big{position:absolute;top:.15em;left:.12em;font-size:8em;font-weight:900;letter-spacing:-.12em;color:#a8b0b025;line-height:1;pointer-events:none}.card .kicker{color:var(--accent);font-size:.75em;letter-spacing:.1em;text-transform:uppercase;z-index:1}.card h3{margin:.3em 0;font-size:2em;letter-spacing:-.05em;z-index:1}.card p{color:var(--muted);font-size:.9em;line-height:1.4;margin:.4em 0 1.3em;z-index:1}.card .link{color:var(--accent);font-weight:700;z-index:1}
+dialog{background:#1a1c1e;color:var(--text);border:1px solid #616668;border-radius:8px;width:min(760px,85vw);padding:2em;box-shadow:0 20px 70px #0008}dialog::backdrop{background:#090a0bd9}dialog h2{font-size:1.8em;margin:.3em 0}dialog p{color:var(--muted);line-height:1.5}dialog .actionbar{display:flex;gap:.8em;flex-wrap:wrap;margin-top:1em}dialog button,dialog a{display:inline-block;background:var(--panel);padding:.8em 1.1em;text-decoration:none;border-radius:4px;font-weight:bold}dialog a{color:#1b1f1f;background:var(--accent)}[hidden]{display:none!important}
+@media(min-height:900px){.row{min-height:6.25vh}}@media(max-width:850px){.app{padding:2vh 2vw}.brand small,.clock small,.demo{display:none}header{gap:1vw}nav{gap:0}nav button{padding:.65em .6em}.hero{grid-template-columns:36% 1fr}.guide{grid-template-columns:19% minmax(0,1fr)}.row,.timeline{grid-template-columns:27% 73%}.timeline{grid-template-columns:27% repeat(4,1fr)}.groups button{font-size:.75em}.logo{display:none}.description{font-size:.85em}.actions button{padding:.5em .7em}.keys{gap:.5em}.keys span:last-child{display:none}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .12s,color .12s,border-color .12s} }
+
+/* Neo Deco screens: cool chrome-blue and silver, tactile contrast and controlled density. */
+.app{background:radial-gradient(ellipse at 86% 0%,#272a2d 0,transparent 58%),linear-gradient(125deg,#131415,#0a0a0b 80%);padding:2.4vh 3vw 2vh}
+header{border-bottom:1px solid #434649;position:relative}
+header:after{content:"";position:absolute;bottom:-1px;width:9%;height:2px;left:0;background:var(--chrome)}
+.brand .mark{display:flex;align-items:center;font-size:2.65em;letter-spacing:-.03em;filter:none;color:var(--chrome);font-family:Arial Black,Arial,Helvetica,sans-serif}
+.brand .mark span{display:inline-block;position:relative;color:#f4f5f6!important;margin-left:-.08em;text-shadow:-.08em .06em .07em #000;z-index:2}
+.brand strong{font-weight:900;letter-spacing:-.04em}.brand small{color:#b1b6bc;letter-spacing:.14em}
+nav button[aria-pressed=true]{background:#2f3235;color:var(--chrome);border-bottom-color:var(--chrome)}
+.demo{color:var(--chrome);border-color:#676a6e}
+.preview{border:1px solid #6d7176;background:radial-gradient(ellipse at 76% 20%,#53585d,transparent 65%),linear-gradient(130deg,#34373a,#161719);border-radius:3px}
+.preview svg{opacity:.42;filter:saturate(.55) hue-rotate(10deg)}
+.preview .badge{background:#151618d9;color:var(--chrome)}.dot{background:var(--chrome)}
+.preview .word{font-family:Arial Black,Arial,Helvetica,sans-serif;font-size:clamp(48px,8.3vw,160px);bottom:14%;color:#e7eaee;letter-spacing:-.07em;text-shadow:none;line-height:.83}
+.preview .word:empty{display:none}.preview .word span{display:inline-block;position:relative;margin-left:-.035em;text-shadow:-.06em .06em .065em #0009}
+.preview .tag{color:#edeff2}.preview .play{color:#151719;background:var(--chrome)}.preview .play:before{border-left-color:#151719}
+.eyebrow{color:var(--chrome)}.eyebrow .source{color:#ced0d2}
+h1{font-family:Arial Black,Arial,Helvetica,sans-serif;font-weight:900;font-size:clamp(27px,3.55vw,68px);letter-spacing:-.045em;line-height:1.04}
+.actions .primary{color:#151719;background:var(--chrome)}.actions .primary:before{border-left-color:#151719}.actions button{background:#2f3134}
+.bar{background:#434649}.bar i{background:var(--chrome)}
+.groups{background:#161719;border:1px solid #36383b;border-radius:3px}.groups h2{color:#b5bac0}
+.groups button[aria-pressed=true]{background:#333639;border-left-color:var(--chrome);color:var(--chrome)}
+.groups .count{color:#babec3}
+.schedule-head small{color:#b6babf}.timeline{background:#242628;color:#dbdee1}.timeline span:first-child{color:#b3b8bd}
+.channel{background:#1c1d1f;border-radius:2px 0 0 2px}.channel .number{font-weight:800;font-size:.8em;color:#b4b9bf}
+.logo{background:#303336;color:var(--chrome);border-radius:3px;box-shadow:inset 0 0 0 1px #5f6367}
+.row.selected .channel{background:#3e4246;border-left-color:var(--chrome)}
+.programme{background:#26282a;border:1px solid #36383b;color:#e8eaec;border-radius:3px}
+.programme.selected{background:#bac3cd;color:#16181a;border-color:#eff1f3}
+.programme.selected:before{background:#7a828b}
+.rows{scrollbar-color:#6c7075 transparent}.timecontrols button{border-color:#54585c;color:var(--chrome)}
+footer{border-color:#434649;color:#ced0d2}.keys kbd{border-color:#676a6e}
+.discovery .intro h1{font-size:clamp(40px,5.2vw,100px);line-height:.98;font-weight:900;letter-spacing:-.06em}
+.discovery .cards{gap:1vw}.card{border-radius:3px;padding:1.25em;background:linear-gradient(165deg,#686d72,#1c1e20 68%);border:1px solid #676a6e}
+.card:nth-child(2){background:linear-gradient(165deg,#4f5256,#1c1e20 70%)}.card:nth-child(3){background:linear-gradient(165deg,#52565a,#1a1c1e 70%)}
+.card:before{content:"";position:absolute;top:0;left:0;right:0;height:65%;opacity:.48;background:repeating-linear-gradient(135deg,transparent 0 20px,#c9d2d933 20px 22px,transparent 22px 40px),radial-gradient(ellipse at 63% 0%,#b7bcc333,transparent 65%);pointer-events:none}
+.card:nth-child(2):before{background:repeating-radial-gradient(circle at 75% 22%,transparent 0 20px,#c2c7cd77 21px 22px,transparent 23px 42px)}
+.card:nth-child(3):before{background:repeating-linear-gradient(90deg,transparent 0 40px,#d1d6dc66 40px 42px,transparent 42px 80px),linear-gradient(0deg,#212325,#ced3d822)}
+.card .big{top:-.09em;left:-.055em;font-size:clamp(130px,24vw,460px);letter-spacing:-.12em;color:transparent;background:linear-gradient(135deg,#eaedf0bd 2%,#aab0b750 47%,#d0d5da16 82%),repeating-linear-gradient(45deg,transparent 0 10px,#edeff255 10px 12px);background-clip:text;-webkit-background-clip:text;line-height:.86}
+.card:nth-child(2) .big{background-image:linear-gradient(135deg,#e7eaeec0,#999ea450 52%,transparent),repeating-linear-gradient(0deg,transparent 0 10px,#dce0e544 10px 12px)}
+.card:nth-child(3) .big{background-image:linear-gradient(135deg,#e8ebeec9,#a0a6ad50 52%,transparent),repeating-linear-gradient(90deg,transparent 0 10px,#e3e7eb44 10px 12px)}
+.card h3{font-family:Arial Black,Arial,Helvetica,sans-serif;font-weight:900;font-size:clamp(25px,2.4vw,47px);letter-spacing:-.04em;line-height:1.03}
+.card p{color:#e7e9eb}.card .kicker,.card .link{color:var(--chrome)}
+dialog{background:#1b1c1e;border-color:#6a6e73}dialog a{background:var(--chrome);color:#151719}
+@media(prefers-reduced-motion:no-preference){.discovery.show .card{animation:appear .24s ease both}.discovery.show .card:nth-child(2){animation-delay:.045s}.discovery.show .card:nth-child(3){animation-delay:.09s}@keyframes appear{from{transform:translateY(12px);opacity:.4}to{transform:translateY(0);opacity:1}}}
+
+.browse{display:none;min-height:0;grid-template-rows:42% minmax(0,1fr);gap:1.55vh}.browse.show{display:grid}
+.browse-hero{position:relative;min-height:0;overflow:hidden;border-radius:4px;background:linear-gradient(105deg,#131415 18%,#2d2f32 64%,#1a1b1d);border:1px solid #434649;isolation:isolate}
+.browse-art{position:absolute;inset:0 0 0 44%;z-index:-1;background:repeating-linear-gradient(130deg,transparent 0 41px,#c9d2d918 42px 44px,transparent 45px 81px),radial-gradient(ellipse at 82% 19%,#afb7bd99,transparent 65%)}
+.browse-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#191a1c 0,transparent 30%,#12141615 70%);pointer-events:none}
+.browse-monogram{position:absolute;inset:0 1.5vw auto auto;font-family:Arial Black,Arial,Helvetica,sans-serif;font-size:clamp(160px,35vw,640px);line-height:.72;font-weight:900;letter-spacing:-.14em;background:linear-gradient(135deg,#eaedf0bd,#b3bbc146 71%),repeating-linear-gradient(45deg,transparent 0 11px,#e7eaee55 12px 14px);background-clip:text;-webkit-background-clip:text;color:transparent;overflow:hidden;white-space:nowrap;transform:translateY(-.06em)}
+.browse-copy{position:relative;width:min(55%,800px);height:100%;display:flex;flex-direction:column;justify-content:center;padding:1.5vw 2.2vw}.browse-copy h1{font-size:clamp(34px,4.7vw,92px);line-height:.94;margin:.18em 0;letter-spacing:-.055em}.browse-copy .description{max-width:48ch;margin:.4em 0 .7em;line-height:1.3}.browse-primary{align-self:flex-start;border-radius:3px;padding:.65em 1.2em;background:var(--chrome);color:#151719;font-size:.85em;font-weight:800}.browse-baseline{position:absolute;bottom:1.3em;right:1.5em;color:#c5cbd1;font-size:.67em;letter-spacing:.13em}
+.rail-scroll{overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#6c7075 transparent;padding:0 .15em .15em}.rail{margin:0 0 1.3vh}.rail h2{font-size:1.02em;margin:.2em 0 .65em;letter-spacing:-.02em}.rail-list{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3.2vw)/5);gap:.8vw;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:.2em 0 .35em}.tile{min-height:clamp(112px,17vh,208px);position:relative;border:1px solid #484b4f;border-radius:4px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:.8em .8em;isolation:isolate;background:linear-gradient(155deg,#52575c,#161719 75%);transition:transform .12s,background .12s}
+.tile:nth-child(3n+2){background:linear-gradient(155deg,#4f5256,#1a1b1d 75%)}.tile:nth-child(3n){background:linear-gradient(155deg,#53575b,#1c1e20 75%)}.tile:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(130deg,transparent 0 22px,#c9d2d91c 23px 24px,transparent 25px 48px)}
+.tile .tile-mark{position:absolute;top:.05em;left:.12em;font-family:Arial Black,Arial,Helvetica,sans-serif;font-size:3.65em;font-weight:900;letter-spacing:-.11em;color:#eef0f33d;line-height:.9;white-space:nowrap}.tile .tile-name{font-weight:900;font-size:.95em;line-height:1.12;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}.tile small{color:#d4d6d9;font-size:.67em;margin-top:.4em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tile:focus-visible{outline:3px solid var(--focus);outline-offset:-3px;background:linear-gradient(155deg,#5d6268,#202225 75%)}
+@media(max-width:850px){.rail-list{grid-auto-columns:calc((100% - 2vw)/3)}.browse-copy{width:63%}.browse-copy h1{font-size:2.4em}.browse-baseline{display:none}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+
+/* Cold chrome artwork mode, no always-awake override. */
+.ambient-trigger{background:#292b2e;color:#d5dadf;border:1px solid #5a5e63;border-radius:4px;padding:.3em .65em;white-space:nowrap}
+#ambient{width:100vw;height:100dvh;max-width:none;max-height:none;inset:0;margin:0;padding:0;border:none;border-radius:0;background:#09090a;color:#f4f5f7;overflow:hidden}
+.ambient-scene{position:relative;height:100%;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 68% 28%,#464b5177,#141517 45%,#09090a 82%)}
+.ambient-grid{position:absolute;inset:-10%;z-index:-1;background:repeating-linear-gradient(130deg,transparent 0 52px,#c6ccd316 54px 55px,transparent 56px 105px),radial-gradient(ellipse at 70% 22%,#cfd5db69,transparent 47%);mask-image:linear-gradient(125deg,#000 30%,transparent 93%)}
+.ambient-orbit{position:absolute;width:60vw;height:60vw;border:1px solid #b6bdc566;border-radius:50%;box-shadow:0 0 0 2vw #b5bcc413,0 0 0 5.2vw #b5bcc420,0 0 0 8vw #b5bcc40d;top:-21vw;right:-4vw;z-index:-1;transform:rotate(-30deg)}
+.ambient-mark{position:absolute;top:5vh;left:5vw;font-size:clamp(22px,2.4vw,47px);font-weight:900;letter-spacing:-.08em;color:#e7eaeee8}
+.ambient-clock{position:absolute;top:8%;left:0;right:0;font-size:clamp(160px,35vw,670px);font-weight:900;font-family:Arial Black,Arial,Helvetica,sans-serif;line-height:.86;letter-spacing:-.1em;color:transparent;white-space:nowrap;background:linear-gradient(155deg,#e9ecefb0 0%,#91989e98 26%,#d2d7ddda 44%,#41454aba 66%,#cacfd477 88%);background-clip:text;-webkit-background-clip:text;font-variant-numeric:tabular-nums;text-align:center;filter:none}
+.ambient-clock span{display:inline-block;position:relative;letter-spacing:-.09em}
+.ambient-copy{position:absolute;left:6vw;bottom:15vh;max-width:83%;padding:1.2em 0;z-index:2}
+.ambient-copy:before{content:"";position:absolute;inset:-2em -4em -1em -3em;z-index:-1;background:radial-gradient(ellipse at 30% 70%,#09090af0,transparent 73%)}
+.ambient-copy h2{font-size:clamp(36px,5vw,95px);line-height:1.02;letter-spacing:-.055em;font-weight:900;margin:.2em 0 .1em;color:#f6f7f8;white-space:normal;overflow-wrap:anywhere}
+.ambient-copy p{font-size:clamp(18px,2vw,37px);margin:.12em 0 .7em;color:#d8dbdf}.ambient-status{color:#adb2b8;letter-spacing:.06em;font-size:.8em}
+.ambient-footer{position:absolute;bottom:5vh;left:5vw;right:5vw;display:flex;align-items:center;justify-content:space-between;font-size:.7em;letter-spacing:.14em;color:#a5a9ae;border-top:1px solid #414448;padding-top:1.2em}
+.ambient-footer button{font-size:1.1em;background:#202225;color:#ebedf0;border:1px solid #5b5f64}
+@media(prefers-reduced-motion:no-preference){.ambient-grid{animation:ambient-drift 65s ease-in-out infinite alternate}.ambient-scene .ambient-clock{animation:ambient-time-drift 90s ease-in-out infinite alternate}@keyframes ambient-drift{to{transform:translate(1.7%,1.3%)}}@keyframes ambient-time-drift{to{transform:translate(1vw,1.3vh)}}}
+
+.myday{display:none;min-height:0;grid-template-rows:auto minmax(0,1fr) auto;gap:2vh}.myday.show{display:grid}.day-head{display:flex;justify-content:space-between;align-items:center;gap:2vw;padding:1vh 0}.day-head h1{font-size:clamp(34px,4.1vw,80px);margin:.2em 0;letter-spacing:-.05em}.day-weather{text-align:right;flex-shrink:0;color:#c1c6cc;display:grid;gap:.2em;border-left:1px solid #54585c;padding-left:4vw}.day-weather span{letter-spacing:.13em;font-size:.7em}.day-weather strong{font-size:clamp(60px,8vw,156px);line-height:.83;color:#dfe4e9;font-weight:900;letter-spacing:-.09em}.day-weather small{font-size:.72em}
+.day-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1vw;min-height:0}.day-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;border-radius:4px;padding:1em;background:linear-gradient(145deg,#44484d,#1c1d1f 66%);border:1px solid #5b5f64;overflow:hidden;isolation:isolate}.day-card:nth-child(2){background:linear-gradient(145deg,#53575b,#1a1c1e 70%)}.day-card:nth-child(3){background:linear-gradient(145deg,#393c40,#1a1b1d 70%)}.day-card:nth-child(4){background:linear-gradient(145deg,#35373a,#121314 70%);border-style:dashed}
+.day-card .day-n{position:absolute;top:-.08em;left:-.06em;z-index:-1;font-family:Arial Black,Arial,Helvetica,sans-serif;font-size:clamp(120px,17vw,310px);font-weight:900;letter-spacing:-.13em;color:transparent;background:linear-gradient(140deg,#eaedf0ba,#a8b0b640 74%),repeating-linear-gradient(45deg,transparent 0 11px,#eaedf044 12px 13px);background-clip:text;-webkit-background-clip:text;line-height:1}.day-card h2{font-size:clamp(23px,2.1vw,42px);line-height:1.05;letter-spacing:-.05em;margin:.4em 0}.day-card p{color:#dbdddf;line-height:1.3;font-size:.85em;margin:.3em 0 1em}.day-card .link{color:#c6ccd3;font-size:.78em;font-weight:700}.day-bottom{display:flex;align-items:center;justify-content:space-between;gap:1em;color:var(--muted);font-size:.8em}.day-bottom button{padding:.65em 1em;background:#303336;border:1px solid #6c7176;border-radius:4px;color:#dadfe4;font-weight:bold}
+@media(max-width:850px){.day-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.day-head h1{font-size:2em}.day-card .day-n{font-size:100px}}
+
+/* Original art assets are decorative; the content type is always stated in words. */
+.ambient-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:.82}
+.ambient-scene:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-2;background:linear-gradient(90deg,#060708e8 0%,#10111366 52%,#06070812 78%),linear-gradient(0deg,#060708f0 0%,transparent 40%)}
+.ambient-grid{opacity:.42}.ambient-orbit{opacity:.45}
+.ambient-mark{display:flex;align-items:center;gap:1em;font-size:clamp(20px,2.1vw,40px);letter-spacing:0}
+.ambient-mark b{font-size:1.04em;letter-spacing:-.08em}.ambient-mark span{display:inline-block;font-size:.55em;font-weight:800;letter-spacing:.13em;border:1px solid #a2abb2;padding:.5em .8em;border-radius:4px;background:#16181ada;color:#e6ebee}
+.ambient-scene[data-theme=news] .ambient-mark span{border-style:double;border-width:3px;background:#393c40;color:#f2f4f6}
+.ambient-scene[data-theme=travel] .ambient-mark span,.ambient-scene[data-theme=research] .ambient-mark span,.ambient-scene[data-theme=obligations] .ambient-mark span,.ambient-scene[data-theme=health] .ambient-mark span,.ambient-scene[data-theme=weather] .ambient-mark span{border-style:dashed;background:#25282b}
+.ambient-clock{font-size:clamp(115px,30vw,565px);text-align:left;left:4vw;top:15%;opacity:.9}.ambient-scene[data-theme=news] .ambient-clock{font-size:clamp(70px,17vw,310px);letter-spacing:-.09em}
+.day-grid .day-card[data-personal]{background-size:cover;background-position:92% center}
+.day-card[data-personal="Putovanja"]{background-image:linear-gradient(0deg,#18191a 8%,#18191ab0 38%,#18191a15 70%),url(art/travel.webp)}
+.day-card[data-personal="Istraživanja"]{background-image:linear-gradient(0deg,#18191a 8%,#18191ab0 38%,#18191a15 70%),url(art/research.webp)}
+.day-card[data-personal="Obaveze"]{background-image:linear-gradient(0deg,#18191a 8%,#18191ab0 38%,#18191a15 70%),url(art/obligations.webp)}
+.day-card[data-personal="Porodični termini"]{background-image:linear-gradient(0deg,#18191a 8%,#18191ab0 38%,#18191a15 70%),url(art/health.webp)}
+.browse-hero .browse-art{background-image:linear-gradient(90deg,#131415 0%,#13141510 75%),url(art/chrome-deco.webp);background-size:cover;background-position:center}
+.card:first-child:before{background-image:url(art/chrome-deco.webp);background-size:cover}.card:nth-child(2):before{background-image:url(art/research.webp);background-size:cover}.card:nth-child(3):before{background-image:url(art/travel.webp);background-size:cover}
+
+.discovery{grid-template-rows:42% minmax(0,1fr)}
+.discovery .briefing{position:relative;overflow:hidden;padding:0;isolation:isolate;border:1px solid #4f5256;border-radius:4px;background:#141517}
+.brief-art{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#141517 0%,#141517c8 55%,#1415171a 95%),url(art/research.webp) right center/auto 120%;background-repeat:no-repeat}
+.brief-copy{padding:1.4vh 1.8vw;max-width:76%;height:100%;display:flex;flex-direction:column;justify-content:center}
+.discovery .briefing h1{font-size:clamp(28px,3.8vw,73px);margin:.14em 0;letter-spacing:-.05em;line-height:1.02}
+.discovery .briefing .description{max-width:65ch;margin:.32em 0 .58em;line-height:1.28;font-size:.86em}
+.brief-actions{display:flex;flex-wrap:wrap;gap:.45em;align-items:center;font-size:.84em}.brief-actions button{white-space:nowrap;align-self:unset;padding:.52em .7em}
+#brief-status{font-size:.77em;color:var(--muted)}
+.discovery .card .big{font-size:clamp(115px,20vw,365px)}.discovery .card h3{margin:.25em 0}.discovery .card p{margin:.35em 0 .85em}
+
+/* Dedicated, full-screen AI briefing player, independent of TV and Ambient modes. */
+#agent-player{width:100vw;height:100dvh;max-width:none;max-height:none;inset:0;margin:0;padding:0;border:none;border-radius:0;background:#090a0b;color:#f5f6f8;overflow:hidden}
+.agent-scene{position:relative;height:100%;isolation:isolate;overflow:hidden;background:#141618}
+.agent-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:.86}
+.agent-scene:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-2;background:linear-gradient(90deg,#090a0bf5 0%,#121416dc 29%,#16181b5c 59%,#09090a05 85%),linear-gradient(0deg,#09090af3 0%,transparent 34%)}
+.agent-top{position:absolute;top:3.6vh;left:4vw;right:4vw;height:7vh;display:flex;justify-content:space-between;border-bottom:1px solid #696d71;padding:0 0 1.4vh}
+.agent-brand{font-size:.92em;letter-spacing:.1em;color:#e6e9ed}.agent-brand b{font-weight:900}.agent-demo{font-size:.74em;letter-spacing:.13em;color:#bfc7cd;border:1px solid #92989e;padding:.55em .75em;background:#1a1c1ebb;border-radius:3px}
+.agent-number{position:absolute;right:7vw;top:10vh;font-family:Arial Black,Arial,Helvetica,sans-serif;font-weight:900;font-size:clamp(110px,29vw,550px);letter-spacing:-.14em;line-height:.95;color:transparent;background:linear-gradient(145deg,#eaedf0b0,#9ca6af38 70%);background-clip:text;-webkit-background-clip:text;pointer-events:none}
+.agent-copy{position:absolute;left:4.7vw;top:23vh;width:62%;max-width:1080px}
+.agent-copy h2{font-family:Arial Black,Arial,Helvetica,sans-serif;font-size:clamp(35px,5.6vw,108px);letter-spacing:-.065em;line-height:.97;margin:.25em 0;color:#f6f7f8;font-weight:900}
+.agent-copy p{font-size:clamp(17px,1.9vw,36px);line-height:1.35;color:#e7e9eb;max-width:37ch;margin:.5em 0 .7em}
+.agent-source{border-left:3px solid #bac3cd;padding:.5em .8em;color:#cfd4d9;background:#121416d9;font-size:.81em;line-height:1.35;max-width:58ch}
+.agent-host{display:flex;align-items:center;gap:.5em;margin-top:.7em;color:#c5cbd1;font-size:.85em;font-weight:700}.host-icon{color:#bac3cd;font-size:1.2em}
+.agent-deck{position:absolute;left:4vw;right:4vw;bottom:5vh;display:grid;gap:1.2vh}.agent-track{display:flex;gap:.4vw}.agent-track i{height:5px;flex:1;background:#474a4e;border-radius:3px}.agent-track i.active{background:#c9d0d8}.agent-controls{display:flex;gap:.55em;align-items:center;flex-wrap:wrap;color:#d5d8dc}.agent-controls button{padding:.75em 1em;color:#ebedf0;border:1px solid #5b5f64;background:#202225;border-radius:4px;font-size:.85em}.agent-controls button:disabled{opacity:.42;cursor:default}.agent-controls button.browse-primary{background:var(--chrome);color:#151719;font-weight:800}.agent-controls span{font-size:.74em;margin-left:auto}
+@media(max-width:850px){.agent-copy{width:74%;top:20vh}.agent-copy h2{font-size:2.5em}.agent-copy p{font-size:1em}.agent-top{gap:1vw}.agent-demo{font-size:.55em}.agent-controls span{margin-left:0}}
+
+.agent-number{right:4vw;top:11vh;font-size:clamp(100px,25vw,480px);opacity:.7}
+.agent-presenter{position:absolute;right:4vw;top:24vh;width:25vw;height:53vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;z-index:1}
+.agent-portrait{height:100%;width:100%;background-image:url(art/presenters.webp);background-repeat:no-repeat;background-size:300% auto;background-position:right 10%;border-radius:8px;mask-image:linear-gradient(0deg,transparent 0%,black 14%,black 100%);box-shadow:0 12px 45px #070708a0}
+.agent-presenter[data-presenter=news] .agent-portrait{background-position:left 10%}.agent-presenter[data-presenter=research] .agent-portrait{background-position:center 10%}
+.presenter-caption{font-size:.63em;font-weight:700;letter-spacing:.13em;color:#d4d8dd;background:#141619cc;padding:.6em .7em;border:1px solid #74797e;border-radius:4px;position:absolute;bottom:.4em;white-space:nowrap}
+@media(max-width:850px){.agent-presenter{width:24vw;top:26vh;right:2vw;height:48vh}.presenter-caption{font-size:.48em}}
+
+.agent-weather{display:flex;gap:.7em;margin:.4em 0 .65em;max-width:38ch}.agent-weather div{background:#1a1c1edb;border:1px solid #777b80;display:flex;flex-direction:column;gap:.15em;padding:.6em .75em;min-width:0;flex:1}
+.agent-weather small{font-size:.58em;letter-spacing:.08em;color:#c1c6cc;white-space:nowrap}.agent-weather strong{font-size:clamp(23px,3.8vw,72px);line-height:.9;letter-spacing:-.08em;color:#e2e6ea}.agent-weather span{font-size:.7em;color:#edeff2}
+
+.row[data-channel="15"] .channel{background:#393c40;border-left-color:#bac3cd}.row[data-channel="15"] .channel .logo{color:#101215;background:#bac3cd}.row[data-channel="15"] .programme{background:#363a3e;border-color:#61666b}.row[data-channel="15"] .programme.selected{background:#c4cdd5;color:#16181b}
+.agent-transport{display:flex;gap:.6em;margin:.7em 0}.agent-transport span{border:1px solid #8d9297;background:#1f2225cc;padding:.45em 1em;color:#e5e9ed;border-radius:4px;font-weight:700;font-size:.85em}
+#agent-player[data-segment=weather] .agent-copy{top:17.5vh;width:65%}
+#agent-player[data-segment=weather] .agent-copy h2{font-size:clamp(74px,15vw,280px);line-height:.76;margin:.14em 0;letter-spacing:-.08em;color:#e5e9ed}
+#agent-player[data-segment=weather] .agent-copy p{font-size:clamp(18px,1.5vw,29px);max-width:48ch;margin:.4em 0}
+#agent-player[data-segment=weather] .agent-weather strong{font-size:clamp(38px,5.4vw,95px);line-height:.9}#agent-player[data-segment=weather] .agent-weather{max-width:53ch}
+.agent-map{position:absolute;top:3%;right:0;width:clamp(120px,13vw,245px);background:#202326d9;border:1px solid #83878c;border-radius:3px;padding:.3em}
+.agent-map svg{display:block;width:100%;height:auto}.agent-map span{font-size:.65em;font-weight:700;letter-spacing:.04em;color:#e1e5e9;display:block;padding:.3em}.agent-map small{font-size:.83em;color:#c2c6ca;font-weight:400}
+@media(max-width:850px){.agent-map{display:none!important}}
+
+/* Travel should showcase all transport modes; the smaller presenter never covers the car/train. */
+#agent-player[data-segment=transport] .agent-presenter{width:16vw;height:30vh;left:43.5vw;right:auto;top:auto;bottom:14vh}
+#agent-player[data-segment=transport] .agent-presenter .presenter-caption{font-size:.52em}
+#agent-player[data-segment=transport] .agent-number{right:1vw;top:15vh;font-size:clamp(90px,18vw,345px);opacity:.28;pointer-events:none}
+#agent-player[data-segment=transport] .agent-scene:after{background:linear-gradient(90deg,#090a0bf5 0%,#121416dc 30%,#16181b5c 52%,#09090a05 72%),linear-gradient(0deg,#09090af3 0%,transparent 23%)}
+
+/* One physical studio per original host. The wall display remains a live, independent layer. */
+#agent-player .agent-scene{background:#141414 url(art/studio-travel.webp) center/100% 100% no-repeat}
+#agent-player[data-segment=research] .agent-scene{background-image:url(art/studio-science.webp)}
+#agent-player[data-segment=chrome-deco] .agent-scene{background-image:url(art/studio-news.webp)}
+#agent-player .agent-art{inset:auto;left:45.9%;top:23%;width:49.1%;height:42%;object-fit:cover;background:#141414;clip-path:polygon(0 3%,100% 0,100% 100%,0 100%);opacity:1;z-index:-1}
+#agent-player .agent-scene:after,#agent-player[data-segment=transport] .agent-scene:after{z-index:-2;background:linear-gradient(90deg,#0c0c0da0 0%,#0c0c0d3a 26%,transparent 42%),linear-gradient(0deg,#09090af3 0%,transparent 23%)}
+#agent-player .agent-top{border-color:#717274;background:linear-gradient(90deg,#080808a0,transparent 55%);z-index:3}
+#agent-player .agent-number,#agent-player[data-segment=transport] .agent-number{right:5.5vw;top:66.5vh;font-size:clamp(32px,7vw,134px);opacity:.7;letter-spacing:-.08em}
+#agent-player .agent-copy{left:4.7vw;top:25vh;width:22vw;max-width:none;z-index:2}
+#agent-player .agent-copy h2{font-size:clamp(26px,3.1vw,60px);letter-spacing:-.035em;line-height:1.04}
+#agent-player .agent-copy p{font-size:clamp(15px,1.3vw,25px);max-width:31ch;color:#f2f3f4}
+#agent-player .agent-presenter,#agent-player[data-segment=transport] .agent-presenter{width:auto;height:auto;left:4.7vw;top:auto;bottom:15vh;right:auto;z-index:2}
+#agent-player .agent-portrait{display:none}
+#agent-player .presenter-caption{position:static;background:#18191acc;border-color:#80868e;font-size:.57em}
+#agent-player[data-segment=weather] .agent-copy{top:17.2vh;width:24vw}
+#agent-player[data-segment=weather] .agent-copy h2{font-size:clamp(70px,12.5vw,245px);line-height:.75;letter-spacing:-.08em}
+#agent-player[data-segment=weather] .agent-copy p{font-size:clamp(14px,1.25vw,24px)}
+#agent-player[data-segment=weather] .agent-weather{max-width:100%;gap:.35em}
+#agent-player[data-segment=weather] .agent-weather strong{font-size:clamp(27px,3vw,60px)}
+#agent-player[data-segment=weather] .agent-weather div{padding:.32em .45em}
+#agent-player .agent-map{position:static;margin-top:.7em;top:auto;right:auto;left:auto;bottom:auto;width:clamp(100px,8vw,150px);background:#161718dd}
+#agent-player[data-segment=weather] .agent-presenter,#agent-player[data-segment=weather] .agent-host{display:none}
+#agent-player .agent-host{font-size:.77em}
+#agent-player[data-segment=weather] .agent-copy h2{color:#f4f4f2}
+#agent-player[data-segment=weather] .agent-weather div{background:#28292add;border-color:#8e969a}#agent-player[data-segment=weather] .agent-weather strong{color:#f4f4f2}
+#agent-player[data-segment=weather] .agent-map{background:#252627;border-color:#a1a5a5}
+
+#agent-player .agent-deck{z-index:4;bottom:1.6vh;padding:1vh 1vw;background:#0b0b0bc0;border-radius:4px}
+#agent-player .agent-controls button{background:#212223;border-color:#6e7072}
+#agent-player .agent-controls button.browse-primary{background:var(--chrome);color:#151719}
+
+
+/* Blue is a brief navigation kick, not the surface palette. */
+:root{--accent:#a1c4e6;--chrome:#c9cdd2;--focus:#c0dcf6;--base:#0c0d0f;--surface:#161719;--panel:#252628;--text:#f4f4f4;--muted:#c8c9cb;--sub:#a4a6aa;--line:#393b3e}
+.row.selected .channel,.groups button[aria-pressed=true],nav button[aria-pressed=true]{border-left-color:var(--accent)}
+nav button[aria-pressed=true]{border-bottom-color:var(--accent)}
+.programme.selected,.row[data-channel="15"] .programme.selected{background:#d0d2d4;color:#181a1d;border-color:#eeeeef}
+.programme.selected:before{background:#94bce1}
+.row[data-channel="15"] .channel{border-left-color:var(--accent)}
+button:focus-visible,a:focus-visible{outline-color:var(--focus)}
+.agent-track i.active{background:#a1c4e6}
+.agent-demo,.agent-top .ambient-trigger{background:#1b1d20;border-color:#575b61;color:#eee}
+.agent-copy .eyebrow,.agent-host{color:#d2d5d9}
+#agent-player .agent-controls button.browse-primary{background:#d3d5d7;color:#151719}
+.preview svg,.browse-art{filter:saturate(.12)}
+#agent-player[data-segment=research] .agent-art,#agent-player[data-segment=chrome-deco] .agent-art,#agent-player[data-segment=transport] .agent-art,#agent-player[data-segment=flight] .agent-art{filter:saturate(.88)}
+
+/* Middle ground: dark marine graphite, crisp silver and distinct blue contrast. */
+:root{--accent:#8fc5ff;--chrome:#c0dbf5;--focus:#e1f3ff;--base:#0a1018;--surface:#141d28;--panel:#202c3a;--text:#f2f6fb;--muted:#c2cddd;--sub:#9eafc2;--line:#364557}
+.app{background:radial-gradient(ellipse at 86% 0%,#1d3145 0,transparent 58%),linear-gradient(125deg,#101821,#080c12 80%)}
+nav button[aria-pressed=true]{background:#263c52;color:#d9ecff;border-bottom-color:#8fc5ff}
+.groups,.timeline{background:#172331;border-color:#35475a}
+.groups button[aria-pressed=true]{background:#29425a;color:#cfe6ff}
+.channel{background:#1b2735}.logo{background:#2b3d51;color:#d1e6ff;border-color:#506985}
+.programme{background:#202d3b;border-color:#34485c;color:#e5edf5}
+.row.selected .channel{background:#304964}
+.programme.selected,.row[data-channel="15"] .programme.selected{background:#a5c9e9;color:#112336;border-color:#e0f0ff}
+.row[data-channel="15"] .channel,.row[data-channel="15"] .programme{background:#24384e}
+.row[data-channel="15"] .logo{background:#a5c9e9;color:#152639}
+.preview{background:radial-gradient(ellipse at 76% 20%,#3b5873,transparent 65%),linear-gradient(130deg,#26394f,#101822);border-color:#5b7592}.preview svg,.browse-art{filter:saturate(.7)}
+.actions .primary,.browse-primary{background:#a5c9e9;color:#102031}.actions button{background:#29384a}
+.agent-demo,.agent-top .ambient-trigger{background:#192b3f;color:#cfe6fb;border-color:#6989a7}
+.agent-copy .eyebrow,.agent-host{color:#a7cef5}
+#agent-player .agent-scene:after,#agent-player[data-segment=transport] .agent-scene:after{background:linear-gradient(90deg,#0b172b77,transparent 40%),linear-gradient(0deg,#06090ef3 0%,transparent 19%)}
+#agent-player .agent-controls button{background:#1b2939;border-color:#517291;color:#dcecff}
+#agent-player .agent-controls button.browse-primary{background:#a5c9e9;color:#102031}
+#agent-player[data-segment=weather] .agent-copy h2{color:#d8ecff}
+.agent-track i.active{background:#a5c9e9}
+
+/* Personal channel as a full-bleed animated scene, not a boxed display. */
+#agent-player[data-segment=transport] .agent-scene{background-image:url(art/travel-fullbleed.webp)}
+#agent-player[data-segment=weather] .agent-scene{background-image:url(art/weather-fullbleed.webp)}
+#agent-player[data-segment=transport] .agent-art,#agent-player[data-segment=weather] .agent-art{opacity:0}
+#agent-player[data-segment=transport] .agent-scene:after,#agent-player[data-segment=weather] .agent-scene:after{background:linear-gradient(90deg,#081321e6 0%,#08132186 40%,transparent 66%),linear-gradient(0deg,#06090ef0 0%,transparent 24%)}
+#agent-player[data-segment=transport] .agent-copy{width:53vw;top:15vh}
+#agent-player[data-segment=transport] .agent-copy h2{font-size:clamp(34px,5.1vw,98px);margin:.1em 0;letter-spacing:-.05em}
+#agent-player[data-segment=transport] .agent-copy p{font-size:clamp(14px,1.42vw,27px);max-width:49ch;margin:.4em 0}
+#agent-player[data-segment=transport] .agent-presenter,#agent-player[data-segment=transport] .agent-host,#agent-player[data-segment=transport] .agent-transport{display:none}
+#agent-player[data-segment=weather] .agent-copy{width:46vw;top:17vh}#agent-player[data-segment=weather] .agent-copy .eyebrow{font-size:clamp(17px,1.4vw,27px);letter-spacing:.065em}
+#agent-player[data-segment=weather] .agent-weather{max-width:43vw;gap:.7em}
+#agent-player[data-segment=weather] .agent-weather strong{font-size:clamp(42px,5.3vw,102px)}
+#agent-player[data-segment=weather] .agent-map{position:absolute;left:34vw;top:25vh;width:9vw;margin:0}
+#agent-player[data-segment=weather] .agent-copy p{font-size:clamp(14px,1.65vw,31px)}
+.itinerary{position:absolute;z-index:2;left:4.7vw;top:42vh;width:53vw;color:#eef6ff}
+.trip-stats{display:flex;gap:3.2vw;align-items:flex-end;margin-bottom:2vh}
+.trip-stats>div{display:flex;flex-direction:column;gap:.22em}
+.trip-stats strong{font-weight:900;font-family:Arial Black,Arial,Helvetica,sans-serif;font-size:clamp(48px,7vw,134px);letter-spacing:-.09em;line-height:.83;color:#d9ecff;text-shadow:0 3px 12px #050b16}
+.trip-stats strong .deco-unit{font-size:.36em;letter-spacing:-.035em}
+.trip-stats small,.trip-day>b{font-size:.65em;font-weight:800;letter-spacing:.11em;color:#a6c9ef}
+.trip-days{display:grid;gap:1.6vh}
+.trip-day{display:grid;grid-template-columns:9ch repeat(3,minmax(0,1fr));align-items:flex-start;gap:1.2vw}
+.trip-day>b{padding-top:.6em}
+.trip-day>div{border-top:2px solid #9dc9f4;padding:.4em 0;display:grid;gap:.12em}
+.trip-day time{font-weight:900;font-size:clamp(25px,2.4vw,47px);letter-spacing:-.05em;color:#eef6ff}
+.trip-day div strong{font-size:clamp(13px,1.25vw,24px)}
+.trip-day div small,.trip-note{font-size:.68em;color:#c0d0e3}
+.trip-note{display:block;margin-top:.7em}
+#agent-player[data-segment=transport] .agent-number{display:none}
+#agent-player[data-segment=transport] .agent-source{position:absolute;top:40vh;width:50vw;background:#091423f7;z-index:6}
+
+/* Weather: one dominant current value and two open, unboxed forecast values. */
+#agent-player[data-segment=weather] .agent-copy{width:53vw;top:15vh}
+#agent-player[data-segment=weather] .agent-copy h2{font-size:clamp(115px,20vw,365px);line-height:.75;margin:.16em 0 .11em;letter-spacing:-.08em}
+#agent-player[data-segment=weather] .agent-copy p{font-size:clamp(20px,2.1vw,39px);font-weight:500;max-width:none;margin:.4em 0}
+#agent-player[data-segment=weather] .agent-weather{max-width:37vw;gap:3vw;padding:.5em 0}
+#agent-player[data-segment=weather] .agent-weather div{background:none;border:0;padding:0;flex:0 1 auto}
+#agent-player[data-segment=weather] .agent-weather div:first-child{display:none}
+#agent-player[data-segment=weather] .agent-weather strong{font-size:clamp(62px,8vw,150px);line-height:.86;letter-spacing:-.07em;color:#d8ecff}
+#agent-player[data-segment=weather] .agent-weather small{font-size:.82em;letter-spacing:.07em;color:#c5dafa}
+#agent-player[data-segment=weather] .agent-weather span{font-size:.8em;color:#e3efff}
+#agent-player[data-segment=weather] .agent-map{display:none!important}
+#agent-player[data-segment=weather] .agent-copy:before{content:"";position:absolute;inset:-1em -2em -1em -1em;z-index:-1;background:linear-gradient(90deg,#0b1c2a22,transparent);backdrop-filter:blur(2px);mask-image:linear-gradient(90deg,#000 0%,transparent 100%);pointer-events:none}
+
+/* Continuous broadcast: no player buttons, only end-of-edition navigation. */
+#agent-player .agent-deck{background:none;bottom:2.4vh;padding:0;gap:.45em}
+#agent-player .agent-controls{justify-content:flex-end}
+#agent-player .agent-controls span{font-size:.6em;color:#d4e4f3}
+#agent-player .itinerary{top:36vh}
+#agent-player .trip-stats strong{font-size:clamp(110px,13vw,250px);line-height:.77}
+#agent-player .trip-stats{margin-bottom:3.5vh}
+.trip-overnight{display:flex;align-items:flex-end;gap:3vw;padding:0 0 1vh;color:#d9ecff}
+.trip-overnight>div{display:grid;gap:.35em}
+.trip-overnight small{font-size:.65em;font-weight:700;letter-spacing:.065em;color:#c0d8ed}
+.trip-overnight strong{font-size:clamp(27px,3.8vw,73px);letter-spacing:-.05em;line-height:1}
+.trip-overnight strong .deco-unit{font-size:.5em}
+#agent-end{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;background:#081525c9;backdrop-filter:blur(16px);text-align:center}
+#agent-end h2{font-size:clamp(42px,6.6vw,126px);margin:0;letter-spacing:-.07em}
+#agent-end p{font-size:clamp(18px,2vw,38px);margin:0}
+.edition-actions{display:flex;align-items:center;gap:1.2vw;margin:3vh 0}
+#agent-end button{font-size:clamp(18px,2vw,38px);padding:.8em 1.1em;background:#1f354a;border:1px solid #6e9bc6}
+#agent-end button.browse-primary{font-size:clamp(28px,3.1vw,60px);background:#a5c9e9;color:#102031}
+#agent-end small{color:#bfd1e4;font-size:.75em}
+#agent-player.edition-complete .agent-top{visibility:hidden}
+#agent-player .agent-deck{height:0;gap:0;bottom:0}
+#agent-player .agent-track,#agent-player .agent-controls{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#agent-player[data-segment=flight] .agent-scene{background-image:url(art/flight-fullbleed.webp)}
+#agent-player[data-segment=flight] .agent-art{opacity:0}
+#agent-player[data-segment=flight] .agent-copy{width:53vw;top:20vh}
+#agent-player[data-segment=flight] .agent-copy h2{font-size:clamp(35px,5.1vw,98px);margin:.1em 0;letter-spacing:-.05em}
+#agent-player[data-segment=flight] .agent-copy p{font-size:clamp(14px,1.42vw,27px);max-width:49ch;margin:.4em 0}
+#agent-player[data-segment=flight] .agent-presenter,#agent-player[data-segment=flight] .agent-host,#agent-player[data-segment=flight] .agent-number{display:none}
+#agent-player[data-segment=flight] .agent-transport span{border:none;background:none;padding:0;color:#d9ecff;font-size:clamp(30px,5.8vw,112px);font-weight:900;letter-spacing:-.06em}
+
+/* Same licensed Archivo display face and descending contact shadows as the Multiverse visual language. */
+:root{--display-family:Archivo,"Arial Black",Arial,Helvetica,sans-serif}
+:is(h1,.card h3,.day-card h2,.ambient-copy h2,.agent-copy h2,#agent-end h2,.preview .word,.brand .mark,.trip-stats strong,.trip-overnight strong,.agent-weather strong,.day-weather strong,.ambient-clock,.browse-monogram,.day-n,.card .big,.tile-mark,.agent-number,#travel-mode){font-family:var(--display-family)!important;font-weight:900;font-stretch:88%}
+.deco-title{letter-spacing:0!important;word-spacing:.065em;text-shadow:none!important}
+.deco-title .deco-word{margin:0;text-shadow:none!important;display:inline-block;white-space:nowrap;position:relative;isolation:isolate;line-height:inherit}
+.deco-title .deco-letter{position:relative;display:inline-block;font-size:inherit!important;font-weight:inherit;line-height:inherit;letter-spacing:0;text-shadow:none;isolation:auto}
+.deco-title .deco-letter+.deco-letter{margin-left:-.035em;filter:drop-shadow(-.045em .015em .025em #000b)}
+.deco-title .deco-unit{display:inline;font-stretch:100%;margin-left:.06em;font-weight:800}
+#hero-title{font-size:clamp(34px,4.0vw,77px);line-height:1.04}
+#hero-mark .deco-letter{margin-left:0;text-shadow:none}
+#hero-mark .deco-letter+.deco-letter{margin-left:-.055em;filter:drop-shadow(-.05em .02em .03em #000c)}
+#agent-player .agent-copy{width:53vw;top:17vh}
+#agent-player .agent-copy h2{font-size:clamp(38px,5.75vw,110px);line-height:.98;font-stretch:82%}
+#agent-player[data-segment=transport] .agent-copy h2,#agent-player[data-segment=flight] .agent-copy h2{font-size:clamp(38px,6.1vw,117px);line-height:1.0;max-width:100%}
+#agent-player[data-segment=transport] .agent-copy{top:15vh}
+#agent-player[data-segment=transport] .itinerary{top:38vh}
+#agent-player .trip-stats strong{font-stretch:100%;font-size:clamp(130px,15vw,288px);line-height:.78}
+#agent-player .trip-stats strong .deco-unit{font-size:.34em}
+#agent-player .trip-stats strong .deco-word>.deco-letter+.deco-letter,#agent-player[data-segment=weather] .agent-copy h2 .deco-letter+.deco-letter{margin-left:-.052em;filter:drop-shadow(-.048em .012em .026em #000d)}
+#agent-player[data-segment=weather] .agent-copy h2{font-stretch:100%;font-size:clamp(125px,21vw,390px);line-height:.75}
+#agent-player[data-segment=weather] .agent-weather strong{font-stretch:100%;font-size:clamp(65px,8.5vw,160px)}
+#agent-player[data-segment=flight] #travel-mode{font-size:clamp(38px,7vw,134px);font-stretch:100%}
+#agent-player[data-segment=research] .agent-scene{background-image:url(art/science-fullbleed.webp)}
+#agent-player[data-segment=chrome-deco] .agent-scene{background-image:url(art/news-fullbleed.webp)}
+#agent-player[data-segment=research] .agent-art,#agent-player[data-segment=chrome-deco] .agent-art{opacity:0}
+#agent-player[data-segment=research] .agent-presenter,#agent-player[data-segment=chrome-deco] .agent-presenter,#agent-player[data-segment=research] .agent-number,#agent-player[data-segment=chrome-deco] .agent-number,#agent-player[data-segment=research] .agent-host,#agent-player[data-segment=chrome-deco] .agent-host{display:none}
+#agent-player[data-segment=research] .agent-copy p,#agent-player[data-segment=chrome-deco] .agent-copy p{font-size:clamp(17px,1.8vw,34px);max-width:35ch}
+#agent-end h2{font-stretch:85%}
+
+/* Reusable frosted image-copy surface. The blur/saturation matches Political Multiverse StoryFeed
+   (StoryFeed.css .sf-story::before), adapted to TV copy geometry. Soft masked perimeter, no solid card. */
+:root{--glass-copy-blur:22px;--glass-copy-saturation:1.2;--glass-copy-tint:rgba(8,18,33,.43);--glass-copy-light:rgba(13,25,42,.27)}
+.agent-copy,.itinerary,.ambient-copy,.browse-copy,.brief-copy{position:relative}
+#agent-player .agent-copy,#agent-player .itinerary,.ambient-copy{position:absolute}
+.browse-copy,.brief-copy{z-index:1}
+:is(#agent-player .agent-copy,#agent-player .itinerary,.ambient-copy,.browse-copy,.brief-copy)::before,
+#agent-player[data-segment=weather] .agent-copy::before{
+ content:"";position:absolute;inset:-1.6vh -3.4vw -2.2vh -1.6vw;z-index:-1;pointer-events:none;
+ background:linear-gradient(110deg,var(--glass-copy-tint) 0%,var(--glass-copy-light) 70%,rgba(13,25,42,.18) 100%);
+ -webkit-backdrop-filter:blur(var(--glass-copy-blur)) saturate(var(--glass-copy-saturation));
+ backdrop-filter:blur(var(--glass-copy-blur)) saturate(var(--glass-copy-saturation));
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 6%,#000 87%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 8%,#000 92%,transparent 100%);
+ mask-image:linear-gradient(90deg,transparent 0%,#000 6%,#000 87%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 8%,#000 92%,transparent 100%);
+ -webkit-mask-composite:source-in;mask-composite:intersect;
+ border:0;border-radius:0;box-shadow:none;
+}
+/* Existing My Day and discovery tiles already contain artwork: only frost their text-bearing lower half. */
+.card,.day-card{isolation:isolate}
+.card::after,.day-card[data-personal]::after{
+ content:"";position:absolute;inset:30% 0 0;z-index:0;pointer-events:none;
+ background:linear-gradient(180deg,transparent,var(--glass-copy-tint) 60%,rgba(8,18,33,.68));
+ -webkit-backdrop-filter:blur(var(--glass-copy-blur)) saturate(var(--glass-copy-saturation));
+ backdrop-filter:blur(var(--glass-copy-blur)) saturate(var(--glass-copy-saturation));
+ -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 40%);mask-image:linear-gradient(180deg,transparent 0%,#000 40%);
+}
+.card>:not(.big),.day-card>:not(.day-n){position:relative;z-index:1}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ :is(#agent-player .agent-copy,#agent-player .itinerary,.ambient-copy,.browse-copy,.brief-copy)::before{background:linear-gradient(90deg,rgba(8,18,33,.86),rgba(8,18,33,.58))}
+ .card::after,.day-card[data-personal]::after{background:linear-gradient(180deg,transparent,rgba(8,18,33,.87))}
+}
+</style><style>
+#agent-player[data-editorial="pairing"] .agent-copy{display:none}
+#agent-player .pairing-panel{position:absolute;z-index:4;left:5vw;top:15vh;width:min(53vw,1000px);padding:1.9vh 2.2vw 2.1vh;isolation:isolate;color:#edf6ff}
+#agent-player .pairing-panel::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#122c4be0,#152f4caa 74%,#0d203677);border:1px solid #9bc6fa55;border-radius:12px;backdrop-filter:blur(22px) saturate(1.2)}
+#agent-player .pairing-panel h2{font-family:var(--display-family);font-weight:900;font-stretch:82%;font-size:clamp(42px,5.5vw,110px);line-height:1;margin:.14em 0;letter-spacing:-.03em}
+#agent-player .pairing-panel .pairing-intro{font-size:clamp(16px,1.42vw,29px);line-height:1.35;max-width:49ch;margin:1vh 0 2vh}
+#agent-player .pairing-detail{display:flex;align-items:center;gap:2vw}
+#agent-player #pairing-qr{width:clamp(144px,14vw,270px);height:auto;aspect-ratio:1;border-radius:5px;flex-shrink:0;image-rendering:pixelated}
+#agent-player .pairing-detail strong{display:block;font-size:clamp(17px,1.4vw,27px);line-height:1.4;margin-bottom:.35em}
+#agent-player .pairing-detail small{display:block;max-width:25ch;color:#c4d9f1;line-height:1.35;font-size:clamp(12px,.95vw,18px)}
+#agent-player .pairing-actions{display:flex;gap:1vw;align-items:center;margin-top:1.8vh}
+#agent-player .pairing-actions button{font-size:clamp(13px,1.1vw,22px);padding:.65em 1em;color:#e3efff;border:1px solid #91b9e8;border-radius:3px}
+#agent-player .pairing-actions .browse-primary{background:#355f88}
+#agent-player .pairing-footer{display:block;margin-top:1vh;color:#c1d9f5;font-size:clamp(12px,.85vw,16px)}
+#agent-player.edition-complete #pairing-panel{display:none}
+#agent-player[data-editorial="unavailable"] .agent-copy h2{font-size:clamp(42px,4.7vw,92px)}
+#agent-player[data-editorial="linked"][data-editorial-kind="culture"] .agent-scene{background-image:linear-gradient(100deg,#401f395f,transparent 58%),url(art/news-fullbleed.webp)}
+#agent-player[data-editorial="linked"][data-editorial-kind="culture"] #agent-kicker{color:#f4d0b4}
+#agent-player[data-editorial="linked"][data-editorial-kind="sport"] .agent-scene{background-image:linear-gradient(100deg,#0840505f,transparent 58%),url(art/news-fullbleed.webp)}
+#agent-player[data-editorial="linked"][data-editorial-kind="sport"] #agent-kicker{color:#bee9f0}
+#agent-player[data-personal-category="career"] .agent-scene,#agent-player[data-personal-category="business"] .agent-scene{background-image:linear-gradient(100deg,#123b455f,transparent 58%),url(art/news-fullbleed.webp)}
+#agent-player[data-personal-category="career"] #agent-kicker,#agent-player[data-personal-category="business"] #agent-kicker{color:#bceee1}
+#agent-player[data-personal-category="private"] .agent-scene{background-image:linear-gradient(100deg,#111f36db,#10223550 62%),url(art/news-fullbleed.webp)}
+#agent-player[data-personal-category="private"] #agent-kicker{color:#d0ddee}
+#agent-player[data-personal-category="obligations"] #agent-kicker,#agent-player[data-personal-category="home"] #agent-kicker{color:#b6dce9}
+#agent-player .personal-action{position:absolute;z-index:5;right:4vw;bottom:5vh;display:flex;align-items:center;gap:1.05vw;max-width:31vw;padding:.8vw;background:linear-gradient(115deg,#102439db,#19374bcb);border:1px solid #9bb9d955;border-radius:8px;backdrop-filter:blur(16px);color:#e9f4ff}
+#agent-player .personal-action[hidden],#agent-player.edition-complete .personal-action{display:none}
+#agent-player .personal-action img{width:clamp(92px,8.4vw,160px);height:auto;flex-shrink:0;aspect-ratio:1;border-radius:3px;image-rendering:pixelated}
+#agent-player .personal-action strong{font-family:var(--display-family);font-weight:900;line-height:1.15;display:block;font-size:clamp(15px,1.35vw,25px)}
+#agent-player .personal-action small{display:block;color:#caddee;font-size:clamp(11px,.8vw,15px);line-height:1.3;margin-top:.35em}
+#agent-player[data-personal-category="career"] #agent-script,#agent-player[data-personal-category="business"] #agent-script{white-space:pre-line;line-height:1.28;font-size:clamp(17px,1.56vw,30px);max-width:48ch}
+</style></head>
+<body><div class="app">
+<header><div class="brand"><div class="mark" aria-hidden="true">F<span style="color:#e7f2ef">T</span></div><div><strong>Family TV</strong><small>Biraj šta gledaš.</small></div></div><nav aria-label="Glavni meni"><button data-tab="tv" aria-pressed="true">TV vodič</button><button data-tab="browse" aria-pressed="false">Pregledaj</button><button data-tab="for-you" aria-pressed="false">Za tebe</button><button data-tab="my-day" aria-pressed="false">Moj dan</button><button data-tab="fav" aria-pressed="false">Omiljeni <span id="favcount"></span></button><button id="country-settings">Podešavanja</button></nav><div class="clock"><span class="demo">UX PILOT · DEMO</span><div><b>11:00</b><small>Petak, 1. januar</small></div></div></header>
+<main id="tv">
+<section class="hero" aria-label="Izabrani program"><button class="preview" id="preview" aria-label="Otvori izabrani kanal"><svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><path d="M21 0H0V21" fill="none" stroke="#81c6c7" stroke-width=".4"/></pattern></defs><rect width="600" height="300" fill="url(#grid)"/><circle cx="460" cy="145" r="115" fill="none" stroke="#88d8d1" stroke-width="1"/><circle cx="460" cy="145" r="94" fill="none" stroke="#88d8d1" stroke-width="1"/><circle cx="460" cy="145" r="72" fill="none" stroke="#88d8d1" stroke-width="1"/><path d="M345 145h230M460 30v230M380 65l160 160M540 65L380 225" stroke="#88d8d1" stroke-width="1"/><path d="M460 145L505 88l-33 94z" fill="#a9e2dd"/><path d="M350 280l250-80M350 260l250-80" stroke="#bce2da" stroke-width="2"/></svg><span class="badge"><span class="dot"></span> PREVIEW · DEMO</span><span class="word" id="hero-mark">N1</span><span class="tag">ZVANIČNI IZVOR · BEZ PREUZIMANJA</span><span class="play" aria-hidden="true"></span></button>
+<div class="detail"><div class="eyebrow"><span id="hero-channel">N1 Srbija</span><span class="source" id="hero-source">Zvanični web plejer</span></div><h1 id="hero-title">Vesti iz regiona</h1><div class="programme-meta"><span id="hero-time">10:30 – 11:30</span><span class="bar" aria-hidden="true"><i></i></span><span>Primer TV rasporeda</span></div><p class="description" id="hero-description">Pregled aktuelnih dešavanja u zemlji i regionu. Izaberi kanal da otvoriš njegov zvanični plejer.</p><div class="actions"><button class="primary" id="watch">Gledaj</button><button id="favorite">＋ &nbsp; Omiljeni</button><button id="evidence">ⓘ &nbsp; Izvor</button></div></div></section>
+<section class="guide"><aside class="groups" aria-label="Grupe kanala"><h2>Grupe kanala</h2><div id="groups"></div></aside><div class="schedule"><div class="schedule-head"><h2 id="group-title">Izbor kanala</h2><div class="timecontrols"><small>Ilustrativni raspored</small><button id="prev" aria-label="Prethodni period">‹</button><button id="now">Sada</button><button id="next" aria-label="Sledeći period">›</button></div></div><div class="timeline" id="timeline"></div><div class="rows" id="rows" role="region" aria-label="Programi po kanalima"></div></div></section>
+</main><section class="discovery" id="discovery" aria-label="Za tebe"><div class="intro briefing"><div class="brief-art" aria-hidden="true"></div><div class="brief-copy"><div class="eyebrow">DNEVNI BRIEFING / DEMO · MY LIFE × DVA PUTA, JEDNA ODLUKA</div><h1>Vesti koje vredi pratiti.</h1><p class="description" id="brief-text">Primer: putovanje je uskoro. Pre polaska proveri prognozu, izmene saobraćaja i najavljene štrajkove. Iz otvorenih istraživanja izdvojili bismo nove potvrđene informacije. Ovo je primer formata, bez stvarnih vesti ili ličnih podataka.</p><div class="brief-actions"><button id="agent-open" class="browse-primary">Otvori moj kanal</button><button id="read-brief" class="ambient-trigger">Slušaj sažetak</button><button id="brief-sources" class="ambient-trigger">Izvori i dokazi</button><button id="news-ambient" class="ambient-trigger">Coming up · Vesti</button><span id="brief-status" role="status" aria-live="polite"></span></div></div></div><div class="cards"><button class="card" data-topic="Srbija i region"><div class="big">01</div><span class="kicker">Dokazi · region</span><h3>Srbija i region</h3><p>Vesti, kontekst i više izvora na jednom mestu.</p><span class="link">Istraži temu →</span></button><button class="card" data-topic="AI i tehnologija"><div class="big">02</div><span class="kicker">Inovacije · nauka</span><h3>AI i tehnologija</h3><p>Šta se promenilo, šta je potvrđeno i kakve su posledice.</p><span class="link">Istraži temu →</span></button><button class="card" data-topic="Holandija i Evropa"><div class="big">03</div><span class="kicker">Politika · ekonomija</span><h3>Holandija i Evropa</h3><p>Vesti i institucije, različite perspektive i zvanični izvori.</p><span class="link">Istraži temu →</span></button></div></section>
+<section class="browse" id="browse" aria-label="Pregled sadržaja"><div class="browse-hero"><div class="browse-art" aria-hidden="true"><div class="browse-monogram">01</div></div><div class="browse-copy"><div class="eyebrow">IZDVOJENO · DEMO</div><h1>Vesti koje<br>vredi pratiti.</h1><p class="description">Kanali iz javne liste po zemljama i temama. Zvanične stranice za gledanje su označene odvojeno.</p><button class="browse-primary" id="browse-watch">N1 Srbija &nbsp; →</button></div><div class="browse-baseline">FAMILY TV&nbsp; / &nbsp;ZVANIČNI IZVORI</div></div><div class="rail-scroll" id="rails"></div></section><section class="myday" id="myday" aria-label="Moj dan"><div class="day-head"><div><div class="eyebrow">MY LIFE / PRIVATNI REŽIM · DEMO</div><h1>Tvoj dan, na jednom ekranu.</h1><p class="description">Predstojeće obaveze, planovi i vreme. Ovo su generički primeri, ne tvoji stvarni podaci.</p></div><div class="day-weather" aria-label="Primer vremenske prognoze"><span>VREME · DEMO</span><strong>12°</strong><small>Primer prognoze · Bez lokacije</small></div></div><div class="day-grid"><button class="day-card" data-personal="Putovanja"><span class="day-n">01</span><div class="eyebrow">PLANOVI</div><h2>Putovanja</h2><p>Predstojeći polasci i pripreme</p><span class="link">Pogledaj planove →</span></button><button class="day-card" data-personal="Istraživanja"><span class="day-n">02</span><div class="eyebrow">ISTRAŽUJEMO</div><h2>Istraživanja</h2><p>Teme, otvorena pitanja i sledeći koraci</p><span class="link">Nastavi istraživanje →</span></button><button class="day-card" data-personal="Obaveze"><span class="day-n">03</span><div class="eyebrow">KALENDAR I MAIL</div><h2>Obaveze</h2><p>Termini, rokovi i podsetnici</p><span class="link">Pogledaj obaveze →</span></button><button class="day-card private-card" data-personal="Porodični termini"><span class="day-n">04</span><div class="eyebrow">PRIVATNO · ZAKLJUČANO</div><h2>Porodični termini</h2><p>Zdravstveni termini i vakcinacije, samo uz odobrenje</p><span class="link">Otvori privatni režim →</span></button></div><div class="day-bottom"><button id="personal-ambient">Prikaži demo porodični Coming up</button><span>Stvarni privatni podaci nikad nisu prikazani bez odobrenja.</span></div></section><footer><div class="keys"><span><kbd>↑ ↓ ← →</kbd> Kretanje</span><span><kbd>OK</kbd> Izaberi</span><span><kbd>BACK</kbd> Nazad</span></div><button id="ambient-open" class="ambient-trigger">Coming up · Ambient</button><span>Demo: sadržaj i integracije nisu uživo</span></footer>
+</div><dialog id="ambient" aria-label="Coming up ambient ekran"><div class="ambient-scene" id="ambient-scene" data-theme="tv"><img class="ambient-art" id="ambient-art" src="art/chrome-deco.webp" alt=""><div class="ambient-grid" aria-hidden="true"></div><div class="ambient-orbit" aria-hidden="true"></div><div class="ambient-mark"><b>FT</b><span id="ambient-kind">TV PROGRAM</span></div><div class="ambient-clock" id="ambient-time" aria-hidden="true">11:30</div><div class="ambient-copy"><div class="eyebrow" id="ambient-label">COMING UP / DEMO</div><h2 id="ambient-title">Razgovor</h2><p id="ambient-channel">N1 Srbija · 11:30</p><div class="ambient-status" id="ambient-status"><span>Na redu sledeće · ilustrativni raspored</span></div></div><div class="ambient-footer"><span>FAMILY TV</span><button id="ambient-close">Pritisni bilo koji taster za povratak</button><span>AMBIENT</span></div></div></dialog><dialog id="agent-player" aria-label="Moj AI agent"><div class="agent-scene"><img id="agent-art" class="agent-art" src="art/retro-city.webp" alt=""><header class="agent-top"><span class="agent-brand">FT / <b>MOJ AI AGENT</b></span><span class="agent-demo">DEMO · MOJA INTERESOVANJA</span><button id="agent-exit" class="ambient-trigger">Nazad ×</button></header><div class="agent-number" id="agent-number">01</div><div class="itinerary" id="itinerary" hidden><div class="trip-stats"><div><strong>485<span class="deco-unit"> km</span></strong><small>OKVIRNA RUTA</small></div></div><div class="trip-overnight"><div><small>NOĆENJE · DAN 1</small><strong>Lil, Francuska</strong></div><div><strong>≈3<span class="deco-unit"> h</span></strong><small>VOŽNJE DO NOĆENJA · BEZ PAUZA</small></div></div><small class="trip-note">Predlog itinerera · okvirne procene, bez rezervacije.</small></div><div class="agent-presenter" id="agent-presenter" data-presenter="travel"><div class="agent-portrait" role="img" aria-label="Originalni idejni lik voditelja"></div><span class="presenter-caption">KONCEPT VODITELJA · DEMO</span></div><div class="agent-copy"><div class="eyebrow" id="agent-kicker">PUTOVANJA · TVOJI PLANOVI</div><h2 id="agent-title">Predstojeće putovanje.</h2><p id="agent-script">Pre polaska proverićemo prognozu, izmene saobraćaja i najavljene štrajkove. Povezaćemo samo proverene informacije sa tvojim odobrenim planom.</p><div class="agent-weather" id="agent-weather" hidden aria-label="Ilustrativna prognoza, nisu stvarni podaci"><div><small>DANAS</small><strong>12°</strong><span>Oblačno</span></div><div><small>SUTRA</small><strong>10°</strong><span>Kiša</span></div><div><small>PREKOSUTRA</small><strong>8°</strong><span>Promenljivo</span></div></div><div class="agent-map" id="agent-map" hidden aria-label="Shematska ilustracija lokacije, nije geografska mapa"><svg viewBox="0 0 220 145" aria-hidden="true"><rect width="220" height="145" fill="#13243a"/><path d="M0 26L220 76M0 80L220 16M5 145L144 0M73 145L208 0M0 121L220 141M24 0L180 145" stroke="#688cab" stroke-width="2" opacity=".48"/><path d="M70 0Q82 42 46 79T94 145" fill="none" stroke="#9ac8ef" stroke-width="5"/><circle cx="127" cy="68" r="13" fill="#93ccff44" stroke="#94cbff"/><circle cx="127" cy="68" r="5" fill="#c6e8ff"/></svg><span>HILVERSUM · NL<br><small>Primer lokacije · shema</small></span></div><div class="agent-transport" id="agent-transport" hidden><span id="travel-mode">✓ Auto</span></div><div class="agent-source" id="agent-source" hidden>Okvirna direktna ruta ~485 km (Rome2Rio: rome2rio.com/s/Hilversum/Paris); do Lila ~266 km i ~2 h 49 min bez pauza (rome2rio.com/s/Hilversum/Lille). Noćenje je ilustrativni predlog, ne rezervacija. Stvarni podaci o saobraćaju, putarinama i vremenu nisu učitani.</div><div class="agent-host"><span class="host-icon" aria-hidden="true">◉</span><span id="agent-host">Voditelj · Putovanja i vreme</span></div></div><section id="pairing-panel" class="pairing-panel" hidden aria-label="Poveži urednički izvor vesti"><div class="eyebrow">MOJ KANAL / VESTI · DVA PUTA, JEDNA ODLUKA</div><h2 id="pairing-title">Poveži vesti.</h2><p class="pairing-intro">Skeniraj QR kod telefonom i poveži urednički izvor za AI svet, geopolitički svet, Evropu, izabrane zemlje i teme.</p><div class="pairing-detail"><img id="pairing-qr" width="300" height="300" alt="Demonstrativni QR kod; ne otvara stvarno povezivanje" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNyAzNyIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ3aGl0ZSIvPjxwYXRoIGZpbGw9ImJsYWNrIiBkPSJNNCA0aDF2MWgtMXogTTUgNGgxdjFoLTF6IE02IDRoMXYxaC0xeiBNNyA0aDF2MWgtMXogTTggNGgxdjFoLTF6IE05IDRoMXYxaC0xeiBNMTAgNGgxdjFoLTF6IE0xNCA0aDF2MWgtMXogTTE5IDRoMXYxaC0xeiBNMjAgNGgxdjFoLTF6IE0yMiA0aDF2MWgtMXogTTI2IDRoMXYxaC0xeiBNMjcgNGgxdjFoLTF6IE0yOCA0aDF2MWgtMXogTTI5IDRoMXYxaC0xeiBNMzAgNGgxdjFoLTF6IE0zMSA0aDF2MWgtMXogTTMyIDRoMXYxaC0xeiBNNCA1aDF2MWgtMXogTTEwIDVoMXYxaC0xeiBNMTIgNWgxdjFoLTF6IE0xMyA1aDF2MWgtMXogTTE1IDVoMXYxaC0xeiBNMTYgNWgxdjFoLTF6IE0xNyA1aDF2MWgtMXogTTE4IDVoMXYxaC0xeiBNMjAgNWgxdjFoLTF6IE0yNCA1aDF2MWgtMXogTTI2IDVoMXYxaC0xeiBNMzIgNWgxdjFoLTF6IE00IDZoMXYxaC0xeiBNNiA2aDF2MWgtMXogTTcgNmgxdjFoLTF6IE04IDZoMXYxaC0xeiBNMTAgNmgxdjFoLTF6IE0xMiA2aDF2MWgtMXogTTEzIDZoMXYxaC0xeiBNMTQgNmgxdjFoLTF6IE0xNSA2aDF2MWgtMXogTTE3IDZoMXYxaC0xeiBNMTkgNmgxdjFoLTF6IE0yMiA2aDF2MWgtMXogTTI2IDZoMXYxaC0xeiBNMjggNmgxdjFoLTF6IE0yOSA2aDF2MWgtMXogTTMwIDZoMXYxaC0xeiBNMzIgNmgxdjFoLTF6IE00IDdoMXYxaC0xeiBNNiA3aDF2MWgtMXogTTcgN2gxdjFoLTF6IE04IDdoMXYxaC0xeiBNMTAgN2gxdjFoLTF6IE0xMiA3aDF2MWgtMXogTTE0IDdoMXYxaC0xeiBNMjAgN2gxdjFoLTF6IE0yMSA3aDF2MWgtMXogTTI0IDdoMXYxaC0xeiBNMjYgN2gxdjFoLTF6IE0yOCA3aDF2MWgtMXogTTI5IDdoMXYxaC0xeiBNMzAgN2gxdjFoLTF6IE0zMiA3aDF2MWgtMXogTTQgOGgxdjFoLTF6IE02IDhoMXYxaC0xeiBNNyA4aDF2MWgtMXogTTggOGgxdjFoLTF6IE0xMCA4aDF2MWgtMXogTTE0IDhoMXYxaC0xeiBNMTYgOGgxdjFoLTF6IE0xOSA4aDF2MWgtMXogTTIwIDhoMXYxaC0xeiBNMjEgOGgxdjFoLTF6IE0yMiA4aDF2MWgtMXogTTIzIDhoMXYxaC0xeiBNMjQgOGgxdjFoLTF6IE0yNiA4aDF2MWgtMXogTTI4IDhoMXYxaC0xeiBNMjkgOGgxdjFoLTF6IE0zMCA4aDF2MWgtMXogTTMyIDhoMXYxaC0xeiBNNCA5aDF2MWgtMXogTTEwIDloMXYxaC0xeiBNMTMgOWgxdjFoLTF6IE0xNCA5aDF2MWgtMXogTTE1IDloMXYxaC0xeiBNMTkgOWgxdjFoLTF6IE0yMiA5aDF2MWgtMXogTTI2IDloMXYxaC0xeiBNMzIgOWgxdjFoLTF6IE00IDEwaDF2MWgtMXogTTUgMTBoMXYxaC0xeiBNNiAxMGgxdjFoLTF6IE03IDEwaDF2MWgtMXogTTggMTBoMXYxaC0xeiBNOSAxMGgxdjFoLTF6IE0xMCAxMGgxdjFoLTF6IE0xMiAxMGgxdjFoLTF6IE0xNCAxMGgxdjFoLTF6IE0xNiAxMGgxdjFoLTF6IE0xOCAxMGgxdjFoLTF6IE0yMCAxMGgxdjFoLTF6IE0yMiAxMGgxdjFoLTF6IE0yNCAxMGgxdjFoLTF6IE0yNiAxMGgxdjFoLTF6IE0yNyAxMGgxdjFoLTF6IE0yOCAxMGgxdjFoLTF6IE0yOSAxMGgxdjFoLTF6IE0zMCAxMGgxdjFoLTF6IE0zMSAxMGgxdjFoLTF6IE0zMiAxMGgxdjFoLTF6IE0xMiAxMWgxdjFoLTF6IE0xNSAxMWgxdjFoLTF6IE0xOCAxMWgxdjFoLTF6IE0xOSAxMWgxdjFoLTF6IE0yMCAxMWgxdjFoLTF6IE0yMyAxMWgxdjFoLTF6IE0yNCAxMWgxdjFoLTF6IE00IDEyaDF2MWgtMXogTTEwIDEyaDF2MWgtMXogTTEyIDEyaDF2MWgtMXogTTIwIDEyaDF2MWgtMXogTTIxIDEyaDF2MWgtMXogTTI0IDEyaDF2MWgtMXogTTI1IDEyaDF2MWgtMXogTTI2IDEyaDF2MWgtMXogTTI5IDEyaDF2MWgtMXogTTMwIDEyaDF2MWgtMXogTTMxIDEyaDF2MWgtMXogTTUgMTNoMXYxaC0xeiBNNiAxM2gxdjFoLTF6IE0xMSAxM2gxdjFoLTF6IE0xMiAxM2gxdjFoLTF6IE0xMyAxM2gxdjFoLTF6IE0xNCAxM2gxdjFoLTF6IE0xNSAxM2gxdjFoLTF6IE0xNiAxM2gxdjFoLTF6IE0xNyAxM2gxdjFoLTF6IE0yMCAxM2gxdjFoLTF6IE0yMiAxM2gxdjFoLTF6IE0yMyAxM2gxdjFoLTF6IE0yNyAxM2gxdjFoLTF6IE0yOCAxM2gxdjFoLTF6IE0zMCAxM2gxdjFoLTF6IE0zMSAxM2gxdjFoLTF6IE00IDE0aDF2MWgtMXogTTggMTRoMXYxaC0xeiBNMTAgMTRoMXYxaC0xeiBNMTcgMTRoMXYxaC0xeiBNMTggMTRoMXYxaC0xeiBNMTkgMTRoMXYxaC0xeiBNMjAgMTRoMXYxaC0xeiBNMjYgMTRoMXYxaC0xeiBNMjcgMTRoMXYxaC0xeiBNMjggMTRoMXYxaC0xeiBNNCAxNWgxdjFoLTF6IE03IDE1aDF2MWgtMXogTTE2IDE1aDF2MWgtMXogTTE3IDE1aDF2MWgtMXogTTIyIDE1aDF2MWgtMXogTTIzIDE1aDF2MWgtMXogTTI0IDE1aDF2MWgtMXogTTI5IDE1aDF2MWgtMXogTTYgMTZoMXYxaC0xeiBNOCAxNmgxdjFoLTF6IE0xMCAxNmgxdjFoLTF6IE0xMyAxNmgxdjFoLTF6IE0xNCAxNmgxdjFoLTF6IE0xNyAxNmgxdjFoLTF6IE0xOSAxNmgxdjFoLTF6IE0yMCAxNmgxdjFoLTF6IE0yMiAxNmgxdjFoLTF6IE0yNCAxNmgxdjFoLTF6IE0yNiAxNmgxdjFoLTF6IE0yNyAxNmgxdjFoLTF6IE0zMiAxNmgxdjFoLTF6IE00IDE3aDF2MWgtMXogTTUgMTdoMXYxaC0xeiBNNyAxN2gxdjFoLTF6IE0xMSAxN2gxdjFoLTF6IE0xMyAxN2gxdjFoLTF6IE0yMCAxN2gxdjFoLTF6IE0yMSAxN2gxdjFoLTF6IE0yMiAxN2gxdjFoLTF6IE0yMyAxN2gxdjFoLTF6IE0yNCAxN2gxdjFoLTF6IE0yNSAxN2gxdjFoLTF6IE0yNiAxN2gxdjFoLTF6IE0yNyAxN2gxdjFoLTF6IE0yOCAxN2gxdjFoLTF6IE0zMSAxN2gxdjFoLTF6IE0zMiAxN2gxdjFoLTF6IE00IDE4aDF2MWgtMXogTTUgMThoMXYxaC0xeiBNNyAxOGgxdjFoLTF6IE04IDE4aDF2MWgtMXogTTkgMThoMXYxaC0xeiBNMTAgMThoMXYxaC0xeiBNMTMgMThoMXYxaC0xeiBNMTUgMThoMXYxaC0xeiBNMjEgMThoMXYxaC0xeiBNMjQgMThoMXYxaC0xeiBNMjUgMThoMXYxaC0xeiBNMjYgMThoMXYxaC0xeiBNMjcgMThoMXYxaC0xeiBNMjggMThoMXYxaC0xeiBNMjkgMThoMXYxaC0xeiBNMzAgMThoMXYxaC0xeiBNNCAxOWgxdjFoLTF6IE02IDE5aDF2MWgtMXogTTcgMTloMXYxaC0xeiBNOCAxOWgxdjFoLTF6IE05IDE5aDF2MWgtMXogTTExIDE5aDF2MWgtMXogTTEzIDE5aDF2MWgtMXogTTE1IDE5aDF2MWgtMXogTTE5IDE5aDF2MWgtMXogTTI0IDE5aDF2MWgtMXogTTI1IDE5aDF2MWgtMXogTTI2IDE5aDF2MWgtMXogTTI3IDE5aDF2MWgtMXogTTMwIDE5aDF2MWgtMXogTTMyIDE5aDF2MWgtMXogTTYgMjBoMXYxaC0xeiBNOSAyMGgxdjFoLTF6IE0xMCAyMGgxdjFoLTF6IE0xNCAyMGgxdjFoLTF6IE0xNiAyMGgxdjFoLTF6IE0yMCAyMGgxdjFoLTF6IE0yMSAyMGgxdjFoLTF6IE0yMyAyMGgxdjFoLTF6IE0yNSAyMGgxdjFoLTF6IE0yOSAyMGgxdjFoLTF6IE0zMCAyMGgxdjFoLTF6IE00IDIxaDF2MWgtMXogTTYgMjFoMXYxaC0xeiBNOCAyMWgxdjFoLTF6IE05IDIxaDF2MWgtMXogTTExIDIxaDF2MWgtMXogTTEyIDIxaDF2MWgtMXogTTE0IDIxaDF2MWgtMXogTTE1IDIxaDF2MWgtMXogTTE2IDIxaDF2MWgtMXogTTE3IDIxaDF2MWgtMXogTTE4IDIxaDF2MWgtMXogTTIzIDIxaDF2MWgtMXogTTI0IDIxaDF2MWgtMXogTTI2IDIxaDF2MWgtMXogTTI3IDIxaDF2MWgtMXogTTI4IDIxaDF2MWgtMXogTTMwIDIxaDF2MWgtMXogTTMxIDIxaDF2MWgtMXogTTMyIDIxaDF2MWgtMXogTTQgMjJoMXYxaC0xeiBNNSAyMmgxdjFoLTF6IE02IDIyaDF2MWgtMXogTTcgMjJoMXYxaC0xeiBNOCAyMmgxdjFoLTF6IE0xMCAyMmgxdjFoLTF6IE0xMSAyMmgxdjFoLTF6IE0xMiAyMmgxdjFoLTF6IE0xOSAyMmgxdjFoLTF6IE0yMSAyMmgxdjFoLTF6IE0yMiAyMmgxdjFoLTF6IE0yMyAyMmgxdjFoLTF6IE0yNCAyMmgxdjFoLTF6IE0yOCAyMmgxdjFoLTF6IE0yOSAyMmgxdjFoLTF6IE0zMiAyMmgxdjFoLTF6IE00IDIzaDF2MWgtMXogTTYgMjNoMXYxaC0xeiBNNyAyM2gxdjFoLTF6IE0xMSAyM2gxdjFoLTF6IE0xMiAyM2gxdjFoLTF6IE0xMyAyM2gxdjFoLTF6IE0xNyAyM2gxdjFoLTF6IE0yMiAyM2gxdjFoLTF6IE0yMyAyM2gxdjFoLTF6IE0yNCAyM2gxdjFoLTF6IE0yNSAyM2gxdjFoLTF6IE0yOCAyM2gxdjFoLTF6IE00IDI0aDF2MWgtMXogTTkgMjRoMXYxaC0xeiBNMTAgMjRoMXYxaC0xeiBNMTEgMjRoMXYxaC0xeiBNMTUgMjRoMXYxaC0xeiBNMTggMjRoMXYxaC0xeiBNMTkgMjRoMXYxaC0xeiBNMjEgMjRoMXYxaC0xeiBNMjMgMjRoMXYxaC0xeiBNMjQgMjRoMXYxaC0xeiBNMjUgMjRoMXYxaC0xeiBNMjYgMjRoMXYxaC0xeiBNMjcgMjRoMXYxaC0xeiBNMjggMjRoMXYxaC0xeiBNMzAgMjRoMXYxaC0xeiBNMzEgMjRoMXYxaC0xeiBNMzIgMjRoMXYxaC0xeiBNMTIgMjVoMXYxaC0xeiBNMTQgMjVoMXYxaC0xeiBNMTggMjVoMXYxaC0xeiBNMjIgMjVoMXYxaC0xeiBNMjQgMjVoMXYxaC0xeiBNMjggMjVoMXYxaC0xeiBNMjkgMjVoMXYxaC0xeiBNNCAyNmgxdjFoLTF6IE01IDI2aDF2MWgtMXogTTYgMjZoMXYxaC0xeiBNNyAyNmgxdjFoLTF6IE04IDI2aDF2MWgtMXogTTkgMjZoMXYxaC0xeiBNMTAgMjZoMXYxaC0xeiBNMTMgMjZoMXYxaC0xeiBNMTYgMjZoMXYxaC0xeiBNMjIgMjZoMXYxaC0xeiBNMjMgMjZoMXYxaC0xeiBNMjQgMjZoMXYxaC0xeiBNMjYgMjZoMXYxaC0xeiBNMjggMjZoMXYxaC0xeiBNMjkgMjZoMXYxaC0xeiBNMzAgMjZoMXYxaC0xeiBNNCAyN2gxdjFoLTF6IE0xMCAyN2gxdjFoLTF6IE0xMyAyN2gxdjFoLTF6IE0xNCAyN2gxdjFoLTF6IE0xNiAyN2gxdjFoLTF6IE0xOCAyN2gxdjFoLTF6IE0xOSAyN2gxdjFoLTF6IE0yMCAyN2gxdjFoLTF6IE0yNCAyN2gxdjFoLTF6IE0yOCAyN2gxdjFoLTF6IE0zMiAyN2gxdjFoLTF6IE00IDI4aDF2MWgtMXogTTYgMjhoMXYxaC0xeiBNNyAyOGgxdjFoLTF6IE04IDI4aDF2MWgtMXogTTEwIDI4aDF2MWgtMXogTTE0IDI4aDF2MWgtMXogTTE1IDI4aDF2MWgtMXogTTE3IDI4aDF2MWgtMXogTTE4IDI4aDF2MWgtMXogTTIwIDI4aDF2MWgtMXogTTIzIDI4aDF2MWgtMXogTTI0IDI4aDF2MWgtMXogTTI1IDI4aDF2MWgtMXogTTI2IDI4aDF2MWgtMXogTTI3IDI4aDF2MWgtMXogTTI4IDI4aDF2MWgtMXogTTI5IDI4aDF2MWgtMXogTTQgMjloMXYxaC0xeiBNNiAyOWgxdjFoLTF6IE03IDI5aDF2MWgtMXogTTggMjloMXYxaC0xeiBNMTAgMjloMXYxaC0xeiBNMTQgMjloMXYxaC0xeiBNMTUgMjloMXYxaC0xeiBNMTYgMjloMXYxaC0xeiBNMTggMjloMXYxaC0xeiBNMjEgMjloMXYxaC0xeiBNMjIgMjloMXYxaC0xeiBNMjQgMjloMXYxaC0xeiBNMjUgMjloMXYxaC0xeiBNMjkgMjloMXYxaC0xeiBNMzAgMjloMXYxaC0xeiBNMzEgMjloMXYxaC0xeiBNNCAzMGgxdjFoLTF6IE02IDMwaDF2MWgtMXogTTcgMzBoMXYxaC0xeiBNOCAzMGgxdjFoLTF6IE0xMCAzMGgxdjFoLTF6IE0xNCAzMGgxdjFoLTF6IE0xNiAzMGgxdjFoLTF6IE0xNyAzMGgxdjFoLTF6IE0xOCAzMGgxdjFoLTF6IE0xOSAzMGgxdjFoLTF6IE0yMiAzMGgxdjFoLTF6IE0yMyAzMGgxdjFoLTF6IE0yNiAzMGgxdjFoLTF6IE0yNyAzMGgxdjFoLTF6IE0yOCAzMGgxdjFoLTF6IE0yOSAzMGgxdjFoLTF6IE0zMCAzMGgxdjFoLTF6IE0zMSAzMGgxdjFoLTF6IE00IDMxaDF2MWgtMXogTTEwIDMxaDF2MWgtMXogTTEzIDMxaDF2MWgtMXogTTE0IDMxaDF2MWgtMXogTTE2IDMxaDF2MWgtMXogTTE5IDMxaDF2MWgtMXogTTIwIDMxaDF2MWgtMXogTTIzIDMxaDF2MWgtMXogTTI1IDMxaDF2MWgtMXogTTI2IDMxaDF2MWgtMXogTTI5IDMxaDF2MWgtMXogTTMwIDMxaDF2MWgtMXogTTMyIDMxaDF2MWgtMXogTTQgMzJoMXYxaC0xeiBNNSAzMmgxdjFoLTF6IE02IDMyaDF2MWgtMXogTTcgMzJoMXYxaC0xeiBNOCAzMmgxdjFoLTF6IE05IDMyaDF2MWgtMXogTTEwIDMyaDF2MWgtMXogTTEyIDMyaDF2MWgtMXogTTE1IDMyaDF2MWgtMXogTTE3IDMyaDF2MWgtMXogTTE5IDMyaDF2MWgtMXogTTIwIDMyaDF2MWgtMXogTTIxIDMyaDF2MWgtMXogTTIzIDMyaDF2MWgtMXogTTI1IDMyaDF2MWgtMXogTTI3IDMyaDF2MWgtMXogTTI4IDMyaDF2MWgtMXogTTMwIDMyaDF2MWgtMXoiLz48L3N2Zz4="><div><strong>01 &nbsp; Skeniraj</strong><strong>02 &nbsp; Potvrdi na telefonu</strong><strong>03 &nbsp; Vesti na TV-u</strong><small>Demo QR · povezivanje još nije aktivno. Nema prijave ni ličnih podataka.</small></div></div><div class="pairing-actions"><button id="pairing-demo-connect" class="browse-primary">Simuliraj povezivanje</button><button id="pairing-skip">Preskoči</button></div><small class="pairing-footer">Program se automatski nastavlja.</small></section><aside id="personal-action" class="personal-action" hidden aria-label="Otvori privatni My Life na telefonu"><img id="personal-action-qr" width="160" height="160" alt="Demonstrativni QR za My Life, ne otvara stvarni nalog" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNyAzNyIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ3aGl0ZSIvPjxwYXRoIGZpbGw9ImJsYWNrIiBkPSJNNCA0aDF2MWgtMXogTTUgNGgxdjFoLTF6IE02IDRoMXYxaC0xeiBNNyA0aDF2MWgtMXogTTggNGgxdjFoLTF6IE05IDRoMXYxaC0xeiBNMTAgNGgxdjFoLTF6IE0xMiA0aDF2MWgtMXogTTE0IDRoMXYxaC0xeiBNMTUgNGgxdjFoLTF6IE0xNyA0aDF2MWgtMXogTTE4IDRoMXYxaC0xeiBNMTkgNGgxdjFoLTF6IE0yMiA0aDF2MWgtMXogTTIzIDRoMXYxaC0xeiBNMjQgNGgxdjFoLTF6IE0yNiA0aDF2MWgtMXogTTI3IDRoMXYxaC0xeiBNMjggNGgxdjFoLTF6IE0yOSA0aDF2MWgtMXogTTMwIDRoMXYxaC0xeiBNMzEgNGgxdjFoLTF6IE0zMiA0aDF2MWgtMXogTTQgNWgxdjFoLTF6IE0xMCA1aDF2MWgtMXogTTEyIDVoMXYxaC0xeiBNMTMgNWgxdjFoLTF6IE0xNCA1aDF2MWgtMXogTTE2IDVoMXYxaC0xeiBNMTcgNWgxdjFoLTF6IE0yMCA1aDF2MWgtMXogTTIxIDVoMXYxaC0xeiBNMjIgNWgxdjFoLTF6IE0yNiA1aDF2MWgtMXogTTMyIDVoMXYxaC0xeiBNNCA2aDF2MWgtMXogTTYgNmgxdjFoLTF6IE03IDZoMXYxaC0xeiBNOCA2aDF2MWgtMXogTTEwIDZoMXYxaC0xeiBNMTMgNmgxdjFoLTF6IE0xNiA2aDF2MWgtMXogTTIwIDZoMXYxaC0xeiBNMjMgNmgxdjFoLTF6IE0yNiA2aDF2MWgtMXogTTI4IDZoMXYxaC0xeiBNMjkgNmgxdjFoLTF6IE0zMCA2aDF2MWgtMXogTTMyIDZoMXYxaC0xeiBNNCA3aDF2MWgtMXogTTYgN2gxdjFoLTF6IE03IDdoMXYxaC0xeiBNOCA3aDF2MWgtMXogTTEwIDdoMXYxaC0xeiBNMTIgN2gxdjFoLTF6IE0xMyA3aDF2MWgtMXogTTE0IDdoMXYxaC0xeiBNMTYgN2gxdjFoLTF6IE0xOCA3aDF2MWgtMXogTTE5IDdoMXYxaC0xeiBNMjEgN2gxdjFoLTF6IE0yMiA3aDF2MWgtMXogTTIzIDdoMXYxaC0xeiBNMjYgN2gxdjFoLTF6IE0yOCA3aDF2MWgtMXogTTI5IDdoMXYxaC0xeiBNMzAgN2gxdjFoLTF6IE0zMiA3aDF2MWgtMXogTTQgOGgxdjFoLTF6IE02IDhoMXYxaC0xeiBNNyA4aDF2MWgtMXogTTggOGgxdjFoLTF6IE0xMCA4aDF2MWgtMXogTTEzIDhoMXYxaC0xeiBNMTUgOGgxdjFoLTF6IE0xOCA4aDF2MWgtMXogTTIwIDhoMXYxaC0xeiBNMjMgOGgxdjFoLTF6IE0yNiA4aDF2MWgtMXogTTI4IDhoMXYxaC0xeiBNMjkgOGgxdjFoLTF6IE0zMCA4aDF2MWgtMXogTTMyIDhoMXYxaC0xeiBNNCA5aDF2MWgtMXogTTEwIDloMXYxaC0xeiBNMTMgOWgxdjFoLTF6IE0xNiA5aDF2MWgtMXogTTE3IDloMXYxaC0xeiBNMTkgOWgxdjFoLTF6IE0yMCA5aDF2MWgtMXogTTIxIDloMXYxaC0xeiBNMjIgOWgxdjFoLTF6IE0yMyA5aDF2MWgtMXogTTI2IDloMXYxaC0xeiBNMzIgOWgxdjFoLTF6IE00IDEwaDF2MWgtMXogTTUgMTBoMXYxaC0xeiBNNiAxMGgxdjFoLTF6IE03IDEwaDF2MWgtMXogTTggMTBoMXYxaC0xeiBNOSAxMGgxdjFoLTF6IE0xMCAxMGgxdjFoLTF6IE0xMiAxMGgxdjFoLTF6IE0xNCAxMGgxdjFoLTF6IE0xNiAxMGgxdjFoLTF6IE0xOCAxMGgxdjFoLTF6IE0yMCAxMGgxdjFoLTF6IE0yMiAxMGgxdjFoLTF6IE0yNCAxMGgxdjFoLTF6IE0yNiAxMGgxdjFoLTF6IE0yNyAxMGgxdjFoLTF6IE0yOCAxMGgxdjFoLTF6IE0yOSAxMGgxdjFoLTF6IE0zMCAxMGgxdjFoLTF6IE0zMSAxMGgxdjFoLTF6IE0zMiAxMGgxdjFoLTF6IE0xMiAxMWgxdjFoLTF6IE0xNCAxMWgxdjFoLTF6IE0xNiAxMWgxdjFoLTF6IE0xOSAxMWgxdjFoLTF6IE0yMCAxMWgxdjFoLTF6IE0yMSAxMWgxdjFoLTF6IE0yMiAxMWgxdjFoLTF6IE00IDEyaDF2MWgtMXogTTYgMTJoMXYxaC0xeiBNNyAxMmgxdjFoLTF6IE05IDEyaDF2MWgtMXogTTEwIDEyaDF2MWgtMXogTTExIDEyaDF2MWgtMXogTTE0IDEyaDF2MWgtMXogTTE2IDEyaDF2MWgtMXogTTE3IDEyaDF2MWgtMXogTTE5IDEyaDF2MWgtMXogTTIxIDEyaDF2MWgtMXogTTIyIDEyaDF2MWgtMXogTTI2IDEyaDF2MWgtMXogTTI5IDEyaDF2MWgtMXogTTMxIDEyaDF2MWgtMXogTTMyIDEyaDF2MWgtMXogTTYgMTNoMXYxaC0xeiBNNyAxM2gxdjFoLTF6IE05IDEzaDF2MWgtMXogTTExIDEzaDF2MWgtMXogTTE0IDEzaDF2MWgtMXogTTE3IDEzaDF2MWgtMXogTTE4IDEzaDF2MWgtMXogTTE5IDEzaDF2MWgtMXogTTIzIDEzaDF2MWgtMXogTTI0IDEzaDF2MWgtMXogTTI1IDEzaDF2MWgtMXogTTI2IDEzaDF2MWgtMXogTTI3IDEzaDF2MWgtMXogTTI4IDEzaDF2MWgtMXogTTMyIDEzaDF2MWgtMXogTTQgMTRoMXYxaC0xeiBNNyAxNGgxdjFoLTF6IE04IDE0aDF2MWgtMXogTTkgMTRoMXYxaC0xeiBNMTAgMTRoMXYxaC0xeiBNMTEgMTRoMXYxaC0xeiBNMTMgMTRoMXYxaC0xeiBNMTQgMTRoMXYxaC0xeiBNMTcgMTRoMXYxaC0xeiBNMjAgMTRoMXYxaC0xeiBNMjYgMTRoMXYxaC0xeiBNMjcgMTRoMXYxaC0xeiBNMzAgMTRoMXYxaC0xeiBNMzEgMTRoMXYxaC0xeiBNNCAxNWgxdjFoLTF6IE01IDE1aDF2MWgtMXogTTcgMTVoMXYxaC0xeiBNOSAxNWgxdjFoLTF6IE0xNiAxNWgxdjFoLTF6IE0yMCAxNWgxdjFoLTF6IE0yMyAxNWgxdjFoLTF6IE0yNSAxNWgxdjFoLTF6IE0yNiAxNWgxdjFoLTF6IE0yNyAxNWgxdjFoLTF6IE0yOCAxNWgxdjFoLTF6IE0zMiAxNWgxdjFoLTF6IE01IDE2aDF2MWgtMXogTTYgMTZoMXYxaC0xeiBNMTAgMTZoMXYxaC0xeiBNMTIgMTZoMXYxaC0xeiBNMTMgMTZoMXYxaC0xeiBNMTQgMTZoMXYxaC0xeiBNMTYgMTZoMXYxaC0xeiBNMTggMTZoMXYxaC0xeiBNMTkgMTZoMXYxaC0xeiBNMjEgMTZoMXYxaC0xeiBNMjkgMTZoMXYxaC0xeiBNMzAgMTZoMXYxaC0xeiBNNyAxN2gxdjFoLTF6IE05IDE3aDF2MWgtMXogTTEyIDE3aDF2MWgtMXogTTE1IDE3aDF2MWgtMXogTTE4IDE3aDF2MWgtMXogTTIwIDE3aDF2MWgtMXogTTIxIDE3aDF2MWgtMXogTTIzIDE3aDF2MWgtMXogTTI2IDE3aDF2MWgtMXogTTMwIDE3aDF2MWgtMXogTTMxIDE3aDF2MWgtMXogTTMyIDE3aDF2MWgtMXogTTQgMThoMXYxaC0xeiBNNyAxOGgxdjFoLTF6IE05IDE4aDF2MWgtMXogTTEwIDE4aDF2MWgtMXogTTExIDE4aDF2MWgtMXogTTEyIDE4aDF2MWgtMXogTTEzIDE4aDF2MWgtMXogTTE0IDE4aDF2MWgtMXogTTE3IDE4aDF2MWgtMXogTTE5IDE4aDF2MWgtMXogTTIwIDE4aDF2MWgtMXogTTIyIDE4aDF2MWgtMXogTTIzIDE4aDF2MWgtMXogTTI1IDE4aDF2MWgtMXogTTI2IDE4aDF2MWgtMXogTTI3IDE4aDF2MWgtMXogTTMwIDE4aDF2MWgtMXogTTMxIDE4aDF2MWgtMXogTTMyIDE4aDF2MWgtMXogTTQgMTloMXYxaC0xeiBNNiAxOWgxdjFoLTF6IE03IDE5aDF2MWgtMXogTTkgMTloMXYxaC0xeiBNMTIgMTloMXYxaC0xeiBNMTMgMTloMXYxaC0xeiBNMTQgMTloMXYxaC0xeiBNMTUgMTloMXYxaC0xeiBNMTYgMTloMXYxaC0xeiBNMTggMTloMXYxaC0xeiBNMjAgMTloMXYxaC0xeiBNMjMgMTloMXYxaC0xeiBNMjQgMTloMXYxaC0xeiBNMjUgMTloMXYxaC0xeiBNMjYgMTloMXYxaC0xeiBNMjcgMTloMXYxaC0xeiBNMzEgMTloMXYxaC0xeiBNNCAyMGgxdjFoLTF6IE01IDIwaDF2MWgtMXogTTYgMjBoMXYxaC0xeiBNOSAyMGgxdjFoLTF6IE0xMCAyMGgxdjFoLTF6IE0xNSAyMGgxdjFoLTF6IE0xOCAyMGgxdjFoLTF6IE0xOSAyMGgxdjFoLTF6IE0yMCAyMGgxdjFoLTF6IE0yMiAyMGgxdjFoLTF6IE0yNSAyMGgxdjFoLTF6IE0yNyAyMGgxdjFoLTF6IE0yOCAyMGgxdjFoLTF6IE0yOSAyMGgxdjFoLTF6IE0zMSAyMGgxdjFoLTF6IE01IDIxaDF2MWgtMXogTTYgMjFoMXYxaC0xeiBNNyAyMWgxdjFoLTF6IE04IDIxaDF2MWgtMXogTTkgMjFoMXYxaC0xeiBNMTUgMjFoMXYxaC0xeiBNMTYgMjFoMXYxaC0xeiBNMTggMjFoMXYxaC0xeiBNMjAgMjFoMXYxaC0xeiBNMjIgMjFoMXYxaC0xeiBNMjQgMjFoMXYxaC0xeiBNMjkgMjFoMXYxaC0xeiBNMzAgMjFoMXYxaC0xeiBNMzEgMjFoMXYxaC0xeiBNNCAyMmgxdjFoLTF6IE02IDIyaDF2MWgtMXogTTcgMjJoMXYxaC0xeiBNOSAyMmgxdjFoLTF6IE0xMCAyMmgxdjFoLTF6IE0xNCAyMmgxdjFoLTF6IE0xNSAyMmgxdjFoLTF6IE0xNiAyMmgxdjFoLTF6IE0xNyAyMmgxdjFoLTF6IE0xOCAyMmgxdjFoLTF6IE0xOSAyMmgxdjFoLTF6IE0yMCAyMmgxdjFoLTF6IE0yMSAyMmgxdjFoLTF6IE0yNyAyMmgxdjFoLTF6IE0yOCAyMmgxdjFoLTF6IE0zMCAyMmgxdjFoLTF6IE0xMSAyM2gxdjFoLTF6IE0xNSAyM2gxdjFoLTF6IE0xNiAyM2gxdjFoLTF6IE0xNyAyM2gxdjFoLTF6IE0xOCAyM2gxdjFoLTF6IE0yMSAyM2gxdjFoLTF6IE0yMyAyM2gxdjFoLTF6IE0yNSAyM2gxdjFoLTF6IE0yNyAyM2gxdjFoLTF6IE0yOCAyM2gxdjFoLTF6IE0zMCAyM2gxdjFoLTF6IE01IDI0aDF2MWgtMXogTTcgMjRoMXYxaC0xeiBNOCAyNGgxdjFoLTF6IE05IDI0aDF2MWgtMXogTTEwIDI0aDF2MWgtMXogTTEyIDI0aDF2MWgtMXogTTEzIDI0aDF2MWgtMXogTTE1IDI0aDF2MWgtMXogTTE2IDI0aDF2MWgtMXogTTE3IDI0aDF2MWgtMXogTTE4IDI0aDF2MWgtMXogTTIwIDI0aDF2MWgtMXogTTIxIDI0aDF2MWgtMXogTTIyIDI0aDF2MWgtMXogTTI0IDI0aDF2MWgtMXogTTI1IDI0aDF2MWgtMXogTTI2IDI0aDF2MWgtMXogTTI3IDI0aDF2MWgtMXogTTI4IDI0aDF2MWgtMXogTTI5IDI0aDF2MWgtMXogTTMwIDI0aDF2MWgtMXogTTEyIDI1aDF2MWgtMXogTTE2IDI1aDF2MWgtMXogTTE5IDI1aDF2MWgtMXogTTIwIDI1aDF2MWgtMXogTTIxIDI1aDF2MWgtMXogTTIyIDI1aDF2MWgtMXogTTI0IDI1aDF2MWgtMXogTTI4IDI1aDF2MWgtMXogTTI5IDI1aDF2MWgtMXogTTMwIDI1aDF2MWgtMXogTTMxIDI1aDF2MWgtMXogTTMyIDI1aDF2MWgtMXogTTQgMjZoMXYxaC0xeiBNNSAyNmgxdjFoLTF6IE02IDI2aDF2MWgtMXogTTcgMjZoMXYxaC0xeiBNOCAyNmgxdjFoLTF6IE05IDI2aDF2MWgtMXogTTEwIDI2aDF2MWgtMXogTTEyIDI2aDF2MWgtMXogTTEzIDI2aDF2MWgtMXogTTE1IDI2aDF2MWgtMXogTTE2IDI2aDF2MWgtMXogTTE4IDI2aDF2MWgtMXogTTE5IDI2aDF2MWgtMXogTTIxIDI2aDF2MWgtMXogTTIzIDI2aDF2MWgtMXogTTI0IDI2aDF2MWgtMXogTTI2IDI2aDF2MWgtMXogTTI4IDI2aDF2MWgtMXogTTI5IDI2aDF2MWgtMXogTTMxIDI2aDF2MWgtMXogTTQgMjdoMXYxaC0xeiBNMTAgMjdoMXYxaC0xeiBNMTIgMjdoMXYxaC0xeiBNMTQgMjdoMXYxaC0xeiBNMTUgMjdoMXYxaC0xeiBNMTcgMjdoMXYxaC0xeiBNMTggMjdoMXYxaC0xeiBNMTkgMjdoMXYxaC0xeiBNMjIgMjdoMXYxaC0xeiBNMjQgMjdoMXYxaC0xeiBNMjggMjdoMXYxaC0xeiBNMjkgMjdoMXYxaC0xeiBNNCAyOGgxdjFoLTF6IE02IDI4aDF2MWgtMXogTTcgMjhoMXYxaC0xeiBNOCAyOGgxdjFoLTF6IE0xMCAyOGgxdjFoLTF6IE0xMyAyOGgxdjFoLTF6IE0xNCAyOGgxdjFoLTF6IE0xNSAyOGgxdjFoLTF6IE0yMSAyOGgxdjFoLTF6IE0yNCAyOGgxdjFoLTF6IE0yNSAyOGgxdjFoLTF6IE0yNiAyOGgxdjFoLTF6IE0yNyAyOGgxdjFoLTF6IE0yOCAyOGgxdjFoLTF6IE0zMCAyOGgxdjFoLTF6IE0zMiAyOGgxdjFoLTF6IE00IDI5aDF2MWgtMXogTTYgMjloMXYxaC0xeiBNNyAyOWgxdjFoLTF6IE04IDI5aDF2MWgtMXogTTEwIDI5aDF2MWgtMXogTTEyIDI5aDF2MWgtMXogTTEzIDI5aDF2MWgtMXogTTE1IDI5aDF2MWgtMXogTTE3IDI5aDF2MWgtMXogTTIxIDI5aDF2MWgtMXogTTIzIDI5aDF2MWgtMXogTTI0IDI5aDF2MWgtMXogTTI4IDI5aDF2MWgtMXogTTI5IDI5aDF2MWgtMXogTTMxIDI5aDF2MWgtMXogTTQgMzBoMXYxaC0xeiBNNiAzMGgxdjFoLTF6IE03IDMwaDF2MWgtMXogTTggMzBoMXYxaC0xeiBNMTAgMzBoMXYxaC0xeiBNMTIgMzBoMXYxaC0xeiBNMTQgMzBoMXYxaC0xeiBNMTggMzBoMXYxaC0xeiBNMjIgMzBoMXYxaC0xeiBNMjMgMzBoMXYxaC0xeiBNMjQgMzBoMXYxaC0xeiBNMjcgMzBoMXYxaC0xeiBNMzAgMzBoMXYxaC0xeiBNMzIgMzBoMXYxaC0xeiBNNCAzMWgxdjFoLTF6IE0xMCAzMWgxdjFoLTF6IE0xNCAzMWgxdjFoLTF6IE0xNSAzMWgxdjFoLTF6IE0xNiAzMWgxdjFoLTF6IE0xOCAzMWgxdjFoLTF6IE0yMCAzMWgxdjFoLTF6IE0yNCAzMWgxdjFoLTF6IE0yNiAzMWgxdjFoLTF6IE0yNyAzMWgxdjFoLTF6IE0yOCAzMWgxdjFoLTF6IE0yOSAzMWgxdjFoLTF6IE0zMSAzMWgxdjFoLTF6IE00IDMyaDF2MWgtMXogTTUgMzJoMXYxaC0xeiBNNiAzMmgxdjFoLTF6IE03IDMyaDF2MWgtMXogTTggMzJoMXYxaC0xeiBNOSAzMmgxdjFoLTF6IE0xMCAzMmgxdjFoLTF6IE0xMiAzMmgxdjFoLTF6IE0xMyAzMmgxdjFoLTF6IE0xNSAzMmgxdjFoLTF6IE0xNyAzMmgxdjFoLTF6IE0xOCAzMmgxdjFoLTF6IE0yMCAzMmgxdjFoLTF6IE0yMiAzMmgxdjFoLTF6IE0yMyAzMmgxdjFoLTF6IE0yNCAzMmgxdjFoLTF6IE0yNiAzMmgxdjFoLTF6IE0yOCAzMmgxdjFoLTF6IE0zMSAzMmgxdjFoLTF6Ii8+PC9zdmc+"><div><strong>Otvori My Life na telefonu.</strong><small>Pregled i potvrda su samo u aplikaciji.</small><small>Demo QR · povezivanje još nije aktivno.</small></div></aside><div class="agent-deck"><div class="agent-track" role="progressbar" aria-label="Napredak briefinga" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" id="agent-track"><i></i><i></i><i></i><i></i></div><div class="agent-controls"><span id="agent-status" role="status" aria-live="polite">Program u toku · Demo</span></div><section id="agent-end" hidden aria-label="Kraj briefinga"><div class="eyebrow">MOJ AI AGENT · DEMO</div><h2>Briefing završen.</h2><p id="edition-label"></p><div class="edition-actions"><button id="edition-prev">← Prethodni</button><button id="edition-replay" class="browse-primary">↻ Replay</button><button id="edition-next">Sledeći →</button></div><small>Program se automatski nastavlja.</small></section></div></div></dialog><dialog id="modal"><div class="eyebrow" id="modal-label"></div><h2 id="modal-title"></h2><p id="modal-text"></p><div class="actionbar"><a id="official" target="_blank" rel="noopener noreferrer" hidden>Otvori zvanični izvor ↗</a><button id="close">Nazad</button></div></dialog>
+<dialog id="country-dialog" aria-label="Zemlje u TV katalogu"><div class="eyebrow">FAMILY TV · LOKALNA PODEŠAVANJA</div><h2>Zemlje</h2><p>Izaberi zemlje koje želiš u TV vodiču. Moj kanal 00 i tematske grupe ostaju dostupni. Kandidati su odvojeni od TV kanala i još nisu provereni za gledanje. <a href="worldwide-discovery.json" target="_blank" rel="noopener noreferrer">Pregled kandidata (688)</a> · izvor 1. januar 2027, 12:13 CET.</p><div class="country-actions"><button id="country-subscriptions">Moje pretplate</button><button id="country-done">Gotovo</button></div><label for="country-search">Pronađi zemlju</label><input id="country-search" placeholder="Naziv zemlje" type="search"><div id="country-options"></div></dialog>
+<style>#country-dialog{width:min(720px,85vw);max-height:85vh;overflow:auto;background:#182536;color:#edf6ff;border:1px solid #6d8fa8;padding:1.5em}#country-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5em;margin:1em 0}#country-options label{display:flex;align-items:center;gap:.6em;border:1px solid #435d74;padding:.6em;border-radius:4px}#country-options label[hidden]{display:none}#country-search{width:100%;margin-top:.4em;padding:.6em;background:#1f344b;color:white;border:1px solid #6d8fa8}#country-options input{width:1.3em;height:1.3em;accent-color:#7bb6eb}#country-dialog button{padding:.75em 1.5em;background:#315577;color:white;border:1px solid #95c8f2}#country-options label:focus-within{outline:2px solid #fff}</style>
+<dialog id="subscription-dialog" aria-label="Moje privatne IPTV pretplate"><div class="eyebrow">FAMILY TV / MOJE PRETPLATE · DEMO</div><h2>Dodaj legalnu pretplatu.</h2><p>Samo sopstvena validna pretplata kod zvaničnog emitera ili ovlašćenog distributera, uz dozvolu zasebnog plejera.</p><div id="subscription-fixtures" class="subscription-fixtures"><button data-sub-fixture="authorized">Primer: ovlašćeni emiter</button><button data-sub-fixture="unknown">Primer: neproveren distributer</button><button data-sub-fixture="denied">Primer: nedozvoljena lista</button></div><label class="subscription-attest"><input id="subscription-attest" type="checkbox"> Demo: potvrđujem da je pretplata moja i da provajder dozvoljava ovaj način gledanja.</label><button id="subscription-check" class="browse-primary">Proveri demo pretplatu</button><p id="subscription-status" role="status" aria-live="polite"></p><section aria-label="Privatne demo pretplate"><h3>Moje pretplate · privatno</h3><div id="subscription-private"></div></section><small>Nema stvarnih URL-ova, korisničkih podataka, plaćanja ni mrežnih provera. U produkciji sve ostaje na privatnom uređaju, van javnog kataloga.</small><button id="subscription-back">Nazad na podešavanja</button></dialog>
+<style>#subscription-dialog{width:min(1240px,84vw);max-height:86vh;overflow:auto;background:#182536;color:#edf6ff;border:1px solid #6d8fa8;padding:1.55em}#subscription-dialog h2{font-family:var(--display-family);font-weight:900;font-size:clamp(28px,3vw,54px);line-height:1;margin:.3em 0}#subscription-dialog p{line-height:1.4;margin:.7em 0}#subscription-dialog .subscription-fixtures,#subscription-dialog .subscription-row,.country-actions{display:flex;flex-wrap:wrap;gap:.55em;align-items:center;margin:.55em 0}#subscription-dialog button{border:1px solid #6b91b6;background:#264560;color:#edf6ff;border-radius:4px;padding:.65em .8em}#subscription-dialog [data-sub-fixture][aria-pressed=true]{border:2px solid #d6ebff;background:#38658b}#subscription-dialog .subscription-attest{display:flex;align-items:flex-start;gap:.55em;padding:.6em 0;line-height:1.35}#subscription-dialog input{width:1.2em;height:1.2em;accent-color:#7bb6eb;flex:none}#subscription-dialog .subscription-row>span{flex:1;min-width:0}#subscription-dialog .subscription-row{border:1px solid #56748f;border-radius:4px;padding:.45em;justify-content:space-between}#subscription-dialog #subscription-status[data-state=accepted]{color:#a6e2b9}#subscription-dialog #subscription-status[data-state=denied]{color:#ffb5a9}#subscription-dialog #subscription-status[data-state=review]{color:#f3d09e}#subscription-dialog small{display:block;color:#b9d1e8;margin:.45em 0}#subscription-back{margin-top:.65em}</style>
+<script>
+const catalogueSnapshot=[{"name":"GOOI&meer (Hilversum)","epgId":"NHGooi.nl","sourceGroup":"Holandija"},{"name":"NH Nieuws","epgId":"NH.nl","sourceGroup":"Holandija"},{"name":"AT5 Amsterdam","epgId":"AT5.nl","sourceGroup":"Holandija"},{"name":"RTV Utrecht","epgId":"RTV.Utrecht.nl","sourceGroup":"Holandija"},{"name":"Omroep Flevoland","epgId":"Omroep.Flevoland.nl","sourceGroup":"Holandija"},{"name":"1Almere TV","epgId":"1AlmereTV.nl","sourceGroup":"Holandija"},{"name":"SALTO 1 Amsterdam","epgId":"Salto1.nl","sourceGroup":"Holandija"},{"name":"SALTO 2 Amsterdam","epgId":"Salto2.nl","sourceGroup":"Holandija"},{"name":"Rijnmond","epgId":"RTV.Rijnmond.nl","sourceGroup":"Holandija"},{"name":"Omroep West","epgId":"RTV.West.nl","sourceGroup":"Holandija"},{"name":"Omroep Brabant","epgId":"Omroep.Brabant.nl","sourceGroup":"Holandija"},{"name":"Omroep Gelderland","epgId":"Omroep.Gelderland.nl","sourceGroup":"Holandija"},{"name":"Oost","epgId":"Oost.nl","sourceGroup":"Holandija"},{"name":"RTV Noord","epgId":"RTV.Noord.nl","sourceGroup":"Holandija"},{"name":"RTV Drenthe","epgId":"RTV.Drenthe.nl","sourceGroup":"Holandija"},{"name":"Omrop Fryslân","epgId":"Omrop.Fryslân.nl","sourceGroup":"Holandija"},{"name":"Omroep Zeeland","epgId":"Omroep.Zeeland.nl","sourceGroup":"Holandija"},{"name":"L1 TV Limburg","epgId":"L1.TV.nl","sourceGroup":"Holandija"},{"name":"SBS6 Classics","epgId":"SBS6Classics.nl","sourceGroup":"Holandija"},{"name":"BNR Nieuwsradio - studio","epgId":"BNRNieuwsradio.nl","sourceGroup":"Holandija"},{"name":"UStad Utrecht","epgId":"UStad.nl","sourceGroup":"Holandija"},{"name":"Haarlem105","epgId":"Haarlem105TV.nl","sourceGroup":"Holandija"},{"name":"OPEN Rotterdam","epgId":"OPENRotterdamTV.nl","sourceGroup":"Holandija"},{"name":"Studio040 Eindhoven","epgId":"Studio040TV.nl","sourceGroup":"Holandija"},{"name":"RTV 1 Vojvodina","epgId":"RTV.1.rs","sourceGroup":"Srbija"},{"name":"RTV 2 Vojvodina","epgId":"RTV.2.rs","sourceGroup":"Srbija"},{"name":"Novosadska TV","epgId":"Novosadska.TV.rs","sourceGroup":"Srbija"},{"name":"TV Kragujevac","epgId":"TV.Kragujevac.rs","sourceGroup":"Srbija"},{"name":"RTV Novi Pazar","epgId":"RTV.Novi.Pazar.rs","sourceGroup":"Srbija"},{"name":"TV AS Šabac","epgId":"TV.AS.rs","sourceGroup":"Srbija"},{"name":"KTV Zrenjanin","epgId":"KTV.Zrenjanin.rs","sourceGroup":"Srbija"},{"name":"TV Hram","epgId":"TV.Hram.rs","sourceGroup":"Srbija"},{"name":"Pi kanal Pirot","epgId":"TV.PI.kanal.rs","sourceGroup":"Srbija"},{"name":"TV Pirot","epgId":"TV.Pirot.rs","sourceGroup":"Srbija"},{"name":"TV Jefimija","epgId":"TV.Jefimija.rs","sourceGroup":"Srbija"},{"name":"Super TV Smederevo","epgId":"SuperTVSmederevo.rs","sourceGroup":"Srbija"},{"name":"Pannon TV - Subotica (HU)","epgId":"Pannon.RTV.rs","sourceGroup":"Srbija"},{"name":"SOS Kanal Plus (SR)","epgId":"SOS.Kanal.Plus.rs","sourceGroup":"Sport"},{"name":"Bike Channel (IT)","epgId":"BikeChannel.it","sourceGroup":"Sport"},{"name":"RTRS","epgId":"RTRS.rs","sourceGroup":"Bosna i Hercegovina"},{"name":"RTV Zenica","epgId":"RTV.Zenica.HD.ba","sourceGroup":"Bosna i Hercegovina"},{"name":"TVCG MNE","epgId":"TVMNE.(RTCG.Sat.(BIH)).ba","sourceGroup":"Crna Gora"},{"name":"TV Nikšić","epgId":"TVNiksic.me","sourceGroup":"Crna Gora"},{"name":"TV Jadran - Split","epgId":"TV.Jadran.hr","sourceGroup":"Hrvatska"},{"name":"Libertas TV - Dubrovnik","epgId":"Libertas.TV.hr","sourceGroup":"Hrvatska"},{"name":"Diadora TV - Zadar","epgId":"Diadora.TV.hr","sourceGroup":"Hrvatska"},{"name":"TV Nova - Pula","epgId":"TV.Nova.hr","sourceGroup":"Hrvatska"},{"name":"SBTV - Slavonski Brod","epgId":"SBTV.hr","sourceGroup":"Hrvatska"},{"name":"RTV Banovina","epgId":"RTV.Banovina.hr","sourceGroup":"Hrvatska"},{"name":"TV Veseljak Golica","epgId":"TVVeseljakGolicaHD.si","sourceGroup":"Slovenija"},{"name":"Kanal 8","epgId":"Kanal8.mk","sourceGroup":"Severna Makedonija"},{"name":"Naša TV","epgId":"Naša.TV.rs","sourceGroup":"Severna Makedonija"},{"name":"RTK 3","epgId":"RTK3.xk","sourceGroup":"Priština"},{"name":"RTV 21 Sat","epgId":"RTV21Sat.rs","sourceGroup":"Priština"},{"name":"KiKA (DE)","epgId":"KIKA.de","sourceGroup":"Dečji program"},{"name":"TRT Çocuk (TR)","epgId":"TRT.Çocuk.nl","sourceGroup":"Dečji program"},{"name":"Bloomberg Originals (EN)","epgId":"BloombergOriginals.us","sourceGroup":"Biznis i dokumentarci"},{"name":"NHK World Japan (EN)","epgId":"NHK.World.TV.de","sourceGroup":"Biznis i dokumentarci"},{"name":"CGTN Documentary (EN)","epgId":"CGTN.9.DOCUMENTARY.tr","sourceGroup":"Biznis i dokumentarci"},{"name":"Euronews (EN)","epgId":"Euronews.nl","sourceGroup":"Svet i geopolitika"},{"name":"DW (EN)","epgId":"DEUTSCHE.WELLE.(EN).tr","sourceGroup":"Svet i geopolitika"},{"name":"France 24 (EN)","epgId":"France.24.HD.(eng).hr","sourceGroup":"Svet i geopolitika"},{"name":"Al Jazeera (EN)","epgId":"Aljazeera.English.nl","sourceGroup":"Svet i geopolitika"},{"name":"TRT World (EN)","epgId":"TRT.WORLD.HD.tr","sourceGroup":"Svet i geopolitika"},{"name":"Africanews (EN)","epgId":"AfricanewsEnglish.fr","sourceGroup":"Svet i geopolitika"},{"name":"TV5MONDE Info (FR)","epgId":"TV5MondeInfo.fr","sourceGroup":"Svet i geopolitika"},{"name":"tagesschau24 (DE)","epgId":"tagesschau24.de","sourceGroup":"Svet i geopolitika"},{"name":"UN Web TV","epgId":"UNWebTV.us","sourceGroup":"Svet i geopolitika"},{"name":"EU - Europe by Satellite (po rasporedu)","epgId":"EbS.be","sourceGroup":"Svet i geopolitika"},{"name":"Rumunija - TVR Internațional","epgId":"TVR.International.ro","sourceGroup":"Širi region"},{"name":"Rumunija - TVR Info","epgId":"TVR.Info.ro","sourceGroup":"Širi region"},{"name":"Bugarska - TV1","epgId":"TV1.bg","sourceGroup":"Širi region"},{"name":"Mađarska - Euronews","epgId":"Euronews.hu","sourceGroup":"Širi region"},{"name":"Albanija - News 24","epgId":"News24.al","sourceGroup":"Širi region"},{"name":"Grčka - ERT Cosmos","epgId":"ERT.COSMOS.gr","sourceGroup":"Širi region"},{"name":"Grčka - ERT News","epgId":"ERTNews.gr","sourceGroup":"Širi region"},{"name":"CMC TV (HR)","epgId":"CMC.hr","sourceGroup":"Muzika iz regiona"},{"name":"TDI Radio TV (SR)","epgId":"TDIRadioTV.rs","sourceGroup":"Muzika iz regiona"},{"name":"Hit FM TV (SR)","epgId":"RadioHitFMTV.rs","sourceGroup":"Muzika iz regiona"},{"name":"Radio Karolina TV (SR)","epgId":"RadioKarolinaTV.rs","sourceGroup":"Muzika iz regiona"},{"name":"Radio Lola TV (SR)","epgId":"RadioLolaTV.rs","sourceGroup":"Muzika iz regiona"}];
+const countryGroups=new Set(['Holandija','Srbija','Bosna i Hercegovina','Crna Gora','Hrvatska','Slovenija','Severna Makedonija','Priština']);
+const namedCountryPrefixes=['Rumunija','Bugarska','Mađarska','Albanija','Grčka'];
+// ISO 3166-1 alpha-2 list; labels do not imply any channels or licensing.
+const worldCodes='AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW'.split(' ');
+const regionNames=new Intl.DisplayNames(['sr-Latn'],{type:'region'});
+const countryLabelOverrides={NL:'Holandija',RS:'Srbija',BA:'Bosna i Hercegovina',ME:'Crna Gora',HR:'Hrvatska',SI:'Slovenija',MK:'Severna Makedonija',RO:'Rumunija',BG:'Bugarska',HU:'Mađarska',AL:'Albanija',GR:'Grčka'};
+const labelsByCode=Object.fromEntries(worldCodes.map(code=>[code,countryLabelOverrides[code]||regionNames.of(code)]));
+const worldLabels=new Set(Object.values(labelsByCode));
+const discoveryCounts={"AE":6,"AG":1,"AL":3,"AM":1,"AR":6,"AT":7,"AU":1,"AZ":2,"BA":3,"BE":3,"BG":2,"BI":2,"BJ":5,"BO":2,"BQ":1,"BR":10,"CA":22,"CH":2,"CI":1,"CL":8,"CM":1,"CN":18,"CO":7,"CW":2,"CY":1,"CZ":3,"DE":28,"DK":2,"DO":6,"EC":1,"EE":7,"ES":38,"FI":6,"FO":1,"FR":25,"GE":2,"GM":1,"GP":1,"GQ":1,"GR":4,"GY":1,"HK":2,"HN":5,"HR":1,"HU":2,"ID":5,"IE":1,"IL":2,"IN":22,"IQ":5,"IR":7,"IS":2,"IT":20,"JP":1,"KE":2,"KG":3,"KH":4,"KR":18,"KZ":3,"LB":1,"LC":1,"LK":1,"LT":4,"LU":7,"LV":1,"MC":1,"MD":10,"ME":4,"MK":3,"MM":1,"MN":4,"MQ":1,"MX":1,"MY":1,"MZ":2,"NG":3,"NL":22,"NO":1,"NZ":1,"PE":7,"PK":1,"PL":7,"PS":1,"PY":4,"QA":6,"RO":24,"RS":5,"RU":51,"RW":1,"SA":2,"SD":1,"SE":3,"SK":1,"SV":1,"TH":20,"TN":2,"TR":32,"TT":3,"UA":5,"UG":3,"UK":7,"US":74,"VE":3,"VN":4,"ZA":1};
+const discoveryByLabel=Object.fromEntries(Object.entries(discoveryCounts).map(([code,n])=>[labelsByCode[code==='UK'?'GB':code]||code,n]));
+
+const catalogueUrl='https://raw.githubusercontent.com/BojanKocijan/family-tv/main/tv.m3u';
+const noEpg=['EPG nije učitan','Nema podataka','Nema podataka'];
+function parseCatalogue(text){
+ const output=[];let pending=null;
+ for(const raw of text.split(/\r?\n/)){
+   const line=raw.trim();
+   if(/^#EXTINF:/.test(line)){
+     const boundary=line.search(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/);
+     const attrs=Object.fromEntries([...line.slice(0,boundary<0?undefined:boundary).matchAll(/([\w-]+)="([^"]*)"/g)].map(m=>[m[1],m[2]]));
+     const name=(boundary<0?'':line.slice(boundary+1)).trim()||attrs['tvg-name'];
+     pending=name?{name,epgId:attrs['tvg-id']||'',sourceGroup:attrs['group-title']||'',countryCode:(attrs['tvg-country']||attrs.country||'').toUpperCase()}:null;
+   }else if(line&&!line.startsWith('#')){
+     if(pending&&/^https?:\/\//i.test(line))output.push(pending);
+     pending=null;
+   }
+ }
+ return output;
+}
+function countryGroup(c){
+ if(labelsByCode[c.countryCode==='UK'?'GB':c.countryCode])return labelsByCode[c.countryCode==='UK'?'GB':c.countryCode];
+ if(countryGroups.has(c.sourceGroup)||worldLabels.has(c.sourceGroup))return c.sourceGroup;
+ if(c.sourceGroup==='Širi region'){
+   const country=namedCountryPrefixes.find(x=>c.name.startsWith(x+' - '));
+   if(country)return country;
+ }
+ // EPG IDs and parenthesized language codes are not country-of-origin claims.
+ return c.sourceGroup||'Nerazvrstano';
+}
+function markFor(name){return name.replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(/\s+/).slice(0,3).map((w,i)=>w.length<=3?w:w.slice(0,1)).join('').slice(0,5).toUpperCase()}
+const personalChannel={id:0,personal:true,name:'Moj kanal',mark:'MY',group:'Moj kanal',type:'Personalizovani AI kanal · DEMO',url:'',shows:['Moj briefing','Putovanja i vreme','Moja interesovanja']};
+const officialFixtures=[
+['N1 Srbija','N1','Srbija i region','Zvanični web plejer','https://n1nova.live/n1-uzivo.html',['Vesti iz regiona','Razgovor','Pregled dana']],
+['Nova S','NOVA','Srbija i region','Zvanični web plejer','https://n1nova.live/novas-uzivo.html',['Jutarnji program','Razgovor','Kultura']],
+['RTS Svet','RTS','Srbija i region','Zvanična usluga','https://rtsplaneta.rs/sr_lat/live/tv/16889/rts-svet',['Mozaik','Kultura','Vesti']],
+['RTV 1 Vojvodina','RTV','Srbija i region','IPTV katalog','',['Vesti','Regionalne priče','Dokumentarni program']],
+['NPO 1','NPO1','Holandija','Zvanična usluga','https://npo.nl/start',['Nieuws','Actualiteiten','Documentaire']],
+['NPO 2','NPO2','Holandija','Zvanična usluga','https://npo.nl/start',['Cultuur','Jeugd','Nieuws']],
+['NPO 3','NPO3','Holandija','Zvanična usluga','https://npo.nl/start',['Sport','Evenementen','Documentaire']],
+['NPO 1 Extra','NPO+','Holandija','Zvanična usluga','https://npo.nl/start',['Drama','Nieuws','Serie']],
+['NPO Politiek & Nieuws','NPO P','Holandija','Zvanična usluga','https://npo.nl/start',['Debat','Nieuws','Politiek']],
+['Bright TV','B','Nauka i tehnologija','Zvanični web plejer','https://www.rakuten.tv/nl/live_channels/bright-tv-nl',['Tech reviews','Innovatie','Bright Classics']],
+['HRT International','HRT','Srbija i region','Zvanična usluga','https://hrti.hrt.hr/',['Kultura','Vijesti','Dokumentarni program']],
+['NASA Live','NASA','Nauka i tehnologija','Zvanična web stranica','https://www.nasa.gov/live/',['Raspored događaja','Nauka','Svemir']],
+['ESA Web TV','ESA','Nauka i tehnologija','Zvanična web stranica','https://watch.esa.int/',['Raspored događaja','Istraživanja','Svemir']],
+['Sky News','SKY','Svet i vesti','Zvanični web plejer','https://news.sky.com/watch-live',['World news','Analysis','News']],
+['DW English','DW','Svet i vesti','IPTV katalog','',['News','Analysis','Magazine']],
+['ABC NEWS','ABC',labelsByCode.AU,'Zvanična stranica · dostupnost zavisi od zemlje','https://iview.abc.net.au/collection/2435',noEpg],
+['CNA','CNA',labelsByCode.SG,'Zvanična stranica · dostupnost zavisi od zemlje','https://www.channelnewsasia.com/watch',noEpg],
+['TaiwanPlus','TWP',labelsByCode.TW,'Zvanična stranica · dostupnost zavisi od zemlje','https://www.taiwanplus.com/taiwanplustv',noEpg],
+['Arirang','AR',labelsByCode.KR,'Zvanična stranica · dostupnost zavisi od zemlje','https://www.arirang.com/live',noEpg],
+['TV Brasil Web TV','TVB',labelsByCode.BR,'Zvanična stranica · programska ograničenja','https://tvbrasil.ebc.com.br/webtv/',noEpg],
+['Canal Once','11',labelsByCode.MX,'Zvanična stranica · dostupnost zavisi od zemlje','https://www.canalonce.mx/en-vivo',noEpg],
+['24 Horas','24H',labelsByCode.CL,'Zvanična stranica · dostupnost zavisi od zemlje','https://www.24horas.cl/envivo',noEpg]
+].filter(([, , , ,url])=>url).map(([name,mark,group,type,url,shows])=>({name,mark,group,type,url,shows,official:true}));
+
+let data=[],groups=[],hiddenCountries=new Set();
+try{const saved=JSON.parse(localStorage.getItem('family-tv-hidden-countries-v1')||'[]');if(Array.isArray(saved))hiddenCountries=new Set(saved.filter(v=>typeof v==='string'))}catch{/* local persistence unavailable */}
+const isCountry=group=>countryGroups.has(group)||worldLabels.has(group);
+const countryVisible=c=>c.personal||!isCountry(c.group)||!hiddenCountries.has(c.group);
+function availableGroups(){return groups.filter(g=>!hiddenCountries.has(g)||!isCountry(g))}
+// Synthetic subscription fixtures only: private, in-memory, never a playable playlist.
+const subscriptionFixtureRegistry=Object.freeze({
+ authorized:Object.freeze({name:'Ovlašćeni emiter · sintetički primer',uri:'https://authorized-provider.invalid/subscription.m3u',evidence:'https://authorized-provider.invalid/terms',rights:'explicit',ownSubscription:true}),
+ unknown:Object.freeze({name:'Neproveren distributer · sintetički primer',uri:'https://unverified-provider.invalid/playlist.m3u',evidence:'',rights:'unknown',ownSubscription:true}),
+ denied:Object.freeze({name:'Nedozvoljena deljena lista · sintetički primer',uri:'https://shared-provider.invalid/playlist.m3u',evidence:'',rights:'unauthorized',ownSubscription:false})
+});
+const allowedSubscriptionFixtureHosts=new Set(['authorized-provider.invalid']);
+function sanitizeSubscriptionFixtureUri(raw){
+ try{
+   if(typeof raw!=='string'||raw!==raw.trim()||/[\u0000-\u0020\\]/.test(raw))return null;
+   const u=new URL(raw);
+   if(u.protocol!=='https:'||u.port||u.username||u.password||u.search||u.hash||!/^([a-z0-9-]+\.)+[a-z]{2,}$/i.test(u.hostname)||!u.hostname.endsWith('.invalid'))return null;
+   return {host:u.hostname};
+ }catch{return null}
+}
+function assessSubscriptionFixture(f,attested){
+ if(!f||f.rights==='unauthorized'||f.ownSubscription!==true)return {status:'denied',reason:'Odbijeno: neovlašćena, deljena ili tuđa lista.'};
+ const uri=sanitizeSubscriptionFixtureUri(f.uri);
+ if(!uri)return {status:'denied',reason:'Odbijeno: adresa ili format nisu bezbedni.'};
+ const evidence=sanitizeSubscriptionFixtureUri(f.evidence);
+ if(f.rights!=='explicit'||!allowedSubscriptionFixtureHosts.has(uri.host)||!evidence||evidence.host!==uri.host)return {status:'review',reason:'Na proveri: nema dokaza o ovlašćenom distributeru i dozvoli zasebnog plejera.'};
+ if(!attested)return {status:'review',reason:'Potrebna je potvrda vlasništva i dozvole emitera.'};
+ return {status:'accepted',reason:'Demo prihvaćeno: sintetički ovlašćeni provajder, potvrda i dokumentacija. Ovo nije aktivna pretplata.'};
+}
+let selectedSubscriptionFixture='authorized',privateSubscriptionFixtures=[];
+function renderSubscriptions(){
+ const root=$('subscription-private');root.replaceChildren();
+ if(!privateSubscriptionFixtures.length){const p=document.createElement('p');p.textContent='Nema dodatih demo pretplata.';root.append(p);return}
+ for(const id of privateSubscriptionFixtures){
+  const row=document.createElement('div');row.className='subscription-row';
+  const label=document.createElement('span');label.textContent=subscriptionFixtureRegistry[id].name+' · privatni demo';
+  const reverify=button('Ponovo proveri','',{'aria-label':'Ponovo proveri demo pretplatu'});reverify.onclick=()=>{selectedSubscriptionFixture=id;updateSubscriptionSelection();$('subscription-attest').checked=false;showSubscriptionResult(assessSubscriptionFixture(subscriptionFixtureRegistry[id],false));privateSubscriptionFixtures=privateSubscriptionFixtures.filter(x=>x!==id);renderSubscriptions()};
+  const remove=button('Ukloni','',{'aria-label':'Ukloni demo pretplatu'});remove.onclick=()=>{privateSubscriptionFixtures=privateSubscriptionFixtures.filter(x=>x!==id);renderSubscriptions();showSubscriptionResult({status:'review',reason:'Demo pretplata uklonjena.'})};
+  row.append(label,reverify,remove);root.append(row)
+ }
+}
+function updateSubscriptionSelection(){
+ document.querySelectorAll('[data-sub-fixture]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.subFixture===selectedSubscriptionFixture)));
+}
+function showSubscriptionResult(result){$('subscription-status').dataset.state=result.status;$('subscription-status').textContent=result.reason}
+function openSubscriptions(){
+ $('country-dialog').close();$('subscription-attest').checked=false;updateSubscriptionSelection();renderSubscriptions();showSubscriptionResult({status:'review',reason:'Izaberi sintetički primer i proveri ga.'});$('subscription-dialog').showModal();$('subscription-fixtures').querySelector('[aria-pressed=true]')?.focus()
+}
+function showCountrySettings(){
+ catalogueTouched=true;const root=$('country-options');root.replaceChildren();
+ for(const group of [...new Set([...groups.filter(isCountry),...worldLabels])].sort((a,b)=>a.localeCompare(b,'sr-Latn'))){
+   const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.checked=!hiddenCountries.has(group);input.setAttribute('aria-label',group);
+   input.onchange=()=>{input.checked?hiddenCountries.delete(group):hiddenCountries.add(group);try{localStorage.setItem('family-tv-hidden-countries-v1',JSON.stringify([...hiddenCountries]))}catch{};if(hiddenCountries.has(state.group))state.group='Svi kanali';if(!countryVisible(data[state.channel]))state.channel=list()[0]?.id??0;render();if(state.tab==='browse')renderRails()};
+   label.append(input,document.createTextNode(group+(groups.includes(group)?'':' · nema potvrđenih kanala u M3U')+(discoveryByLabel[group]?' · '+discoveryByLabel[group]+' kandidata':'')+(data.filter(c=>c.official&&c.group===group).length?' · '+data.filter(c=>c.official&&c.group===group).length+' zvaničnih stranica':'')));root.append(label);
+ }
+ $('country-search').value='';$('country-search').oninput=()=>{const q=$('country-search').value.toLocaleLowerCase('sr-Latn');for(const label of root.children)label.hidden=!label.textContent.toLocaleLowerCase('sr-Latn').includes(q)};$('country-dialog').showModal();root.querySelector('input')?.focus()
+}
+
+function loadCatalogue(items){
+ const mapped=items.map((c,i)=>({...c,id:i+1,group:countryGroup(c),mark:markFor(c.name),type:'IPTV katalog',shows:noEpg,url:''}));
+ data=[personalChannel,...mapped,...officialFixtures.map((c,i)=>({...c,id:mapped.length+i+1}))];
+ groups=['Svi kanali','Moj kanal',...new Set(mapped.map(c=>c.group))];
+}
+loadCatalogue(catalogueSnapshot);
+let catalogueTouched=false;
+async function refreshCatalogue(){
+ if(!/^https?:$/.test(location.protocol))return;
+ try{
+   const response=await fetch(catalogueUrl,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(3000)});
+   if(!response.ok)return;
+   const items=parseCatalogue(await response.text());
+   if(items.length&& !catalogueTouched){loadCatalogue(items);state.channel=data.find(c=>!c.personal&&!c.official&&countryVisible(c))?.id??0;render();document.querySelector('.programme.selected')?.focus({preventScroll:true})}
+ }catch{/* bundled metadata snapshot remains available */}
+}
+const state={group:'Svi kanali',tab:'tv',channel:data.find(c=>!c.personal&&!c.official&&countryVisible(c))?.id??0,program:0,shift:0,favs:new Set()};const $=id=>document.getElementById(id);
+function decoText(el,value){
+ if(!el)return;
+ const t=String(value);el.classList.add('deco-title');el.setAttribute('aria-label',t);el.replaceChildren();let counter=0;
+ for(const part of t.split(/(\s+)/u)){
+  if(!part)continue;
+  if(/^\s+$/u.test(part)){el.append(document.createTextNode(part));continue}
+  const word=document.createElement('span');word.className='deco-word';word.setAttribute('aria-hidden','true');
+  const letters=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter('sr',{granularity:'grapheme'}).segment(part)].map(x=>x.segment):Array.from(part);
+  for(const letter of letters){const glyph=document.createElement('span');glyph.className='deco-letter';glyph.textContent=letter;glyph.style.zIndex=String(++counter);word.append(glyph)}
+  el.append(word)
+ }
+}
+function staticDeco(el){
+ const units=[...el.querySelectorAll(':scope > .deco-unit')].map(n=>n.cloneNode(true));
+ if(!units.length){decoText(el,el.textContent);return}
+ const label=el.textContent;const numeric=[...el.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('');
+ decoText(el,numeric);for(const unit of units){unit.setAttribute('aria-hidden','true');el.append(unit)}el.setAttribute('aria-label',label)
+}
+function list(){return data.filter(c=>!c.official&&countryVisible(c)&&(state.tab!=='fav'||state.favs.has(c.id))&&(state.group==='Svi kanali'||c.group===state.group))}
+function time(n){return String(Math.floor(n/60)%24).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function blocks(c){let start=630+state.shift*120;let n=state.shift?2:0;let ds=[60,30,30];let off=0;return ds.map((dur,i)=>{const a=start+off;off+=dur;return {title:c.shows[(i+n)%c.shows.length],start:time(a),end:time(a+dur),dur}})}
+function button(text,cls,attrs={}){let b=document.createElement('button');b.textContent=text;b.className=cls;Object.entries(attrs).forEach(([k,v])=>b.setAttribute(k,v));return b}
+function renderGroups(){let root=$('groups');root.replaceChildren();availableGroups().forEach(g=>{const b=button('', '',{'aria-pressed':String(g===state.group),'data-group':g});let s=document.createElement('span');s.textContent=g;let n=document.createElement('span');n.className='count';n.textContent=data.filter(c=>!c.official&&countryVisible(c)&&(state.tab!=='fav'||state.favs.has(c.id))&&(g==='Svi kanali'||c.group===g)).length;b.append(s,n);b.onclick=()=>{state.group=g;state.channel=list()[0]?.id??0;state.program=0;render();};root.append(b)})}
+function renderRows(){let root=$('rows');root.replaceChildren();$('group-title').textContent=state.tab==='fav'?'Omiljeni kanali':state.group==='Svi kanali'?'Izbor kanala · '+data.filter(c=>!c.personal&&!c.official&&countryVisible(c)).length+' TV izvora + Moj kanal':state.group;for(let c of list()){let r=document.createElement('div');r.className='row'+(c.id===state.channel?' selected':'');r.dataset.channel=c.id;let ch=button('','channel',{'data-col':'-1','data-row':c.id,'aria-label':c.name});let num=document.createElement('span');num.className='number';num.textContent=c.personal?'00':String(c.id).padStart(2,'0');let logo=document.createElement('span');logo.className='logo';logo.textContent=c.mark;let label=document.createElement('span');label.className='channel-label';let strong=document.createElement('strong');strong.textContent=c.name;let small=document.createElement('small');small.textContent=c.type;label.append(strong,small);ch.append(num,logo,label);ch.onclick=()=>{pick(c.id,0,false);if(c.personal)openAgent();else document.querySelector('[data-row="'+c.id+'"][data-col="-1"]')?.focus()};let cells=document.createElement('div');cells.className='programmes';blocks(c).forEach((p,i)=>{let b=button('','programme',{'data-col':i,'data-row':c.id,'aria-label':c.name+', '+p.title+', '+p.start+' do '+p.end+', demonstracija'});b.style.setProperty('--dur',p.dur);let name=document.createElement('span');name.textContent=p.title;let t=document.createElement('small');t.textContent=p.start+' – '+p.end;b.append(name,t);b.onclick=()=>{if(c.personal){pick(c.id,i,false);openAgent();return}if(c.id===state.channel&&i===state.program)open('watch');else pick(c.id,i,true)};cells.append(b)});r.append(ch,cells);root.append(r)}if(!list().length){let p=document.createElement('p');p.textContent='Nema omiljenih kanala u ovoj grupi. Dodaj kanal iz TV vodiča.';p.className='description';root.append(p)}updateHero()}
+function renderTimeline(){let t=$('timeline');t.replaceChildren();['Kanal',...Array.from({length:4},(_,i)=>time(630+state.shift*120+i*30))].forEach(q=>{let s=document.createElement('span');s.textContent=q;t.append(s)})}
+function updateHero(){let c=data[state.channel],p=blocks(c)[state.program];decoText($('hero-mark'),c.mark);$('hero-channel').textContent=c.name;$('hero-source').textContent=c.type;decoText($('hero-title'),p.title);$('hero-time').textContent=p.start+' – '+p.end;$('hero-description').textContent=c.personal?'Tvoje interesovanje, putovanja, vreme i vesti. Potvrdi kanal i agent počinje sa briefingom.':c.url?'Izabrani kanal vodi do zvaničnog izvora. U ovom UX pilotu prikazan je samo primer rasporeda.':'Kanal iz postojeće javne liste. EPG i prava reprodukcije nisu potvrđeni u ovoj demonstraciji.';$('favorite').textContent=state.favs.has(c.id)?'★  U omiljenim':'＋  Omiljeni';$('favorite').setAttribute('aria-pressed',String(state.favs.has(c.id)));$('favcount').textContent=state.favs.size?'('+state.favs.size+')':'';document.querySelectorAll('.row').forEach(r=>r.classList.toggle('selected',+r.dataset.channel===c.id));document.querySelectorAll('.programme').forEach(b=>b.classList.toggle('selected',+b.dataset.row===c.id&&+b.dataset.col===state.program))}
+function pick(id,i,focus){state.channel=id;state.program=Math.max(i,0);updateHero();if(focus)document.querySelector('[data-row="'+id+'"][data-col="'+i+'"]')?.focus()}
+function render(){renderGroups();renderTimeline();renderRows()}
+function tab(t){if(t!=='for-you')stopBrief();state.tab=t;state.group='Svi kanali';state.channel=list()[0]?.id??0;state.program=0;document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.tab===t)));$('tv').hidden=t==='for-you'||t==='browse'||t==='my-day';$('discovery').classList.toggle('show',t==='for-you');$('browse').classList.toggle('show',t==='browse');$('myday').classList.toggle('show',t==='my-day');if(t==='browse')renderRails();else if(t!=='for-you'&&t!=='my-day')render()}
+function renderRails(){const root=$('rails');root.replaceChildren();let specs=[['Moj kanal · personalizovani program',[0]],...availableGroups().slice(2).map(group=>[group,data.filter(c=>!c.official&&c.group===group).map(c=>c.id)]),['Zvanične stranice za gledanje',data.filter(c=>c.official&&countryVisible(c)).map(c=>c.id)]];for(let [title,ids] of specs){let rail=document.createElement('section');rail.className='rail';let h=document.createElement('h2');h.textContent=title;let row=document.createElement('div');row.className='rail-list';for(let id of ids){let c=data[id];let b=button('','tile',{'data-tile':String(id),'aria-label':c.name+', '+c.type+'; demonstracija'});let mark=document.createElement('div');mark.className='tile-mark';mark.textContent=c.mark;mark.setAttribute('aria-hidden','true');let label=document.createElement('span');label.className='tile-name';label.textContent=c.name;let small=document.createElement('small');small.textContent=c.type;b.append(mark,label,small);b.onclick=()=>{state.channel=id;state.program=0;open('watch')};row.append(b)}rail.append(h,row);root.append(rail)}}
+function open(mode){let c=data[state.channel];if(c.personal&&mode==='watch'){openAgent();return}$('modal-label').textContent=mode==='topic'?'DEMO · TEME':c.type;$('modal-title').textContent=c.name;$('modal-text').textContent=mode==='evidence'?'Zvanični izvor je primarna destinacija, kada emiter dozvoljava pristup. Nema izvlačenja niti prepakivanja video streama.':'Ovo je demonstracija interfejsa, ne instalirana TV aplikacija. Reprodukcija nije testirana. Ako postoji zvanična stranica, možeš je otvoriti u novom tabu.';$('official').hidden=!c.url;if(c.url)$('official').href=c.url;else $('official').removeAttribute('href');$('modal').showModal();$('close').focus()}
+$('country-subscriptions').onclick=openSubscriptions;
+$('subscription-back').onclick=()=>{$('subscription-dialog').close();showCountrySettings()};
+document.querySelectorAll('[data-sub-fixture]').forEach(b=>b.onclick=()=>{selectedSubscriptionFixture=b.dataset.subFixture;$('subscription-attest').checked=false;updateSubscriptionSelection();showSubscriptionResult({status:'review',reason:'Izabran sintetički primer. Proveri ga.'})});
+$('subscription-check').onclick=()=>{let result=assessSubscriptionFixture(subscriptionFixtureRegistry[selectedSubscriptionFixture],$('subscription-attest').checked);showSubscriptionResult(result);if(result.status==='accepted'&&!privateSubscriptionFixtures.includes(selectedSubscriptionFixture)){privateSubscriptionFixtures.push(selectedSubscriptionFixture);renderSubscriptions()}};
+$('subscription-dialog').addEventListener('keydown',e=>{let b=[...$('subscription-dialog').querySelectorAll('input,button')].filter(el=>el.getClientRects().length);let i=b.indexOf(document.activeElement);if(e.key==='Enter'&&document.activeElement?.type==='checkbox'){e.preventDefault();document.activeElement.click()}else if(['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();b[Math.max(0,Math.min(b.length-1,i+(['ArrowDown','ArrowRight'].includes(e.key)?1:-1)))].focus()}});
+$('subscription-dialog').addEventListener('close',()=>{$('country-settings').focus();resetIdle()});
+$('country-settings').onclick=showCountrySettings;$('country-done').onclick=()=>$('country-dialog').close();
+$('country-dialog').addEventListener('close',()=>{$('country-settings').focus();resetIdle()});
+$('country-dialog').addEventListener('keydown',e=>{let b=[...$('country-dialog').querySelectorAll('input,button')].filter(el=>el.getClientRects().length);let i=b.indexOf(document.activeElement);if(e.key==='Enter'&&document.activeElement?.type==='checkbox'){e.preventDefault();document.activeElement.click()}else if(['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();b[Math.max(0,Math.min(b.length-1,i+(['ArrowDown','ArrowRight'].includes(e.key)?1:-1)))].focus()}});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));$('browse-watch').onclick=()=>{state.channel=data.find(c=>c.official&&c.name==='N1 Srbija').id;state.program=0;open('watch')};$('watch').onclick=()=>open('watch');$('preview').onclick=()=>open('watch');$('evidence').onclick=()=>open('evidence');$('favorite').onclick=()=>{state.favs.has(state.channel)?state.favs.delete(state.channel):state.favs.add(state.channel);if(state.tab==='fav'&&!state.favs.has(state.channel)){state.channel=list()[0]?.id??0;render()}else updateHero()};$('prev').onclick=()=>{state.shift=Math.max(-4,state.shift-1);renderTimeline();renderRows()};$('next').onclick=()=>{state.shift=Math.min(4,state.shift+1);renderTimeline();renderRows()};$('now').onclick=()=>{state.shift=0;renderTimeline();renderRows()};$('close').onclick=()=>$('modal').close();
+let editorialState=({'linked':'linked','unavailable':'unavailable'})[new URLSearchParams(location.search).get('demo-editorial')]||'unlinked';
+const agentItems=[
+{summarySource:'email-demo',topic:'PUTOVANJA · SAŽETAK MEJLA · DEMO',title:'Hilversum → Pariz',script:'Demo sažetak mejla od prvog januara: plan je vožnja od Hilversuma do Pariza, oko 485 kilometara. Predlog je noćenje u Lilu, oko tri sata vožnje bez pauza. Sutradan Pariz. Nije potvrđena rezervacija.',display:'Demo e-mail · 1. januar. Plan vožnje i predlog noćenja, bez potvrđene rezervacije.',sources:'Okvirna direktna ruta ~485 km (Rome2Rio: rome2rio.com/s/Hilversum/Paris); do Lila ~266 km i ~2 h 49 min bez pauza (rome2rio.com/s/Hilversum/Lille). Noćenje je ilustrativni predlog, ne rezervacija. Stvarni podaci o saobraćaju, putarinama i vremenu nisu učitani.',host:'Voditelj · Putovanja i vreme',presenter:'travel',art:'transport'},
+{summarySource:'weather-demo',topic:'HILVERSUM, HOLANDIJA · SADA · DEMO',title:'12°',script:'Trenutno oblačno, dvanaest stepeni. Sutra deset uz kišu, prekosutra osam i promenljivo. Ilustrativna prognoza.',display:'Oblačno',sources:'Izvor u stvarnoj verziji: zvanična meteorološka služba. Demo nema učitanu prognozu niti lokaciju.',host:'Voditelj · Putovanja i vreme',presenter:'travel',art:'weather'},
+{summarySource:'email-demo',topic:'MY LIFE · ISTRAŽIVANJA / SAŽETAK MEJLA · DEMO',title:'Tvoja istraživanja',script:'Demo sažetak izmišljene poruke od prvog januara. Predlog je proveriti izvore za novu istraživačku temu; rezultati nisu potvrđeni. Nastavi pregled u My Life-u.',display:'Demo e-mail · 1. januar. Predlog: proveri izvore za novu istraživačku temu.',sources:'Izvori u stvarnoj verziji: primarna istraživanja i zvanična saopštenja, uz odvojene komentare urednika. Demo nema učitane podatke.',host:'Voditelj · Tehnologija i istraživanja',presenter:'research',art:'research'}
+];
+// An upstream-only mock marks items that need action; the TV cannot approve them.
+const requestedPersonalActions=new Set((new URLSearchParams(location.search).get('demo-actions')||'').split(',').map(x=>x.trim().toLowerCase()));
+// Allowlisted, shared-screen-safe My Life fixtures. No raw email or private records.
+const personalCategoryContracts=Object.freeze({
+ career:{title:'Poslovne prilike',topic:'KARIJERA / SAŽETAK MEJLA',display:'Demo e-mail · 1. januar.\nDemo kompanija A (izmišljena) · Product Design Lead.\nUtrecht · hibridno. Uklapa se u demo cilj: vođenje razvoja proizvoda.\nPoziv: uvodni razgovor naredne nedelje.',script:'Demonstrativni sažetak izmišljene poruke, primljene prvog januara. Demo kompanija A traži Product Design Lead u Utrehtu, hibridno. Uklapa se u izabrani demo cilj vođenja razvoja proizvoda. Predlažu uvodni razgovor naredne nedelje. Detalje i odluku proveri u My Life-u.',actionRequired:true,art:'chrome-deco',presenter:'news'},
+ business:{title:'Poslovna saradnja',topic:'BIZNIS / SAŽETAK MEJLA',display:'Demo e-mail · 1. januar.\nDemo Studio B (izmišljen) · upit za UX prototip.\nAmsterdam · rad na daljinu. Uklapa se u demo interes za dizajn proizvoda.\nPoziv: uvodni razgovor od 20 minuta.',script:'Demonstrativni sažetak izmišljene poruke, primljene prvog januara. Demo Studio B iz Amsterdama traži saradnju na prototipu korisničkog iskustva, uz rad na daljinu. Uklapa se u izabrani demo interes za dizajn proizvoda. Predlažu uvodni razgovor od dvadeset minuta. Detalje i odluku proveri u My Life-u.',actionRequired:true,art:'chrome-deco',presenter:'news'},
+ obligations:{title:'Predstojeće obaveze',topic:'RASPORED / SAŽETAK MEJLA',display:'Demo e-mail · 1. januar. Podsetnik na planirani termin; potvrdu i vreme proveri u My Life-u.',script:'Demonstrativni sažetak izmišljene poruke od prvog januara. Podsetnik na planirani termin. Potvrdu i vreme proveri u My Life-u.',art:'chrome-deco',presenter:'news'},
+ projects:{title:'Moji projekti',topic:'PROJEKTI / SAŽETAK MEJLA',display:'Demo e-mail · 1. januar. Predložen pregled nacrta projekta i dogovor o sledećem koraku.',script:'Demo sažetak izmišljene poruke od prvog januara. Predložen je pregled nacrta projekta i dogovor o sledećem koraku. Detalji su u My Life-u.',art:'research',presenter:'research'},
+ learning:{title:'Učenje i razvoj',topic:'UČENJE / SAŽETAK MEJLA',display:'Demo e-mail · 1. januar. Predlog kratke radionice iz izabrane oblasti; proveri sadržaj u My Life-u.',script:'Demo sažetak izmišljene poruke od prvog januara. Predlog je kratka radionica iz izabrane oblasti. Proveri sadržaj u My Life-u.',art:'research',presenter:'research'},
+ home:{title:'Planovi za dom',topic:'DOM / SAŽETAK MEJLA',display:'Demo e-mail · 1. januar. Predložen pregled plana za dom; detalji i termin su privatni u My Life-u.',script:'Demo sažetak izmišljene poruke od prvog januara. Predložen je pregled plana za dom. Detalji i termin su u privatnom My Life-u.',art:'chrome-deco',presenter:'news'},
+ family:{protected:true},health:{protected:true},finance:{protected:true},children:{protected:true}
+});
+function personalLanes(){
+ const ids=[...new Set((new URLSearchParams(location.search).get('demo-personal')||'').split(',').map(x=>x.trim().toLowerCase()).filter(x=>Object.hasOwn(personalCategoryContracts,x)))];
+ const items=[];let protectedAdded=false;const privateAction=ids.some(id=>personalCategoryContracts[id].protected&&requestedPersonalActions.has(id));
+ for(const id of ids){
+  const c=personalCategoryContracts[id];
+  if(c.protected){
+   if(protectedAdded)continue;protectedAdded=true;
+   // Even when upstream selects sensitive categories, shared-TV copy never reveals which one.
+   items.push({id:'personal-private',personalCategory:'private',summarySource:'private-summary-demo',actionRequired:privateAction,topic:'MY LIFE / PRIVATNO · DEMO',title:'Privatni podsetnik',display:'Detalji su dostupni samo u My Life-u na tvom telefonu.',script:'Demonstrativni privatni podsetnik. Detalji su dostupni samo u My Life-u na tvom telefonu.',sources:'Demo privatni sažetak; nijedan zdravstveni, porodični ili finansijski podatak nije prikazan.',art:'chrome-deco',presenter:'news',host:'Voditelj · Moj život'});
+  }else{
+   items.push({id:'personal-'+id,personalCategory:id,summarySource:'email-demo',actionRequired:c.actionRequired===true||requestedPersonalActions.has(id),topic:'MY LIFE / '+c.topic+' · DEMO',title:c.title,display:c.display,script:c.script||c.display,sources:'Demo odobren sažetak; bez učitanih mejlova ili stvarnih podataka.',art:c.art,presenter:c.presenter,host:'Voditelj · Moj život'});
+  }
+ }
+ return items;
+}
+// The editorial choices are upstream demo fixtures only, never TV preferences.
+const defaultEditorialCountryCodes=['RS','HR','BA','SI','ME','MK'];
+const queryCountryCodes=new URLSearchParams(location.search).get('demo-countries');
+const editorialCountryCodes=queryCountryCodes===null?defaultEditorialCountryCodes:[...new Set(queryCountryCodes.split(',').map(c=>c.trim().toUpperCase()).map(c=>c==='UK'?'GB':c).filter(c=>Object.hasOwn(labelsByCode,c)))];
+const editorialStaleCodes=new Set((new URLSearchParams(location.search).get('demo-stale')||'').split(',').map(c=>c.trim().toUpperCase()));
+const fixedEditorialLanes=[{id:'ai-world',name:'AI svet',presenter:'research',art:'research'},{id:'geopolitical-world',name:'Geopolitički svet',presenter:'news',art:'chrome-deco'},{id:'europe',name:'Evropa',presenter:'news',art:'chrome-deco'}];
+// Upstream interests fixture; never a TV preference or a source of private profile data.
+const interestTopics={
+ culture:{general:'Kultura',art:'Umetnost',music:'Muzika',film:'Film',theatre:'Pozorište',museums:'Muzeji',books:'Knjige'},
+ sport:{general:'Sport',basketball:'Košarka',football:'Fudbal',tennis:'Tenis',cycling:'Biciklizam',swimming:'Plivanje'}
+};
+function upstreamInterestLanes(raw){
+ const lanes=new Map();
+ for(const spec of (raw||'').split(',')){
+  const [category,country='WORLD',topic='general',...extra]=spec.trim().toLowerCase().split(':');
+  const kind=category==='sports'?'sport':category;
+  const code=country.toUpperCase()==='UK'?'GB':country.toUpperCase();
+  if(extra.length||!Object.hasOwn(interestTopics,kind)||!Object.hasOwn(interestTopics[kind],topic)||!(code==='WORLD'||Object.hasOwn(labelsByCode,code)))continue;
+  const id='interest-'+kind+'-'+code+'-'+topic,region=code==='WORLD'?'Svet':labelsByCode[code];
+  lanes.set(id,{id,kind,name:(kind==='culture'?'Kultura':'Sport')+' · '+region,countryCode:code,interestTopic:interestTopics[kind][topic],presenter:'news',art:'chrome-deco'});
+ }
+ return [...lanes.values()];
+}
+const interestEditorialLanes=upstreamInterestLanes(new URLSearchParams(location.search).get('demo-interests'));
+function editorialLanes(){
+ return [...fixedEditorialLanes,...editorialCountryCodes.map(code=>({id:'country-'+code,name:labelsByCode[code],presenter:'news',art:'chrome-deco',countryCode:code})),...interestEditorialLanes].map(lane=>{
+  const stale=editorialStaleCodes.has(lane.countryCode);
+  const display=stale?'Poslednji potvrđeni podaci nisu dovoljno sveži.':'Nema novih vesti u poslednja 24 sata.';
+  const displayEn=stale?'The latest verified data is no longer fresh.':'No new verified news in the last 24 hours.';
+  return {...lane,editorial:true,summarySource:'editorial-demo',topic:(lane.kind?'INTERESOVANJA / ':'VESTI / ')+lane.name.toLocaleUpperCase('sr-Latn')+(lane.interestTopic?' / '+lane.interestTopic.toLocaleUpperCase('sr-Latn'):'')+' · DEMO',title:lane.name,status:stale?'stale':'empty',display,displayEn,script:'Demonstrativni pregled: '+lane.name+'. '+(lane.interestTopic?'Tema: '+lane.interestTopic+'. ':'')+display,sources:'Demo izvor: Dva puta, jedna odluka. Nema učitanih stvarnih vesti.',host:lane.presenter==='research'?'Voditelj · AI svet':'Voditelj · Vesti i geopolitika'};
+ });
+}
+// Fictional fixtures represent the layout contract, not mailbox access.
+const tripMode=new URLSearchParams(location.search).get('demo-trip')==='flight'?'flight':'car';
+if(tripMode==='flight'){
+ Object.assign(agentItems[0],{topic:'PUTOVANJA · LET / SAŽETAK MEJLA · DEMO',title:'Amsterdam → Pariz',script:'Demo sažetak izmišljene poruke od prvog januara: plan leta iz Amsterdama za Pariz, ne potvrđena rezervacija. Sledeće, proveri terminal, prijavu i prtljag u My Life-u.',display:'Demo e-mail · 1. januar. Plan leta, bez potvrđene rezervacije. Proveri terminal i prijavu.',sources:'U stvarnoj verziji: odobreni sažetak rezervacije i zvanični podaci aerodroma i avio-kompanije. Demo nema učitane podatke.',art:'flight'});
+ decoText($('travel-mode'),'AMS → CDG');
+}
+agentItems.forEach((item,i)=>{item.actionRequired=requestedPersonalActions.has(['travel','weather','research'][i])});
+const agentEditions=[
+ {label:'Pregled narednih 30 dana · primer 01',items:[...agentItems,...personalLanes(),...editorialLanes()]},
+ {label:'Naredni pregled · primer 02',items:[{...agentItems[2],title:'Istraživanja koja pratiš',script:'Demo sažetak izmišljene poruke od prvog januara. Predložen je pregled izvora i novih istraživačkih pitanja. Nema potvrđenih rezultata.',display:'Demo e-mail · novi predlog za proveru istraživačkih izvora.'},...personalLanes(),...editorialLanes()]},
+ {label:'Prethodni pregled · primer 03',items:[...personalLanes(),...editorialLanes()]}
+];
+let agentIndex=0,editionIndex=0,agentState='stopped',agentToken=0,agentTimer;
+const activeItems=()=>agentEditions[editionIndex].items;
+function agentStop(){agentToken++;clearTimeout(agentTimer);const active=agentState==='playing';agentState='stopped';if(active&&window.speechSynthesis)window.speechSynthesis.cancel()}
+function updateAgent(){let a=activeItems()[agentIndex];
+ $('agent-player').dataset.editorialLane=a.editorial?a.id:'';
+ $('agent-player').dataset.editorialKind=a.kind||'';
+ $('agent-player').dataset.personalCategory=a.personalCategory||'';
+ $('agent-player').dataset.summarySource=a.summarySource||'';
+ $('personal-action').hidden=!(a.actionRequired&&!a.editorial);
+ const editorialMode=a.editorial?(editorialState==='unlinked'?'pairing':editorialState==='unavailable'?'unavailable':'linked'):'none';
+ $('agent-player').dataset.editorial=editorialMode;$('pairing-panel').hidden=editorialMode!=='pairing';
+ if(editorialMode==='unavailable')a={...a,title:'Izvor trenutno nije dostupan.',display:'Urednički izvor je povezan, ali trenutno nema potvrđenog sažetka. Program se nastavlja.'};
+let idx=String(agentIndex+1).padStart(2,'0');$('agent-number').textContent=a.art==='weather'?'':idx;$('agent-weather').hidden=a.art!=='weather';$('itinerary').hidden=a.art!=='transport';$('agent-map').hidden=a.art!=='weather';$('agent-transport').hidden=!['transport','flight'].includes(a.art);$('agent-player').dataset.segment=editorialMode==='pairing'||editorialMode==='unavailable'?'chrome-deco':a.art;$('agent-kicker').textContent=a.topic;decoText($('agent-title'),a.title);$('agent-script').textContent=a.display||a.script+' DEMO.';$('agent-source').textContent=a.sources;$('agent-source').hidden=true;$('agent-host').textContent=a.host;$('agent-presenter').dataset.presenter=a.presenter;$('agent-art').src='art/'+({weather:'weather-studio'}[a.art]||a.art)+'.webp';$('agent-status').textContent=idx+' / '+String(activeItems().length).padStart(2,'0')+' · Program u krugu';$('agent-track').setAttribute('aria-valuemax',String(activeItems().length));$('agent-track').setAttribute('aria-valuenow',String(agentIndex+1));$('agent-track').replaceChildren(...activeItems().map((_,i)=>{let el=document.createElement('i');el.classList.toggle('active',i<=agentIndex);return el}))}
+function editionStart(delta=0){if(!$('agent-player').open)return;agentStop();editionIndex=(editionIndex+delta+agentEditions.length)%agentEditions.length;agentIndex=0;$('agent-end').hidden=true;$('agent-player').classList.remove('edition-complete');updateAgent();agentStart();$('agent-exit').focus()}
+function editionEnd(){agentStop();$('pairing-panel').hidden=true;$('personal-action').hidden=true;$('agent-player').classList.add('edition-complete');$('edition-label').textContent=agentEditions[editionIndex].label;$('agent-end').hidden=false;$('edition-replay').focus();agentState='ended';const t=agentToken;agentTimer=setTimeout(()=>{if(t===agentToken&&$('agent-player').open)editionStart(0)},20000)}
+function skipEditorialBlock(){
+ if(!$('agent-player').open)return;
+ agentStop();
+ while(agentIndex+1<activeItems().length&&activeItems()[agentIndex+1].editorial)agentIndex++;
+ agentAdvance()
+}
+function agentAdvance(){if(!$('agent-player').open)return;agentStop();if(agentIndex+1>=activeItems().length){editionEnd();return}agentIndex++;updateAgent();agentStart()}
+function agentStart(){
+ if(!$('agent-player').open)return;
+ const t=++agentToken,a=activeItems()[agentIndex];
+ if(a.editorial&&editorialState==='unlinked'){
+  agentState='pairing';$('agent-status').textContent='Poveži urednički izvor · Demo';
+  $('pairing-demo-connect').focus();
+  agentTimer=setTimeout(()=>{if(t===agentToken&&$('agent-player').open)skipEditorialBlock()},30000);
+  return;
+ }
+ const text=(a.editorial&&editorialState==='unavailable'?'Urednički izvor je povezan, ali trenutno nema potvrđenog sažetka. Program se nastavlja.':a.script)+' Ovo je demo.';
+
+ const dwell=Math.max(a.art==='transport'?18000:10000,Math.min(45000,text.trim().split(/\s+/).length*480));
+ const valid=()=>t===agentToken&&$('agent-player').open;
+ const finish=()=>{
+  if(!valid())return;
+  if(a.editorial&&editorialState==='unavailable'){skipEditorialBlock();return}
+  if(a.actionRequired&&!a.editorial&&agentState!=='action-wait'){
+   const waitToken=++agentToken,wasPlaying=agentState==='playing';
+   clearTimeout(agentTimer);agentState='action-wait';
+   if(wasPlaying&&window.speechSynthesis)window.speechSynthesis.cancel();
+   $('agent-status').textContent='Otvori privatni My Life · Program se nastavlja';
+   agentTimer=setTimeout(()=>{if(waitToken===agentToken&&$('agent-player').open)agentAdvance()},10000);return;
+  }
+  agentAdvance()
+ };
+ const fallback=()=>{if(!valid())return;clearTimeout(agentTimer);agentState='text';$('agent-status').textContent='Glas nije dostupan · Tekst se automatski menja';agentTimer=setTimeout(finish,dwell)};
+ const local=window.speechSynthesis?.getVoices()?.find(v=>v.localService&&/^sr([-_]|$)/i.test(v.lang));
+ if(!local||!window.SpeechSynthesisUtterance){fallback();return}
+ try{
+ const u=new SpeechSynthesisUtterance(text);u.lang='sr-RS';u.voice=local;u.rate=.95;agentState='playing';$('agent-status').textContent='Program u toku · Demo';
+ u.onend=()=>{if(!valid())return;agentState='stopped';finish()};
+ u.onerror=fallback;
+ agentTimer=setTimeout(finish,Math.max(45000,dwell*2));
+ window.speechSynthesis.speak(u)
+ }catch{fallback()}
+}
+function openAgent(){stopBrief();clearTimeout(idleTimer);agentStop();editionIndex=0;agentIndex=0;$('agent-player').showModal();editionStart()}
+function closeAgent(){agentStop();if($('agent-player').open)$('agent-player').close();$('agent-end').hidden=true;$('agent-player').classList.remove('edition-complete');resetIdle()}
+$('pairing-demo-connect').onclick=()=>{
+ if(!activeItems()[agentIndex].editorial||editorialState!=='unlinked'||!$('agent-player').open)return;
+ agentStop();editorialState='linked';updateAgent();agentStart();$('agent-exit').focus()
+};
+$('pairing-skip').onclick=()=>{if(editorialState==='unlinked'&&$('agent-player').open)skipEditorialBlock()};
+$('agent-open').onclick=openAgent;$('agent-exit').onclick=closeAgent;$('edition-prev').onclick=()=>editionStart(-1);$('edition-next').onclick=()=>editionStart(1);$('edition-replay').onclick=()=>editionStart(0);
+$('agent-player').addEventListener('cancel',e=>{e.preventDefault();closeAgent()});
+$('agent-player').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;let buttons=[...$('agent-player').querySelectorAll('button:not(:disabled)')].filter(b=>b.getClientRects().length&&getComputedStyle(b).visibility!=='hidden');let i=buttons.indexOf(document.activeElement);let n=Math.max(0,Math.min(buttons.length-1,i+(['ArrowRight','ArrowDown'].includes(e.key)?1:-1)));buttons[n].focus();e.preventDefault();e.stopPropagation()});
+document.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>{$('modal-label').textContent='DEMO · TEME';$('modal-title').textContent=b.dataset.topic;$('modal-text').textContent='Primer teme, bez stvarne veze sa My Life i urednikom. Odobrene teme i dokazi će biti povezani tek nakon zasebnog testa i odobrenja.';$('official').hidden=true;$('official').removeAttribute('href');$('modal').showModal();$('close').focus()})
+document.addEventListener('keydown',e=>{if($('modal').open||$('agent-player').open||$('country-dialog').open||$('subscription-dialog').open)return;if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;let a=document.activeElement,dr=a.dataset.row;if(dr!==undefined){let l=list();let idx=l.findIndex(c=>c.id===+dr),col=+a.dataset.col,step=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;let iv=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(iv){let n=l[idx+iv];if(n){e.preventDefault();pick(n.id,col,true);return}}if(step){let next=col+step;if(next>=-1&&next<=2){e.preventDefault();pick(+dr,next,true);return}if(next<-1){e.preventDefault();document.querySelector('[data-group][aria-pressed=true]')?.focus();return}}}let buttons=[...document.querySelectorAll('button:not([hidden]),a[href]')].filter(x=>x.getClientRects().length&&!x.closest('dialog'));let rect=a.getBoundingClientRect();let cx=rect.x+rect.width/2,cy=rect.y+rect.height/2;let d=e.key.slice(5);let pickB=buttons.filter(b=>b!==a).map(b=>{let r=b.getBoundingClientRect(),dx=r.x+r.width/2-cx,dy=r.y+r.height/2-cy;let primary=d==='Right'?dx:d==='Left'?-dx:d==='Down'?dy:-dy;let cross=d==='Right'||d==='Left'?Math.abs(dy):Math.abs(dx);return {b,score:primary>4?primary+cross*3:Infinity}}).sort((a,b)=>a.score-b.score)[0];if(pickB&&Number.isFinite(pickB.score)){e.preventDefault();let b=pickB.b;if(b.dataset.row!==undefined)pick(+b.dataset.row,+b.dataset.col,true);else b.focus()}})
+let idleTimer,ambientCarousel;
+function resetIdle(){clearTimeout(idleTimer);if(document.hidden||$('ambient').open||$('modal').open||$('agent-player').open||$('country-dialog').open||$('subscription-dialog').open||briefSpeaking)return;idleTimer=setTimeout(()=>{if(!document.hidden&&!$('modal').open&&!$('agent-player').open&&!$('country-dialog').open&&!$('subscription-dialog').open&&!briefSpeaking)showAmbient()},60000)}
+const ambientThemes=[
+{theme:'weather',big:'12°',title:'Predstojeći dan',detail:'Putovanja · istraživanja · obaveze',status:'Primer prognoze · privatni termini skriveni',art:'weather'},
+{theme:'travel',big:'01',title:'Putovanja',detail:'Naredni polasci i pripreme',status:'Demo tema · bez konkretnih putovanja',art:'travel'},
+{theme:'research',big:'02',title:'Istraživanja',detail:'Otvorena pitanja i sledeći koraci',status:'Demo tema · bez privatnih projekata',art:'research'},
+{theme:'obligations',big:'03',title:'Obaveze',detail:'Termini, rokovi i podsetnici',status:'Demo tema · bez stvarnih obaveza',art:'obligations'},
+{theme:'health',big:'04',title:'Porodični termini',detail:'Detalji dostupni samo u privatnom režimu',status:'Demo tema · privatni zdravstveni podaci skriveni',art:'health'}
+];
+function paintAmbient(kind,scene){
+ $('ambient-kind').textContent=kind==='day'?'MOJ RASPORED':kind==='news'?'VESTI / DOKAZI':'TV PROGRAM';
+ $('ambient-label').textContent=kind==='day'?'COMING UP / MOJ DAN · DEMO':kind==='news'?'COMING UP / VESTI · DEMO':'COMING UP / TV · DEMO';
+ $('ambient-scene').dataset.theme=scene.theme;
+ decoText($('ambient-title'),scene.title);$('ambient-time').textContent=scene.big;
+ $('ambient-channel').textContent=scene.detail;$('ambient-status').textContent=scene.status;
+ $('ambient-art').src='art/'+scene.art+'.webp';
+}
+function showAmbient(mode=false){
+ if($('ambient').open||$('modal').open)return;clearTimeout(idleTimer);clearInterval(ambientCarousel);
+ let c=data[state.channel], next=blocks(c)[Math.min(state.program+1,2)];
+ if(mode===true){let i=0;paintAmbient('day',ambientThemes[i]);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)ambientCarousel=setInterval(()=>{if($('ambient').open)paintAmbient('day',ambientThemes[++i%ambientThemes.length]);else clearInterval(ambientCarousel)},18000)}
+ else if(mode==='news'){paintAmbient('news',{theme:'news',big:'VESTI',title:'Pregled relevantnih vesti',detail:'Izvori · kontekst · dokazi',status:'Ilustrativna tema · bez stvarnih vesti',art:'research'})}
+ else {paintAmbient('tv',{theme:'tv',big:next.start,title:next.title,detail:c.name+' · '+next.start,status:'Na redu sledeće · ilustrativni raspored',art:'chrome-deco'})}
+ $('ambient').showModal();$('ambient-close').focus()
+}
+function closeAmbient(){clearInterval(ambientCarousel);if($('ambient').open)$('ambient').close();resetIdle()}
+$('ambient-open').onclick=()=>showAmbient(false);$('personal-ambient').onclick=()=>showAmbient(true);$('news-ambient').onclick=()=>{stopBrief();showAmbient('news')};
+let briefSpeaking=false;let briefToken=0;
+function stopBrief(){briefToken++;if(briefSpeaking&&window.speechSynthesis)window.speechSynthesis.cancel();briefSpeaking=false;$('read-brief').textContent='Slušaj briefing';$('read-brief').setAttribute('aria-pressed','false');$('brief-status').textContent=''}
+$('read-brief').onclick=()=>{
+ if(briefSpeaking){stopBrief();return}
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){$('brief-status').textContent='Glas nije dostupan na ovom uređaju. Tekst je vidljiv.';return}
+ // Do not upload or synthesize private content remotely.
+ let u=new SpeechSynthesisUtterance($('brief-text').textContent);u.lang='sr-RS';u.rate=.95;
+ let local=window.speechSynthesis.getVoices().find(v=>v.localService&&/^sr([-_]|$)/i.test(v.lang));
+ if(!local){$('brief-status').textContent='Lokalni srpski glas nije dostupan. Tekst je vidljiv.';return}
+ u.voice=local;let token=++briefToken;briefSpeaking=true;$('read-brief').textContent='Zaustavi briefing';$('read-brief').setAttribute('aria-pressed','true');$('brief-status').textContent='Čitanje demo sažetka';
+ u.onend=()=>{if(token===briefToken){briefSpeaking=false;$('read-brief').textContent='Slušaj briefing';$('read-brief').setAttribute('aria-pressed','false');$('brief-status').textContent='Sažetak završen.'}};
+ u.onerror=()=>{if(token===briefToken){stopBrief();$('brief-status').textContent='Glas nije dostupan. Tekst je vidljiv.'}};
+ window.speechSynthesis.speak(u)
+};$('brief-sources').onclick=()=>{stopBrief();$('modal-label').textContent='DEMO · IZVORI';$('modal-title').textContent='Odakle dolazi briefing?';$('modal-text').textContent='Stvarni briefing bi povezivao odobrene teme i destinacije iz My Life-a sa jasno datiranim dokazima AI urednika, zvaničnom prognozom i saobraćajnim obaveštenjima. Nijedan od ovih servisa nije povezan sa demonstracijom. Nema izmišljenih stvarnih vesti.';$('official').hidden=true;$('official').removeAttribute('href');$('modal').showModal();$('close').focus()};
+document.querySelectorAll('[data-personal]').forEach(b=>b.onclick=()=>{$('modal-label').textContent='MY LIFE · DEMO';$('modal-title').textContent=b.dataset.personal;$('modal-text').textContent='Ovo je generički primer. Veza sa privatnim nalogom, emailom i kalendarom nije aktivirana. Stvarni podaci zahtevaju odobreni privatni prikaz; zdravstveni detalji ostaju skriveni na zajedničkom ekranu.';$('official').hidden=true;$('official').removeAttribute('href');$('modal').showModal();$('close').focus()});$('ambient-close').onclick=closeAmbient;$('ambient').addEventListener('cancel',e=>{e.preventDefault();closeAmbient()});
+$('ambient').addEventListener('click',e=>{if(e.target!==$('ambient-close'))closeAmbient()});
+document.addEventListener('keydown',e=>{if($('ambient').open){e.preventDefault();e.stopImmediatePropagation();closeAmbient();return}resetIdle()},true);
+document.addEventListener('pointerdown',resetIdle);document.addEventListener('visibilitychange',resetIdle);$('modal').addEventListener('close',resetIdle);
+document.querySelectorAll('.browse-copy h1,.discovery .intro h1,.card h3,.day-head h1,.day-card h2,#agent-end h2,.trip-stats strong,.trip-overnight strong,.agent-weather strong,.day-weather strong,#pairing-title').forEach(staticDeco);render();document.querySelector('.programme.selected')?.focus({preventScroll:true});resetIdle();document.addEventListener('keydown',()=>catalogueTouched=true,{once:true});document.addEventListener('pointerdown',()=>catalogueTouched=true,{once:true});refreshCatalogue();
+</script></body></html>
