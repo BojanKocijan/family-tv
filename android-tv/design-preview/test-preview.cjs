@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const path=require('node:path');
 const os=require('node:os');
 (async()=>{
- const browser=await chromium.launch({headless:true});
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined});
  let screens=0;
  for(const viewport of [{width:1920,height:1080},{width:1280,height:720}]){
   const p=await browser.newPage({viewport,deviceScaleFactor:1});
@@ -13,7 +13,7 @@ const os=require('node:os');
     Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>hasVoice?[{lang:'sr-RS',localService:true}]:[],speak:u=>{window.__spoken.push(u.text);window.__utterance=u},cancel:()=>window.__cancelled++,pause:()=>window.__paused++,resume:()=>window.__resumed++}});
     Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:function(text){this.text=text}});
   },{hasVoice:viewport.width===1920});
-  await p.goto('file://'+path.resolve('index.html')+'?demo-editorial=linked');
+  await p.goto('file://'+path.resolve('index.html')+'?demo-editorial=linked&demo-epg=1');
   await p.evaluate(()=>document.fonts.ready);
   assert.equal(await p.evaluate(()=>document.fonts.check('900 80px Archivo')),true);
   assert.match(await p.locator('#hero-title').evaluate(el=>getComputedStyle(el).fontFamily),/Archivo/);
@@ -21,6 +21,25 @@ const os=require('node:os');
   assert.match(await p.locator('#hero-title .deco-letter').nth(1).evaluate(el=>getComputedStyle(el).filter),/drop-shadow/);
   await p.screenshot({path:path.join(os.tmpdir(),'family-tv-guide-'+viewport.width+'.png')});
   assert.equal(await p.locator('.row').count(),82);
+  // Automatic EPG is default-on; real schedules never fall back to fictional titles.
+  await p.locator('#epg-demo').click();
+  assert.equal(await p.locator('#epg-demo').getAttribute('aria-pressed'),'false');
+  assert.match(await p.locator('#epg-mode-label').textContent(),/automatski/);
+  assert.equal(await p.evaluate(()=>data.filter(c=>c.personal).length),1);
+  assert.equal(await p.locator('.row[data-channel="0"]').count(),1);
+  assert.equal(await p.locator('.row[data-channel="1"] .programme strong').first().textContent(),'Nema podataka');
+  assert.equal(await p.locator('.row[data-channel="1"] .liveflag').count(),0);
+  assert.match(await p.locator('.row[data-channel="1"] .channel-label small').textContent(),/nema potvrđenog izvora/);
+  const statuses=await p.evaluate(()=>{
+   const now=Date.now(),a={playlistId:'a',epgId:'shared',authorized:true},b={playlistId:'b',epgId:'shared',authorized:true},key=epgChannelKey(a);
+   const p={channelKey:key,title:'Fixture only',start:now-60000,end:now+60000};
+   const s={approved:true,metadataRights:'verified',channelKeys:[key],available:true,checkedAt:now,label:'Synthetic metadata',programmes:[p]};
+   return [resolveEpg(a,[s],now).status,resolveEpg(b,[s],now).status,resolveEpg({...a,countryCode:'RS'},[s],now).status,resolveEpg(a,[{...s,approved:false}],now).status,resolveEpg(a,[{...s,metadataRights:'unknown'}],now).status,resolveEpg(a,[{...s,checkedAt:now-90000000}],now).status,resolveEpg(a,[{...s,available:false}],now).status,resolveEpg(a,[{...s,programmes:[]}],now).status,resolveEpg(a,[s,s],now).status,resolveEpg(a,[{...s,programmes:[p,p]}],now).status,resolveEpg({...a,authorized:false},[s],now).status,resolveEpg({...a,authorized:undefined},[s],now).status];
+  });
+  assert.deepEqual(statuses,['ready','no-source','no-source','no-source','no-source','stale','unavailable','no-data','review','review','no-source','no-source']);
+  await p.locator('#epg-demo').click();
+  await p.locator('.row[data-channel="1"] .programme').first().focus();
+  
   assert.equal(await p.locator('.row[data-channel="0"] .number').textContent(),'00');
   assert.equal(await p.locator('.row[data-channel="81"] .number').textContent(),'81');
   assert.equal(await p.evaluate(()=>new Set(data.filter(c=>!c.personal&&!c.official).map(c=>c.epgId)).size),81);
@@ -315,6 +334,9 @@ const os=require('node:os');
   const qrRequests=[];const qrErrors=[];q.on('pageerror',e=>qrErrors.push(e.message));await q.route('https://**/*',r=>{qrRequests.push(r.request().url());r.abort()});
   await q.addInitScript(()=>{window.__spoken=[];Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>[{lang:'sr-RS',localService:true}],speak:u=>{window.__spoken.push(u.text);window.__utterance=u},cancel:()=>{}}});Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:function(text){this.text=text}})});
   await q.goto('file://'+path.resolve('index.html'));
+  assert.match(await q.locator('#epg-mode-label').textContent(),/automatski/);
+  assert.equal(await q.locator('.row[data-channel="1"] .programme strong').first().textContent(),'Nema podataka');
+  assert.equal(await q.locator('.row[data-channel="0"]').count(),1);
   await q.locator('.row[data-channel="0"] .channel').click();
   for(let i=0;i<3;i++)await q.evaluate(()=>window.__utterance.onend());
   assert.equal(await q.locator('#agent-player').getAttribute('data-editorial'),'pairing');
@@ -516,6 +538,8 @@ const os=require('node:os');
  assert.equal(await p.locator('.row[data-channel="2"] .channel-label strong').textContent(),'Other, with comma');
  assert.equal(await p.locator('.row[data-channel="1"] .channel').textContent().then(x=>x.includes('New TV')),true);
  assert.equal(calls.length,1);
+ assert.match(await p.locator('#epg-mode-label').textContent(),/automatski/);
+ assert.equal(await p.locator('.row[data-channel="1"] .programme strong').first().textContent(),'Nema podataka');
  await p.close();await browser.close();console.log('PASS: 2 TV resolutions; D-pad, source dialog, favorites, group navigation, time navigation, topic demo, browse rails, remote focus, manual/idle ambient and return, private My Day demo, mocked local-only briefing read/stop and unavailable fallback, direct virtual channel auto-start, continuous AI channel loop, edition-only replay and navigation, timed text fallback, stop on leaving, distinct TV/news/day ambient and four themed image transitions, no page errors, no horizontal overflow');
 })().catch(err=>{console.error(err);process.exit(1)});
 
