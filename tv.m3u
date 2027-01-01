@@ -1,4 +1,4 @@
-#EXTM3U x-tvg-url="https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_RS1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_HR1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_BA1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_DE1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_BG1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_HU1.xml.gz"
+#EXTM3U x-tvg-url="https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_RS1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_HR1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_BA1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_DE1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_BG1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_HU1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_RO1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_GR1.xml.gz"
 #EXTINF:-1 tvg-id="NHGooi.nl" tvg-name="GOOI&meer (Hilversum)" tvg-logo="https://gooienmeer.nl/apple-touch-icon.png" group-title="Holandija",GOOI&meer (Hilversum)
 https://rrr.sz.xlcdn.com/?account=nhnieuws&file=nhgooi&type=live&service=wowza&protocol=https&output=playlist.m3u8
 #EXTINF:-1 tvg-id="NH.nl" tvg-name="NH Nieuws" tvg-logo="https://i.imgur.com/SPkK4md.png" group-title="Holandija",NH Nieuws
@@ -63,11 +63,11 @@ https://stream.toobimedia.org/public/assabac.m3u8
 https://ktvuzivo.rs/memfs/aa5f6ceb-b0e8-46a1-becf-348613489702.m3u8
 #EXTINF:-1 tvg-id="TV.Hram.rs" tvg-name="TV Hram" tvg-logo="https://i.imgur.com/XzAYOFK.png" group-title="Srbija",TV Hram
 https://vod1.laki.eu/live/hram/index.m3u8
-#EXTINF:-1 tvg-id="TVPiKanal.rs" tvg-name="Pi kanal Pirot" tvg-logo="https://i.imgur.com/8ugnFa3.png" group-title="Srbija",Pi kanal Pirot
+#EXTINF:-1 tvg-id="TV.PI.kanal.rs" tvg-name="Pi kanal Pirot" tvg-logo="https://i.imgur.com/8ugnFa3.png" group-title="Srbija",Pi kanal Pirot
 https://stream.pikanal.rs/pikanal/pgm.m3u8
 #EXTINF:-1 tvg-id="TV.Pirot.rs" tvg-name="TV Pirot" tvg-logo="https://i.imgur.com/o5y1ok6.png" group-title="Srbija",TV Pirot
 https://edge-rs-01.maksnet.tv/tvpirot/uzivo/playlist.m3u8
-#EXTINF:-1 tvg-id="TVJefimija.rs" tvg-name="TV Jefimija" tvg-logo="https://i.imgur.com/0psj3fj.png" group-title="Srbija",TV Jefimija
+#EXTINF:-1 tvg-id="TV.Jefimija.rs" tvg-name="TV Jefimija" tvg-logo="https://i.imgur.com/0psj3fj.png" group-title="Srbija",TV Jefimija
 https://live.jefimija.eu/hls/stream.m3u8
 #EXTINF:-1 tvg-id="SuperTVSmederevo.rs" tvg-name="Super TV Smederevo" tvg-logo="https://i.imgur.com/IPe4ZdL.png" group-title="Srbija",Super TV Smederevo
 https://183.giatvcdn.com/ssh101/ssh101/televizijasuper/playlist.m3u8
@@ -137,9 +137,9 @@ https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master
 https://cdnapi.kaltura.com/p/2503451/sp/250345100/playManifest/entryId/1_gb6tjmle/protocol/https/format/applehttp/a.m3u8
 #EXTINF:-1 tvg-id="EbS.be" tvg-name="EU - Europe by Satellite (po rasporedu)" tvg-logo="https://i.imgur.com/DIIRPNN.png" group-title="Svet i geopolitika",EU - Europe by Satellite (po rasporedu)
 https://streams.prd.commavservices.eu/live/ebs/index.m3u8
-#EXTINF:-1 tvg-id="TVRInternational.ro" tvg-name="Rumunija - TVR Internațional" tvg-logo="https://i.imgur.com/w28wcHs.png" group-title="Širi region",Rumunija - TVR Internațional
+#EXTINF:-1 tvg-id="TVR.International.ro" tvg-name="Rumunija - TVR Internațional" tvg-logo="https://i.imgur.com/w28wcHs.png" group-title="Širi region",Rumunija - TVR Internațional
 https://tvr-international.lg.mncdn.com/tvrinternational/smil:tvrinternational.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="TVRInfo.ro" tvg-name="Rumunija - TVR Info" tvg-logo="https://i.imgur.com/7oE7ThR.png" group-title="Širi region",Rumunija - TVR Info
+#EXTINF:-1 tvg-id="TVR.Info.ro" tvg-name="Rumunija - TVR Info" tvg-logo="https://i.imgur.com/7oE7ThR.png" group-title="Širi region",Rumunija - TVR Info
 https://tvr-info.lg.mncdn.com/tvrinfo/smil:tvrinfo.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="TV1.bg" tvg-name="Bugarska - TV1" tvg-logo="https://i.imgur.com/YLDp5u3.png" group-title="Širi region",Bugarska - TV1
 https://tv1.cloudcdn.bg/temp/livestream.m3u8
@@ -147,7 +147,7 @@ https://tv1.cloudcdn.bg/temp/livestream.m3u8
 https://cdn-euronews.akamaized.net/live/eds/euronews-hu/25075/index.m3u8
 #EXTINF:-1 tvg-id="News24.al" tvg-name="Albanija - News 24" tvg-logo="https://i.imgur.com/eG33jue.png" group-title="Širi region",Albanija - News 24
 https://tv.balkanweb.com/news24/livestream/playlist.m3u8
-#EXTINF:-1 tvg-id="ERTCosmos.gr" tvg-name="Grčka - ERT Cosmos" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/ERT_Cosmos_Logo_2026.svg/960px-ERT_Cosmos_Logo_2026.svg.png" group-title="Širi region",Grčka - ERT Cosmos
+#EXTINF:-1 tvg-id="ERT.COSMOS.gr" tvg-name="Grčka - ERT Cosmos" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/ERT_Cosmos_Logo_2026.svg/960px-ERT_Cosmos_Logo_2026.svg.png" group-title="Širi region",Grčka - ERT Cosmos
 https://ert-ucdn.broadpeak-aas.com/bpk-tv/ERTCosmos/default/index.m3u8
 #EXTINF:-1 tvg-id="ERTNews.gr" tvg-name="Grčka - ERT News" tvg-logo="https://i.imgur.com/HXbsPfB.png" group-title="Širi region",Grčka - ERT News
 https://ert-ucdn.broadpeak-aas.com/bpk-tv/ERTNews/default/index.m3u8

@@ -10,22 +10,24 @@ U TiviMate-u izaberi **Settings → Playlists → Family TV → Update playlist*
 
 ## TV vodič
 
-Prilikom provere 1. januara 2027. za 47 kanala pronađeni su termini i nazivi emisija u osam besplatnih izvora [EPGShare01](https://epgshare01.online/). Podaci se učitavaju sa njihovog servera. Pokrivenost i tačnost termina mogu da se menjaju. Za preostale kanale TiviMate može da prikaže „No information“.
+Prilikom provere 1. januara 2027. za 52 kanala pronađeni su termini i nazivi emisija u deset besplatnih izvora [EPGShare01](https://epgshare01.online/). Podaci se učitavaju sa njihovog servera. Pokrivenost i tačnost termina mogu da se menjaju. Za preostale kanale TiviMate može da prikaže „No information“.
 
 1. Osveži listu pa otvori **Settings → Playlists → Family TV → EPG sources**. Uključi željene izvore.
 2. Ako ih nema, kopiraj adresu pojedinačnog izvora iz tabele i dodaj je u **Settings → EPG → EPG sources → Add source**. Zatim ga uključi za Family TV. Besplatna verzija dozvoljava jedan izvor vodiča. U Premium verziji počni sa NL1 i RS1.
-3. Izaberi **Settings → EPG → Update EPG**. Ako nedostaje raspored pojedinačnog kanala, zadrži **OK → Assign EPG** i proveri pod kojim imenom se vodi.
+3. Izaberi **Settings → EPG → Update EPG**. Ako su baš svi kanali prazni, proveri da li su izvori uključeni za Family TV (ne samo za drugu listu). Ako nedostaje raspored pojedinačnog kanala, zadrži **OK → Assign EPG** i proveri pod kojim imenom se vodi.
 
 | Program | Povezani kanali | XMLTV |
 |---|---:|---|
 | Holandija i tri međunarodna kanala | 17 | [NL1](https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz) |
-| Srbija i region | 13 | [RS1](https://epgshare01.online/epgshare01/epg_ripper_RS1.xml.gz) |
+| Srbija i region | 15 | [RS1](https://epgshare01.online/epgshare01/epg_ripper_RS1.xml.gz) |
 | Hrvatska i France 24 | 8 | [HR1](https://epgshare01.online/epgshare01/epg_ripper_HR1.xml.gz) |
 | BiH i Crna Gora | 2 | [BA1](https://epgshare01.online/epgshare01/epg_ripper_BA1.xml.gz) |
 | KiKA i NHK World Japan | 2 | [DE1](https://epgshare01.online/epgshare01/epg_ripper_DE1.xml.gz) |
 | DW, TRT World i CGTN Documentary | 3 | [TR1](https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz) |
 | TV1 | 1 | [BG1](https://epgshare01.online/epgshare01/epg_ripper_BG1.xml.gz) |
 | Euronews na mađarskom | 1 | [HU1](https://epgshare01.online/epgshare01/epg_ripper_HU1.xml.gz) |
+| TVR Internațional i TVR Info | 2 | [RO1](https://epgshare01.online/epgshare01/epg_ripper_RO1.xml.gz) |
+| ERT Cosmos | 1 | [GR1](https://epgshare01.online/epgshare01/epg_ripper_GR1.xml.gz) |
 
 ## Dodavanje na televizoru
 
