@@ -271,6 +271,10 @@ const os=require('node:os');
   assert.equal(await p.locator('.app').isVisible(),false);
   assert.match(await p.locator('#country-dialog h2').textContent(),/Besplatni kanali/);
   assert.match(await p.locator('#country-dialog .free-feature').textContent(),/NASA Live.*ESA Web TV.*Sky News/s);
+  assert.match(await p.locator('#country-dialog .free-feature').evaluate(e=>getComputedStyle(e).backgroundImage),/settings-world.webp/);
+  const localSettingsArt=await p.evaluate(async()=>Promise.all(['pair','world','manage'].map(async name=>{const img=new Image();img.src='art/settings-'+name+'.webp';await img.decode();return [img.naturalWidth,img.naturalHeight]})));
+  assert.deepEqual(localSettingsArt,[[724,724],[724,724],[724,724]]);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   assert.deepEqual(await p.locator('#country-dialog').evaluate(e=>[e.getBoundingClientRect().width,e.getBoundingClientRect().height]),[viewport.width,viewport.height]);
   assert.ok(await p.locator('#country-options input').count()>=249);
   assert.match(await p.locator('#country-options').textContent(),/nema potvrđenih kanala/);
@@ -310,6 +314,7 @@ const os=require('node:os');
   await p.keyboard.press('Enter'); // Add list on TV remote
   assert.equal(await p.locator('#list-pair').isVisible(),true);
   assert.match(await p.locator('#list-progress').textContent(),/1 \/ 3/);
+  assert.match(await p.locator('.settings-visual').evaluate(e=>getComputedStyle(e).backgroundImage),/settings-pair.webp/);
   assert.match(await p.locator('#list-pair').textContent(),/482 197/);
   await p.screenshot({path:path.join(os.tmpdir(),'family-tv-add-list-'+viewport.width+'.png')});
   await p.keyboard.press('Enter'); // Simulated phone
@@ -351,6 +356,7 @@ const os=require('node:os');
   assert.equal(await p.locator('.row').count(),82);
   await p.screenshot({path:path.join(os.tmpdir(),'family-tv-subscriptions-'+viewport.width+'.png')});
   await p.locator('.subscription-row button').click();
+  assert.match(await p.locator('.settings-visual').evaluate(e=>getComputedStyle(e).backgroundImage),/settings-manage.webp/);
   await p.locator('#list-name').fill('Porodična lista · demo');
   await p.locator('#list-rename').click();
   await p.locator('[data-list-country=RS]').uncheck();
