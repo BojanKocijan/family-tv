@@ -416,8 +416,8 @@ nav button[aria-pressed=true]{background:#263c52;color:#d9ecff;border-bottom-col
 #agent-player[data-editorial="linked"][data-editorial-kind="culture"] #agent-kicker{color:#f4d0b4}
 #agent-player[data-editorial="linked"][data-editorial-kind="sport"] .agent-scene{background-image:linear-gradient(100deg,#0840505f,transparent 58%),url(art/news-fullbleed.webp)}
 #agent-player[data-editorial="linked"][data-editorial-kind="sport"] #agent-kicker{color:#bee9f0}
-#agent-player[data-personal-category="career"] .agent-scene{background-image:linear-gradient(100deg,#123b455f,transparent 58%),url(art/news-fullbleed.webp)}
-#agent-player[data-personal-category="career"] #agent-kicker{color:#bceee1}
+#agent-player[data-personal-category="career"] .agent-scene,#agent-player[data-personal-category="business"] .agent-scene{background-image:linear-gradient(100deg,#123b455f,transparent 58%),url(art/news-fullbleed.webp)}
+#agent-player[data-personal-category="career"] #agent-kicker,#agent-player[data-personal-category="business"] #agent-kicker{color:#bceee1}
 #agent-player[data-personal-category="private"] .agent-scene{background-image:linear-gradient(100deg,#111f36db,#10223550 62%),url(art/news-fullbleed.webp)}
 #agent-player[data-personal-category="private"] #agent-kicker{color:#d0ddee}
 #agent-player[data-personal-category="obligations"] #agent-kicker,#agent-player[data-personal-category="home"] #agent-kicker{color:#b6dce9}
@@ -426,6 +426,7 @@ nav button[aria-pressed=true]{background:#263c52;color:#d9ecff;border-bottom-col
 #agent-player .personal-action img{width:clamp(92px,8.4vw,160px);height:auto;flex-shrink:0;aspect-ratio:1;border-radius:3px;image-rendering:pixelated}
 #agent-player .personal-action strong{font-family:var(--display-family);font-weight:900;line-height:1.15;display:block;font-size:clamp(15px,1.35vw,25px)}
 #agent-player .personal-action small{display:block;color:#caddee;font-size:clamp(11px,.8vw,15px);line-height:1.3;margin-top:.35em}
+#agent-player[data-personal-category="career"] #agent-script,#agent-player[data-personal-category="business"] #agent-script{white-space:pre-line;line-height:1.28;font-size:clamp(17px,1.56vw,30px);max-width:48ch}
 </style></head>
 <body><div class="app">
 <header><div class="brand"><div class="mark" aria-hidden="true">F<span style="color:#e7f2ef">T</span></div><div><strong>Family TV</strong><small>Biraj šta gledaš.</small></div></div><nav aria-label="Glavni meni"><button data-tab="tv" aria-pressed="true">TV vodič</button><button data-tab="browse" aria-pressed="false">Pregledaj</button><button data-tab="for-you" aria-pressed="false">Za tebe</button><button data-tab="my-day" aria-pressed="false">Moj dan</button><button data-tab="fav" aria-pressed="false">Omiljeni <span id="favcount"></span></button><button id="country-settings">Podešavanja</button></nav><div class="clock"><span class="demo">UX PILOT · DEMO</span><div><b>11:00</b><small>Petak, 1. januar</small></div></div></header>
@@ -626,19 +627,20 @@ $('country-dialog').addEventListener('keydown',e=>{let b=[...$('country-dialog')
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));$('browse-watch').onclick=()=>{state.channel=data.find(c=>c.official&&c.name==='N1 Srbija').id;state.program=0;open('watch')};$('watch').onclick=()=>open('watch');$('preview').onclick=()=>open('watch');$('evidence').onclick=()=>open('evidence');$('favorite').onclick=()=>{state.favs.has(state.channel)?state.favs.delete(state.channel):state.favs.add(state.channel);if(state.tab==='fav'&&!state.favs.has(state.channel)){state.channel=list()[0]?.id??0;render()}else updateHero()};$('prev').onclick=()=>{state.shift=Math.max(-4,state.shift-1);renderTimeline();renderRows()};$('next').onclick=()=>{state.shift=Math.min(4,state.shift+1);renderTimeline();renderRows()};$('now').onclick=()=>{state.shift=0;renderTimeline();renderRows()};$('close').onclick=()=>$('modal').close();
 let editorialState=({'linked':'linked','unavailable':'unavailable'})[new URLSearchParams(location.search).get('demo-editorial')]||'unlinked';
 const agentItems=[
-{topic:'PUTOVANJA · PRIMER PLANA',title:'Hilversum → Pariz',script:'Okvirna dužina puta od Hilversuma do Pariza je 485 kilometara. Za prvi dan predlažem noćenje u Lilu, u Francuskoj, oko tri sata vožnje bez pauza. Sutradan nastavljaš za Pariz. Ovo je primer, ne potvrđena rezervacija.',display:'Putovanje kolima kroz Holandiju, Belgiju i Francusku.',sources:'Okvirna direktna ruta ~485 km (Rome2Rio: rome2rio.com/s/Hilversum/Paris); do Lila ~266 km i ~2 h 49 min bez pauza (rome2rio.com/s/Hilversum/Lille). Noćenje je ilustrativni predlog, ne rezervacija. Stvarni podaci o saobraćaju, putarinama i vremenu nisu učitani.',host:'Voditelj · Putovanja i vreme',presenter:'travel',art:'transport'},
-{topic:'HILVERSUM, HOLANDIJA · SADA · DEMO',title:'12°',script:'Trenutno oblačno, dvanaest stepeni. Sutra deset uz kišu, prekosutra osam i promenljivo. Ilustrativna prognoza.',display:'Oblačno',sources:'Izvor u stvarnoj verziji: zvanična meteorološka služba. Demo nema učitanu prognozu niti lokaciju.',host:'Voditelj · Putovanja i vreme',presenter:'travel',art:'weather'},
-{topic:'MY LIFE · TVOJA ISTRAŽIVANJA',title:'Tvoja istraživanja',script:'Iz tema koje istražuješ izdvojićemo nove potvrđene informacije i objasniti zašto su važne. Bez nagađanja i bez izmišljenih rezultata.',display:'Odvojeni pregled istraživanja iz tema koje pratiš.',sources:'Izvori u stvarnoj verziji: primarna istraživanja i zvanična saopštenja, uz odvojene komentare urednika. Demo nema učitane podatke.',host:'Voditelj · Tehnologija i istraživanja',presenter:'research',art:'research'}
+{summarySource:'email-demo',topic:'PUTOVANJA · SAŽETAK MEJLA · DEMO',title:'Hilversum → Pariz',script:'Demo sažetak mejla od prvog januara: plan je vožnja od Hilversuma do Pariza, oko 485 kilometara. Predlog je noćenje u Lilu, oko tri sata vožnje bez pauza. Sutradan Pariz. Nije potvrđena rezervacija.',display:'Demo e-mail · 1. januar. Plan vožnje i predlog noćenja, bez potvrđene rezervacije.',sources:'Okvirna direktna ruta ~485 km (Rome2Rio: rome2rio.com/s/Hilversum/Paris); do Lila ~266 km i ~2 h 49 min bez pauza (rome2rio.com/s/Hilversum/Lille). Noćenje je ilustrativni predlog, ne rezervacija. Stvarni podaci o saobraćaju, putarinama i vremenu nisu učitani.',host:'Voditelj · Putovanja i vreme',presenter:'travel',art:'transport'},
+{summarySource:'weather-demo',topic:'HILVERSUM, HOLANDIJA · SADA · DEMO',title:'12°',script:'Trenutno oblačno, dvanaest stepeni. Sutra deset uz kišu, prekosutra osam i promenljivo. Ilustrativna prognoza.',display:'Oblačno',sources:'Izvor u stvarnoj verziji: zvanična meteorološka služba. Demo nema učitanu prognozu niti lokaciju.',host:'Voditelj · Putovanja i vreme',presenter:'travel',art:'weather'},
+{summarySource:'email-demo',topic:'MY LIFE · ISTRAŽIVANJA / SAŽETAK MEJLA · DEMO',title:'Tvoja istraživanja',script:'Demo sažetak izmišljene poruke od prvog januara. Predlog je proveriti izvore za novu istraživačku temu; rezultati nisu potvrđeni. Nastavi pregled u My Life-u.',display:'Demo e-mail · 1. januar. Predlog: proveri izvore za novu istraživačku temu.',sources:'Izvori u stvarnoj verziji: primarna istraživanja i zvanična saopštenja, uz odvojene komentare urednika. Demo nema učitane podatke.',host:'Voditelj · Tehnologija i istraživanja',presenter:'research',art:'research'}
 ];
 // An upstream-only mock marks items that need action; the TV cannot approve them.
 const requestedPersonalActions=new Set((new URLSearchParams(location.search).get('demo-actions')||'').split(',').map(x=>x.trim().toLowerCase()));
 // Allowlisted, shared-screen-safe My Life fixtures. No raw email or private records.
 const personalCategoryContracts=Object.freeze({
- career:{title:'Poslovne prilike',topic:'KARIJERA',display:'Demo: nova poslovna prilika u oblasti razvoja proizvoda. Detalji su u My Life-u.',art:'chrome-deco',presenter:'news'},
- obligations:{title:'Predstojeće obaveze',topic:'RASPORED',display:'Demo: proveri predstojeće obaveze i sledeće korake u My Life-u.',art:'chrome-deco',presenter:'news'},
- projects:{title:'Moji projekti',topic:'PROJEKTI',display:'Demo: pregled prioritetnih koraka projekta. Detalji su u My Life-u.',art:'research',presenter:'research'},
- learning:{title:'Učenje i razvoj',topic:'UČENJE',display:'Demo: predlog za sledeći korak u učenju. Detalji su u My Life-u.',art:'research',presenter:'research'},
- home:{title:'Planovi za dom',topic:'DOM',display:'Demo: proveri naredni korak plana za dom u My Life-u.',art:'chrome-deco',presenter:'news'},
+ career:{title:'Poslovne prilike',topic:'KARIJERA / SAŽETAK MEJLA',display:'Demo e-mail · 1. januar.\nDemo kompanija A (izmišljena) · Product Design Lead.\nUtrecht · hibridno. Uklapa se u demo cilj: vođenje razvoja proizvoda.\nPoziv: uvodni razgovor naredne nedelje.',script:'Demonstrativni sažetak izmišljene poruke, primljene prvog januara. Demo kompanija A traži Product Design Lead u Utrehtu, hibridno. Uklapa se u izabrani demo cilj vođenja razvoja proizvoda. Predlažu uvodni razgovor naredne nedelje. Detalje i odluku proveri u My Life-u.',actionRequired:true,art:'chrome-deco',presenter:'news'},
+ business:{title:'Poslovna saradnja',topic:'BIZNIS / SAŽETAK MEJLA',display:'Demo e-mail · 1. januar.\nDemo Studio B (izmišljen) · upit za UX prototip.\nAmsterdam · rad na daljinu. Uklapa se u demo interes za dizajn proizvoda.\nPoziv: uvodni razgovor od 20 minuta.',script:'Demonstrativni sažetak izmišljene poruke, primljene prvog januara. Demo Studio B iz Amsterdama traži saradnju na prototipu korisničkog iskustva, uz rad na daljinu. Uklapa se u izabrani demo interes za dizajn proizvoda. Predlažu uvodni razgovor od dvadeset minuta. Detalje i odluku proveri u My Life-u.',actionRequired:true,art:'chrome-deco',presenter:'news'},
+ obligations:{title:'Predstojeće obaveze',topic:'RASPORED / SAŽETAK MEJLA',display:'Demo e-mail · 1. januar. Podsetnik na planirani termin; potvrdu i vreme proveri u My Life-u.',script:'Demonstrativni sažetak izmišljene poruke od prvog januara. Podsetnik na planirani termin. Potvrdu i vreme proveri u My Life-u.',art:'chrome-deco',presenter:'news'},
+ projects:{title:'Moji projekti',topic:'PROJEKTI / SAŽETAK MEJLA',display:'Demo e-mail · 1. januar. Predložen pregled nacrta projekta i dogovor o sledećem koraku.',script:'Demo sažetak izmišljene poruke od prvog januara. Predložen je pregled nacrta projekta i dogovor o sledećem koraku. Detalji su u My Life-u.',art:'research',presenter:'research'},
+ learning:{title:'Učenje i razvoj',topic:'UČENJE / SAŽETAK MEJLA',display:'Demo e-mail · 1. januar. Predlog kratke radionice iz izabrane oblasti; proveri sadržaj u My Life-u.',script:'Demo sažetak izmišljene poruke od prvog januara. Predlog je kratka radionica iz izabrane oblasti. Proveri sadržaj u My Life-u.',art:'research',presenter:'research'},
+ home:{title:'Planovi za dom',topic:'DOM / SAŽETAK MEJLA',display:'Demo e-mail · 1. januar. Predložen pregled plana za dom; detalji i termin su privatni u My Life-u.',script:'Demo sažetak izmišljene poruke od prvog januara. Predložen je pregled plana za dom. Detalji i termin su u privatnom My Life-u.',art:'chrome-deco',presenter:'news'},
  family:{protected:true},health:{protected:true},finance:{protected:true},children:{protected:true}
 });
 function personalLanes(){
@@ -649,9 +651,9 @@ function personalLanes(){
   if(c.protected){
    if(protectedAdded)continue;protectedAdded=true;
    // Even when upstream selects sensitive categories, shared-TV copy never reveals which one.
-   items.push({id:'personal-private',personalCategory:'private',actionRequired:privateAction,topic:'MY LIFE / PRIVATNO · DEMO',title:'Privatni podsetnik',display:'Detalji su dostupni samo u My Life-u na tvom telefonu.',script:'Demonstrativni privatni podsetnik. Detalji su dostupni samo u My Life-u na tvom telefonu.',sources:'Demo privatni sažetak; nijedan zdravstveni, porodični ili finansijski podatak nije prikazan.',art:'chrome-deco',presenter:'news',host:'Voditelj · Moj život'});
+   items.push({id:'personal-private',personalCategory:'private',summarySource:'private-summary-demo',actionRequired:privateAction,topic:'MY LIFE / PRIVATNO · DEMO',title:'Privatni podsetnik',display:'Detalji su dostupni samo u My Life-u na tvom telefonu.',script:'Demonstrativni privatni podsetnik. Detalji su dostupni samo u My Life-u na tvom telefonu.',sources:'Demo privatni sažetak; nijedan zdravstveni, porodični ili finansijski podatak nije prikazan.',art:'chrome-deco',presenter:'news',host:'Voditelj · Moj život'});
   }else{
-   items.push({id:'personal-'+id,personalCategory:id,actionRequired:requestedPersonalActions.has(id),topic:'MY LIFE / '+c.topic+' · DEMO',title:c.title,display:c.display,script:c.display,sources:'Demo odobren sažetak; bez učitanih mejlova ili stvarnih podataka.',art:c.art,presenter:c.presenter,host:'Voditelj · Moj život'});
+   items.push({id:'personal-'+id,personalCategory:id,summarySource:'email-demo',actionRequired:c.actionRequired===true||requestedPersonalActions.has(id),topic:'MY LIFE / '+c.topic+' · DEMO',title:c.title,display:c.display,script:c.script||c.display,sources:'Demo odobren sažetak; bez učitanih mejlova ili stvarnih podataka.',art:c.art,presenter:c.presenter,host:'Voditelj · Moj život'});
   }
  }
  return items;
@@ -685,19 +687,19 @@ function editorialLanes(){
   const stale=editorialStaleCodes.has(lane.countryCode);
   const display=stale?'Poslednji potvrđeni podaci nisu dovoljno sveži.':'Nema novih vesti u poslednja 24 sata.';
   const displayEn=stale?'The latest verified data is no longer fresh.':'No new verified news in the last 24 hours.';
-  return {...lane,editorial:true,topic:(lane.kind?'INTERESOVANJA / ':'VESTI / ')+lane.name.toLocaleUpperCase('sr-Latn')+(lane.interestTopic?' / '+lane.interestTopic.toLocaleUpperCase('sr-Latn'):'')+' · DEMO',title:lane.name,status:stale?'stale':'empty',display,displayEn,script:'Demonstrativni pregled: '+lane.name+'. '+(lane.interestTopic?'Tema: '+lane.interestTopic+'. ':'')+display,sources:'Demo izvor: Dva puta, jedna odluka. Nema učitanih stvarnih vesti.',host:lane.presenter==='research'?'Voditelj · AI svet':'Voditelj · Vesti i geopolitika'};
+  return {...lane,editorial:true,summarySource:'editorial-demo',topic:(lane.kind?'INTERESOVANJA / ':'VESTI / ')+lane.name.toLocaleUpperCase('sr-Latn')+(lane.interestTopic?' / '+lane.interestTopic.toLocaleUpperCase('sr-Latn'):'')+' · DEMO',title:lane.name,status:stale?'stale':'empty',display,displayEn,script:'Demonstrativni pregled: '+lane.name+'. '+(lane.interestTopic?'Tema: '+lane.interestTopic+'. ':'')+display,sources:'Demo izvor: Dva puta, jedna odluka. Nema učitanih stvarnih vesti.',host:lane.presenter==='research'?'Voditelj · AI svet':'Voditelj · Vesti i geopolitika'};
  });
 }
 // Fictional fixtures represent the layout contract, not mailbox access.
 const tripMode=new URLSearchParams(location.search).get('demo-trip')==='flight'?'flight':'car';
 if(tripMode==='flight'){
- Object.assign(agentItems[0],{topic:'PUTOVANJA · LET · DEMO',title:'Amsterdam → Pariz',script:'Let iz Amsterdama za Pariz. Proverićemo terminal, prijavu, prtljag i status leta.',display:'Let iz Amsterdama za Pariz. Proverićemo terminal, prijavu, prtljag i status leta.',sources:'U stvarnoj verziji: odobreni sažetak rezervacije i zvanični podaci aerodroma i avio-kompanije. Demo nema učitane podatke.',art:'flight'});
+ Object.assign(agentItems[0],{topic:'PUTOVANJA · LET / SAŽETAK MEJLA · DEMO',title:'Amsterdam → Pariz',script:'Demo sažetak izmišljene poruke od prvog januara: plan leta iz Amsterdama za Pariz, ne potvrđena rezervacija. Sledeće, proveri terminal, prijavu i prtljag u My Life-u.',display:'Demo e-mail · 1. januar. Plan leta, bez potvrđene rezervacije. Proveri terminal i prijavu.',sources:'U stvarnoj verziji: odobreni sažetak rezervacije i zvanični podaci aerodroma i avio-kompanije. Demo nema učitane podatke.',art:'flight'});
  decoText($('travel-mode'),'AMS → CDG');
 }
 agentItems.forEach((item,i)=>{item.actionRequired=requestedPersonalActions.has(['travel','weather','research'][i])});
 const agentEditions=[
  {label:'Pregled narednih 30 dana · primer 01',items:[...agentItems,...personalLanes(),...editorialLanes()]},
- {label:'Naredni pregled · primer 02',items:[{...agentItems[2],title:'Istraživanja koja pratiš',script:'Sledeći pregled istraživanja prikazaće rezultate i izvore iz odobrenih tema. Nema učitanih stvarnih vesti.',display:'Novi rezultati iz tema koje pratiš.'},...personalLanes(),...editorialLanes()]},
+ {label:'Naredni pregled · primer 02',items:[{...agentItems[2],title:'Istraživanja koja pratiš',script:'Demo sažetak izmišljene poruke od prvog januara. Predložen je pregled izvora i novih istraživačkih pitanja. Nema potvrđenih rezultata.',display:'Demo e-mail · novi predlog za proveru istraživačkih izvora.'},...personalLanes(),...editorialLanes()]},
  {label:'Prethodni pregled · primer 03',items:[...personalLanes(),...editorialLanes()]}
 ];
 let agentIndex=0,editionIndex=0,agentState='stopped',agentToken=0,agentTimer;
@@ -707,6 +709,7 @@ function updateAgent(){let a=activeItems()[agentIndex];
  $('agent-player').dataset.editorialLane=a.editorial?a.id:'';
  $('agent-player').dataset.editorialKind=a.kind||'';
  $('agent-player').dataset.personalCategory=a.personalCategory||'';
+ $('agent-player').dataset.summarySource=a.summarySource||'';
  $('personal-action').hidden=!(a.actionRequired&&!a.editorial);
  const editorialMode=a.editorial?(editorialState==='unlinked'?'pairing':editorialState==='unavailable'?'unavailable':'linked'):'none';
  $('agent-player').dataset.editorial=editorialMode;$('pairing-panel').hidden=editorialMode!=='pairing';

@@ -374,11 +374,15 @@ const os=require('node:os');
   for(let i=0;i<3;i++)await q.evaluate(()=>window.__utterance.onend());
   assert.equal(await q.locator('#agent-player').getAttribute('data-personal-category'),'career');
   assert.equal(await q.locator('#agent-title').textContent(),'Poslovne prilike');
-  assert.match(await q.locator('#agent-script').textContent(),/Demo: nova poslovna prilika/);
+  assert.match(await q.locator('#agent-script').textContent(),/Demo e-mail · 1. januar/);
+  assert.match(await q.locator('#agent-script').textContent(),/Demo kompanija A.*Product Design Lead/s);
+  assert.match(await q.locator('#agent-script').textContent(),/Utrecht · hibridno/);
+  assert.match(await q.evaluate(()=>window.__spoken.at(-1)),/uvodni razgovor naredne nedelje/);
+  assert.equal(await q.locator('#personal-action').isVisible(),true);
   assert.match(await q.locator('#agent-kicker').textContent(),/MY LIFE.*KARIJERA.*DEMO/);
   assert.doesNotMatch(await q.locator('#agent-script').textContent(),/€|salary|@|plata|prihod|iznos/i);
   await q.screenshot({path:path.join(os.tmpdir(),'family-tv-career-'+viewport.width+'.png')});
-  await q.evaluate(()=>window.__utterance.onend());
+  await q.evaluate(()=>window.__utterance.onend());await q.clock.fastForward(10100);
   assert.equal(await q.locator('#agent-title').textContent(),'Predstojeće obaveze');
   await q.evaluate(()=>window.__utterance.onend());
   assert.equal(await q.locator('#agent-player').getAttribute('data-personal-category'),'private');
@@ -417,6 +421,43 @@ const os=require('node:os');
   await q.evaluate(()=>window.__utterance.onend());await q.clock.fastForward(10100);
   assert.equal(await q.locator('#agent-player').getAttribute('data-editorial-lane'),'ai-world');
   assert.equal(await q.locator('#personal-action').isVisible(),false);
+  // Fictional incoming email summaries and source distinction across My Life categories.
+  await q.goto('file://'+path.resolve('index.html')+'?demo-editorial=linked&demo-countries=RS&demo-personal=business,obligations,projects,learning,home,health');
+  assert.deepEqual(await q.evaluate(()=>personalLanes().map(x=>x.id)),['personal-business','personal-obligations','personal-projects','personal-learning','personal-home','personal-private']);
+  assert.ok(await q.evaluate(()=>personalLanes().filter(x=>x.personalCategory!=='private').every(x=>x.summarySource==='email-demo'&&x.display.includes('Demo e-mail'))));
+  assert.equal(await q.evaluate(()=>personalLanes().at(-1).summarySource),'private-summary-demo');
+  await q.locator('.row[data-channel="0"] .channel').click();
+  assert.equal(await q.locator('#agent-player').getAttribute('data-summary-source'),'email-demo');
+  assert.match(await q.evaluate(()=>window.__spoken.at(-1)),/Demo sažetak mejla od prvog januara/);
+  await q.evaluate(()=>window.__utterance.onend());
+  assert.equal(await q.locator('#agent-player').getAttribute('data-summary-source'),'weather-demo');
+  await q.evaluate(()=>window.__utterance.onend());
+  assert.equal(await q.locator('#agent-player').getAttribute('data-summary-source'),'email-demo');
+  await q.evaluate(()=>window.__utterance.onend());
+  assert.equal(await q.locator('#agent-title').textContent(),'Poslovna saradnja');
+  assert.match(await q.locator('#agent-script').textContent(),/Demo Studio B.*UX prototip/s);
+  assert.match(await q.evaluate(()=>window.__spoken.at(-1)),/dvadeset minuta/);
+  assert.equal(await q.locator('#personal-action').isVisible(),true);
+  await q.screenshot({path:path.join(os.tmpdir(),'family-tv-business-email-'+viewport.width+'.png')});
+  await q.evaluate(()=>window.__utterance.onend());await q.clock.fastForward(10100);
+  for(const name of ['Predstojeće obaveze','Moji projekti','Učenje i razvoj','Planovi za dom','Privatni podsetnik']){
+    assert.equal(await q.locator('#agent-title').textContent(),name);
+    assert.equal(await q.locator('#personal-action').isVisible(),false);
+    await q.evaluate(()=>window.__utterance.onend());
+  }
+  assert.equal(await q.locator('#agent-player').getAttribute('data-summary-source'),'editorial-demo');
+  // Local TTS unavailable: same useful fictional email summary and phone QR still visible, timer advances.
+  await q.goto('file://'+path.resolve('index.html')+'?demo-editorial=linked&demo-countries=RS&demo-personal=career');
+  await q.evaluate(()=>window.speechSynthesis.getVoices=()=>[]);
+  await q.locator('.row[data-channel="0"] .channel').click();
+  await q.clock.fastForward(25000);await q.clock.fastForward(15000);await q.clock.fastForward(15000);
+  assert.equal(await q.locator('#agent-title').textContent(),'Poslovne prilike');
+  assert.match(await q.locator('#agent-script').textContent(),/Product Design Lead/);
+  assert.equal(await q.locator('#personal-action').isVisible(),true);
+  assert.match(await q.locator('#agent-status').textContent(),/Glas nije dostupan/);
+  assert.equal(await q.evaluate(()=>window.__spoken.length),0);
+  await q.clock.fastForward(45000);await q.clock.fastForward(10100);
+  assert.equal(await q.locator('#agent-player').getAttribute('data-editorial-lane'),'ai-world');
   assert.deepEqual(qrErrors,[]);assert.deepEqual(qrRequests,[]);await q.close();
 
  }
