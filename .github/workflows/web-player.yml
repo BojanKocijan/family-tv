@@ -1,0 +1,35 @@
+name: Family TV web player
+on:
+  pull_request:
+    paths: ['web-player/**', 'android-tv/design-preview/**', '.github/workflows/web-player.yml']
+permissions:
+  contents: read
+jobs:
+  local-player:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned local player and browser test dependencies
+        working-directory: web-player
+        run: |
+          npm ci --ignore-scripts
+          npm run prepare:vendor
+          npx playwright install --with-deps chromium
+      - name: Verify playlist and local media playback
+        run: |
+          python3 -m http.server 4891 --bind 127.0.0.1 >/tmp/family-web.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 40); do curl -fsS http://127.0.0.1:4891/web-player/ >/dev/null 2>&1 && break; sleep .2; done
+          cd web-player
+          npm run test:unit
+          npm run test:browser
+      - name: Preserve existing TV prototype behavior
+        working-directory: android-tv/design-preview
+        run: NODE_PATH="$GITHUB_WORKSPACE/web-player/node_modules" node test-preview.cjs
