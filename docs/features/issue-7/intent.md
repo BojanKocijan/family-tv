@@ -1,6 +1,6 @@
 # Intent — Family TV web player
 
-Status: Draft for owner Intent approval, 2 January 2027.
+Approved-by: Bojan Kocijan — explicit Family TV Intent #8 approval on 2027-01-02; scope: Intent only.
 Issue: [#7](https://github.com/BojanKocijan/family-tv/issues/7). Owner selected web player as next implementation priority.
 
 ## Problem
