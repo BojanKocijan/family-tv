@@ -1,0 +1,3 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="family-test" group-title="Demo",Playback test M3U
+media/hls/index.m3u8

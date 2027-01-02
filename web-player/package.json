@@ -1,0 +1,1 @@
+{"name":"family-tv-web-pilot","version":"0.1.0","private":true,"type":"module","scripts":{"test:unit":"node test-playlists.mjs","test:browser":"node test-web.cjs","prepare:vendor":"node prepare-vendor.mjs"},"dependencies":{"hls.js":"1.7.5"},"devDependencies":{"playwright":"1.61.0"}}
