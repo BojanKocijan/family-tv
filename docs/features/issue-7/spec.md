@@ -1,5 +1,5 @@
 # Spec — Family TV web player
-Status: Draft for owner Spec approval, 2 January 2027.
+Approved-by: Bojan Kocijan — explicit Family TV Spec #9 approval on 2027-01-02; scope: Spec only.
 Issue: [#7](https://github.com/BojanKocijan/family-tv/issues/7). Approved and merged Intent: [#8](https://github.com/BojanKocijan/family-tv/pull/8).
 
 ## Experience
