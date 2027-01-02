@@ -1,5 +1,5 @@
 # Plan — Family TV web player
-Status: Draft for owner Plan approval, 2 January 2027.
+Approved-by: Bojan Kocijan — explicit Family TV Plan #10 approval on 2027-01-02; scope: Plan only.
 Issue: [#7](https://github.com/BojanKocijan/family-tv/issues/7). Merged Intent [#8](https://github.com/BojanKocijan/family-tv/pull/8), merged Spec [#9](https://github.com/BojanKocijan/family-tv/pull/9).
 
 ## Implementation slices
